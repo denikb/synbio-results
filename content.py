@@ -1,0 +1,114 @@
+"""
+content.py - everything you will want to edit lives here.
+
+Adding results does NOT need code changes: drop files into the section's
+folder under assets/ and they appear on the page automatically.
+
+  images  (.png .jpg .jpeg .gif .svg)  -> shown as figures
+  tables  (.csv .tsv, .xlsx if openpyxl is installed) -> shown as tables
+  notes.md                             -> shown as the section's text
+  <file>.txt next to an image/table    -> used as that figure's caption
+
+Files are shown in name order, so prefix them 01_, 02_, ... to sort.
+"""
+
+SITE = {
+    'group': 'Group 3',
+    'course': 'Synthetic Biology in the Age of AI: From DNA to Data',
+    'term': 'Winter term 2026/27',
+    'tagline': 'Data analysis, pipelines and software from the design-build-test-learn cycle',
+}
+
+# Short introduction at the top of the page (Markdown).
+INTRO = '''
+*Synthetic Biology in the Age of AI: From DNA to Data* is a practical course
+at the Center for Molecular Biology (ZMBH) in Heidelberg, taught by Konrad
+Herbst and Michael Knop. Over three one-week blocks, six teams of two run
+Design–Build–Test–Learn cycles in yeast: we design synthetic DNA constructs,
+build the strains, measure them by fluorescence microscopy, flow cytometry
+and growth curves, and analyse the data with software written through
+AI-assisted "vibe coding".
+
+We are **Yaro Fokken** and **Büsra Deniz Kücükbayrak**, a team of two MCB
+master's students. This page collects our results, the analysis pipelines
+behind them and the apps we built along the way.
+'''
+
+# The analysis sections at the top of the page. Add a dict to add a section;
+# its folder is created for you if it does not exist yet.
+SECTIONS = [
+    {
+        'key': 'microscopy',
+        'title': 'Fluorescence microscopy',
+        'short': 'cell segmentation, total vs nuclear fluorescence',
+        'status': 'in progress',
+        'intro': (
+            'Quantitative fluorescence microscopy of the p1f2 reporter strains. '
+            'Cells are segmented, and total cellular and nuclear fluorescence '
+            'are measured separately to estimate nuclear-localisation '
+            'efficiency of each construct.'
+        ),
+    },
+    {
+        'key': 'facs',
+        'title': 'Flow cytometry (FACS)',
+        'short': 'mean fluorescence and expression noise per strain',
+        'status': 'waiting for data',
+        'intro': (
+            'Single-cell fluorescence of each construct by flow cytometry: '
+            'mean expression and cell-to-cell noise, green vs red reporter '
+            'with the same synthetic promoter and terminator.'
+        ),
+    },
+    {
+        'key': 'growth',
+        'title': 'Growth curves',
+        'short': 'OD600 time courses, fitness cost of expression',
+        'status': 'waiting for data',
+        'intro': (
+            'OD600 time courses in SC medium to estimate the fitness cost of '
+            'high reporter expression. A CSV with time in the first column '
+            'and one column per strain is plotted automatically.'
+        ),
+    },
+]
+
+# GitHub repositories of finished data-analysis pipelines.
+# url=None shows the card with a "link coming soon" note.
+PIPELINES = [
+    {
+        'name': 'yeast ND2 microscopy pipeline',
+        'what': 'ND2 reading, background correction, Cellpose segmentation, '
+                'per-cell and nuclear fluorescence, QC previews.',
+        'url': None,
+    },
+    {
+        'name': 'FACS analysis',
+        'what': 'gating, mean fluorescence and noise per strain.',
+        'url': None,
+    },
+    {
+        'name': 'growth curve fitting',
+        'what': 'OD600 blank correction, growth rate and lag time.',
+        'url': None,
+    },
+]
+
+# Vibe-coding apps. 'app' is the live (deployed) URL, 'repo' its GitHub.
+APPS = [
+    {
+        'name': 'Codon Optimiser',
+        'challenge': 'Challenge 1',
+        'what': 'Protein in, expression-optimised DNA out, with a QC report. '
+                'Four hosts, restriction-site avoidance, GC window, Kozak check.',
+        'app': 'https://codon-optimiser-bydny.streamlit.app',
+        'repo': 'https://github.com/denikb/codon-optimiser',
+    },
+    {
+        'name': 'Colony Counter',
+        'challenge': 'Challenge 2',
+        'what': 'Counts yeast colonies on a plate photo automatically.',
+        'app': None,
+        'repo': None,
+    },
+]

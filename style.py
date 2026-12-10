@@ -1,0 +1,150 @@
+"""style.py - dark, restrained look: near-black, bone white, one crimson accent."""
+
+import streamlit as st
+
+BG = '#0D0B0E'
+PANEL = '#17131A'
+BONE = '#E6E0E4'
+DIM = '#8C8290'
+RULE = '#2E2631'
+GRAY = '#5E5762'      # gradient lines
+GRAY_LT = '#A39CA6'
+CRIMSON = '#A3294F'
+
+SERIF = "'Cormorant Garamond', 'EB Garamond', Georgia, serif"
+MONO = "'IBM Plex Mono', ui-monospace, monospace"
+
+FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+         'family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono&display=swap">')
+
+CSS = f"""
+<style>
+.block-container {{ padding-top: 1.2rem; max-width: 1100px; }}
+h1, h2, h3 {{ font-family: {SERIF} !important; font-weight: 600 !important;
+             letter-spacing: .01em; }}
+
+/* hero */
+.hero {{
+  position: relative; overflow: hidden; padding: 4rem 2.6rem 3rem;
+  border: 1px solid {RULE};
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(163,41,79,.35), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 64px),
+    #050405;
+  margin-bottom: .6rem;
+}}
+.hero .kicker {{
+  font-family: {MONO}; font-size: .72rem; letter-spacing: .28em;
+  text-transform: uppercase; color: {DIM};
+}}
+.hero h1 {{
+  font-size: 4.2rem !important; margin: .3rem 0 .4rem; padding: 0;
+  color: {BONE}; line-height: 1;
+}}
+.hero .rule {{ width: 56px; height: 2px; background: {CRIMSON}; margin: .9rem 0; }}
+.hero .tag {{ color: {DIM}; max-width: 34rem; }}
+
+.crumb {{ font-family: {MONO}; font-size: .72rem; letter-spacing: .12em;
+         text-transform: uppercase; color: {DIM}; margin: .5rem 0 0;
+         padding-bottom: .9rem;
+         background: linear-gradient(90deg, {GRAY_LT}, {GRAY} 30%, transparent 80%)
+                     bottom left / 100% 1px no-repeat; }}
+.crumb b {{ color: {CRIMSON}; font-weight: 400; }}
+
+/* section headings */
+.sec-h {{
+  display: flex; align-items: baseline; gap: 1rem;
+  padding-bottom: .5rem; margin: 2.2rem 0 1rem; scroll-margin-top: 4.5rem;
+  background: linear-gradient(90deg, {GRAY_LT}, {GRAY} 35%, transparent)
+              bottom left / 100% 1px no-repeat;
+}}
+.sec-h .num {{ font-family: {MONO}; font-size: .8rem; color: {CRIMSON}; }}
+.sec-h .ttl {{ font-family: {SERIF}; font-size: 2.1rem; font-weight: 600;
+              color: {BONE}; line-height: 1.1; }}
+.sec-h .note {{ margin-left: auto; font-family: {MONO}; font-size: .68rem;
+               letter-spacing: .16em; text-transform: uppercase; color: {DIM}; }}
+
+/* double hairline between sections: a gray line and a fainter, shorter one */
+.divider {{ height: 5px; margin: 2.8rem 0 0;
+  background:
+    linear-gradient(90deg, transparent, {GRAY_LT} 50%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, {GRAY} 50%, transparent) bottom / 55% 1px no-repeat; }}
+
+/* placeholder for sections still waiting on data */
+.empty {{
+  border: 1px dashed {RULE}; padding: 1.3rem 1.4rem; color: {DIM};
+  font-size: .92rem; background: rgba(255,255,255,.012);
+}}
+.empty code {{ color: {BONE}; background: {PANEL}; }}
+
+.pill {{
+  display: inline-block; font-family: {MONO}; font-size: .66rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .1rem .5rem; border: 1px solid {BONE}; color: {BONE};
+}}
+.pill.soon {{ border-color: {RULE}; color: {DIM}; }}
+
+/* bordered cards: square, quiet (st.container(border=True)) */
+div[data-testid="stVerticalBlock"] {{
+  border-radius: 0 !important; border-color: {RULE} !important;
+}}
+button, a[data-testid="stBaseLinkButton-secondary"],
+a[data-testid="stBaseLinkButton-primary"] {{ border-radius: 0 !important; }}
+
+/* figures are white-background plots: give them a thin frame */
+div[data-testid="stImage"] img {{ border: 1px solid {RULE}; }}
+
+/* sidebar contents */
+section[data-testid="stSidebar"] {{
+  border-right: 1px solid;
+  border-image: linear-gradient(180deg, transparent, {GRAY} 25%, {GRAY} 75%, transparent) 1;
+}}
+section[data-testid="stSidebar"] a {{
+  color: {DIM}; text-decoration: none; display: block; padding: .22rem 0;
+  font-size: .92rem;
+}}
+section[data-testid="stSidebar"] a span {{
+  font-family: {MONO}; font-size: .7rem; color: {CRIMSON};
+  display: inline-block; width: 2.2rem;
+}}
+section[data-testid="stSidebar"] a:hover {{ color: {BONE}; }}
+.toc-h {{ font-family: {MONO}; font-size: .7rem; letter-spacing: .24em;
+         text-transform: uppercase; color: {BONE}; margin: .4rem 0 .8rem; }}
+
+footer {{ visibility: hidden; }}
+.foot {{
+  margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid;
+  border-image: linear-gradient(90deg, transparent, {GRAY_LT}, transparent) 1;
+  font-family: {MONO}; font-size: .66rem; letter-spacing: .12em;
+  text-transform: uppercase; color: {DIM}; text-align: center;
+}}
+</style>
+"""
+
+
+def inject():
+    # One line: Markdown ends an HTML block at a blank line, which would
+    # spill the rest of the stylesheet onto the page as text.
+    st.markdown(FONTS, unsafe_allow_html=True)
+    st.markdown(' '.join(CSS.split()), unsafe_allow_html=True)
+
+
+def hero(kicker: str, title: str, tagline: str):
+    st.markdown(
+        f'<div class="hero"><div class="kicker">{kicker}</div>'
+        f'<h1>{title}</h1><div class="rule"></div>'
+        f'<div class="tag">{tagline}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def section_heading(anchor: str, num: str, text: str, note: str = ''):
+    note_html = f'<span class="note">{note}</span>' if note else ''
+    st.markdown(
+        f'<div id="{anchor}" class="sec-h"><span class="num">{num}</span>'
+        f'<span class="ttl">{text}</span>{note_html}</div>',
+        unsafe_allow_html=True)
+
+
+def divider():
+    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
