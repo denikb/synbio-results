@@ -37,6 +37,7 @@ No code changes needed. Put files in the page's folder and reload:
 
 | folder | page |
 |---|---|
+| `assets/design/` | Construct design (shown before the results) |
 | `assets/microscopy/` | Fluorescence microscopy |
 | `assets/facs/` | Flow cytometry (FACS) |
 | `assets/growth/` | Growth curves |

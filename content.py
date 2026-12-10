@@ -43,6 +43,20 @@ master's students. This page collects our results, the analysis pipelines
 behind them and the apps we built along the way.
 '''
 
+# The design page, shown before the results. Same rules as a results page:
+# its folder is assets/design/.
+DESIGN = {
+    'key': 'design',
+    'title': 'Construct design',
+    'short': 'synthetic promoter, synthetic terminator, reporter choice',
+    'status': 'design rationale',
+    'intro': (
+        'The synthetic promoter, synthetic terminator and the two nuclear '
+        'fluorescent reporters we designed for p1f2, and the reasoning '
+        'behind each choice.'
+    ),
+}
+
 # The results pages. Add a dict to add a page; its folder is created for you
 # if it does not exist yet. 'short' is the page's subtitle, 'intro' its text
 # until a notes.md exists.

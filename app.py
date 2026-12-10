@@ -4,8 +4,10 @@ Group results site - data analysis, pipelines and vibe-coding apps.
     python -m streamlit run app.py
 
 One page per topic, reached from the dropdown menus in the top bar: Project
-(home), Results (one page per entry in content.SECTIONS) and Code
-(pipelines, software). Every page lists its sections in the sidebar.
+(home), Design (content.DESIGN), Results (one page per entry in
+content.SECTIONS) and Code (pipelines, software). The design page and the
+results pages are built the same way, from their folder under assets/.
+Every page lists its sections in the sidebar.
 Edit content.py for text and links; drop result files into
 assets/<section>/.
 """
@@ -14,7 +16,7 @@ import streamlit as st
 
 import style
 import wiki
-from content import APPS, BANNERS, INTRO, PIPELINES, SECTIONS, SITE
+from content import APPS, BANNERS, DESIGN, INTRO, PIPELINES, SECTIONS, SITE
 
 st.set_page_config(page_title=f"{SITE['group']} · Results", page_icon=None,
                    layout='wide')
@@ -39,7 +41,7 @@ def sidebar_course():
 # --------------------------------------------------------------------------
 def home():
     sections = wiki.split_sections(INTRO)
-    titles = [t for t, _ in sections] + ['Results', 'Code and apps']
+    titles = [t for t, _ in sections] + ['Design', 'Results', 'Code and apps']
     wiki.contents(titles)
     sidebar_course()
     wiki.page_top(KICKER, 'Results', SITE['tagline'], (),
@@ -50,7 +52,15 @@ def home():
         st.markdown(body)
 
     n = len(sections)
-    wiki.heading(n + 1, 'Results', 'one page each')
+    wiki.heading(n + 1, 'Design', 'what we built')
+    with st.container(border=True):
+        st.markdown(f'<span class="pill">{DESIGN["status"]}</span>'
+                    f'<div class="card-ttl">{DESIGN["title"]}</div>',
+                    unsafe_allow_html=True)
+        st.caption(sentence(DESIGN['short']))
+        st.page_link(DESIGN_PAGE, label='Open page →')
+
+    wiki.heading(n + 2, 'Results', 'one page each')
     cols = st.columns(len(SECTIONS))
     for col, sec in zip(cols, SECTIONS):
         with col, st.container(border=True):
@@ -60,7 +70,7 @@ def home():
             st.caption(sentence(sec['short']))
             st.page_link(RESULT_PAGES[sec['key']], label='Open page →')
 
-    wiki.heading(n + 2, 'Code and apps', 'source code')
+    wiki.heading(n + 3, 'Code and apps', 'source code')
     c1, c2 = st.columns(2)
     for col, page, name, what in (
             (c1, PIPELINES_PAGE, 'Analysis pipelines',
@@ -78,10 +88,12 @@ def home():
     wiki.footer(FOOT)
 
 
-def results(sec: dict):
+def results(sec: dict, group: str = 'Results'):
+    """A page built from assets/<key>/: used for the results pages and for
+    the design page, which works the same way."""
     def page():
         wiki.results_page(dict(sec, short=sentence(sec['short'])), KICKER,
-                          ('Results', sec['title']), FOOT,
+                          (group, sec['title']), FOOT,
                           BANNERS.get(sec['key']))
         sidebar_course()            # under the Contents list
     return page
@@ -135,6 +147,8 @@ def software():
 # navigation: dropdown menus in the top bar
 # --------------------------------------------------------------------------
 HOME_PAGE = st.Page(home, title='Home', url_path='home', default=True)
+DESIGN_PAGE = st.Page(results(DESIGN, 'Design'), title=DESIGN['title'],
+                      url_path=DESIGN['key'])
 RESULT_PAGES = {sec['key']: st.Page(results(sec), title=sec['title'],
                                     url_path=sec['key'])
                 for sec in SECTIONS}
@@ -144,6 +158,7 @@ SOFTWARE_PAGE = st.Page(software, title='Software', url_path='software')
 
 nav = st.navigation({
     'Project': [HOME_PAGE],
+    'Design': [DESIGN_PAGE],
     'Results': list(RESULT_PAGES.values()),
     'Code': [PIPELINES_PAGE, SOFTWARE_PAGE],
 }, position='top')
