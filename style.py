@@ -1,4 +1,7 @@
-"""style.py - dark, restrained look: near-black, bone white, one crimson accent."""
+"""style.py - dark, restrained look: near-black, bone white, one crimson accent.
+Shared by every page of the site; the layout pieces are in wiki.py."""
+
+import html
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -105,21 +108,84 @@ section[data-testid="stSidebar"] {{
   border-right: 1px solid;
   border-image: linear-gradient(180deg, transparent, {GRAY} 25%, {GRAY} 75%, transparent) 1;
 }}
-section[data-testid="stSidebar"] a {{
+section[data-testid="stSidebar"] .toc a {{
   color: {DIM}; text-decoration: none; display: block; padding: .22rem 0;
   font-size: .92rem;
 }}
-section[data-testid="stSidebar"] a span {{
+section[data-testid="stSidebar"] .toc a span {{
   font-family: {MONO}; font-size: .7rem; color: {CRIMSON};
   display: inline-block; width: 2.2rem;
 }}
-section[data-testid="stSidebar"] a:hover {{ color: {BONE}; }}
+section[data-testid="stSidebar"] .toc a:hover {{ color: {BONE}; }}
 /* the section currently on screen (set by scrollspy) */
-section[data-testid="stSidebar"] a {{ border-left: 2px solid transparent;
+section[data-testid="stSidebar"] .toc a {{ border-left: 2px solid transparent;
   padding-left: .6rem; margin-left: -.6rem; transition: color .15s, border-color .15s; }}
-section[data-testid="stSidebar"] a.active {{ color: {BONE}; border-left-color: {CRIMSON}; }}
+section[data-testid="stSidebar"] .toc a.active {{ color: {BONE}; border-left-color: {CRIMSON}; }}
 .toc-h {{ font-family: {MONO}; font-size: .7rem; letter-spacing: .24em;
          text-transform: uppercase; color: {BONE}; margin: .4rem 0 .8rem; }}
+
+/* --- multipage layout --------------------------------------------- */
+/* top bar with the dropdown menus: page background, gradient hairline */
+header[data-testid="stHeader"] {{ background: {BG};
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, transparent, {GRAY} 20%, {GRAY} 80%, transparent) 1; }}
+.block-container {{ padding-top: 4.2rem; }}
+.hero h1 a, .hero [data-testid="stHeaderActionElements"] {{ display: none !important; }}
+.hero-pill {{ margin-top: 1.1rem; }}
+/* banner photo: right two thirds, darkened, faded into the hero's black */
+.hero.has-img {{ padding-bottom: 3.4rem; }}
+.hero.has-img > * {{ position: relative; z-index: 2; }}
+.hero.has-img > .hero-img {{ position: absolute; z-index: 0; inset: 0 0 0 32%;
+  background-size: cover; background-repeat: no-repeat;
+  filter: grayscale(.3) brightness(.6) contrast(1.05); }}
+.hero.has-img > .hero-fade {{ position: absolute; z-index: 1; inset: 0;
+  background:
+    linear-gradient(90deg, #050405 32%, rgba(5,4,5,.82) 46%, rgba(5,4,5,.2) 78%, rgba(5,4,5,.35)),
+    radial-gradient(ellipse at 100% 0%, rgba(163,41,79,.35), transparent 55%); }}
+.hero.has-img h1 {{ text-shadow: 0 0 22px #050405, 0 0 6px #050405; }}
+.hero.has-img > .credit {{ position: absolute; z-index: 3; right: .8rem; bottom: .55rem;
+  font-family: {MONO}; font-size: .6rem; letter-spacing: .06em; color: {DIM}; }}
+.hero .credit a {{ color: {DIM}; text-decoration: none; border-bottom: 1px dotted {GRAY}; }}
+.hero .credit a:hover {{ color: {BONE}; }}
+.crumb a {{ color: {DIM}; text-decoration: none; }}
+.crumb a:hover {{ color: {BONE}; }}
+/* section headings sit under the fixed top bar when jumped to */
+.sec-h {{ scroll-margin-top: 5rem; }}
+/* cards linking to the other pages */
+.card-ttl {{ font-family: {SERIF}; font-size: 1.45rem; font-weight: 600;
+  color: {BONE}; line-height: 1.15; margin: .5rem 0 .2rem; }}
+/* back to top: square, crimson rule, like the pills */
+.to-top {{ position: fixed; right: 26px; bottom: 26px; z-index: 50;
+  width: 42px; height: 42px; border: 1px solid {CRIMSON}; background: {BG};
+  color: {BONE} !important; text-decoration: none !important;
+  display: flex; align-items: center; justify-content: center;
+  font-family: {MONO}; font-size: 1.1rem; }}
+.to-top:hover {{ background: {CRIMSON}; }}
+/* narrow windows: the sidebar lies over the page instead of squeezing it */
+body.sb-narrow section[data-testid="stSidebar"] {{ position: fixed !important;
+  top: 0; left: 0; height: 100vh; z-index: 999991;
+  box-shadow: 0 0 48px rgba(0,0,0,.75); }}
+/* the button that opens the sidebar: bottom left, mirrors back-to-top */
+.sb-open {{ position: fixed; left: 26px; bottom: 26px; z-index: 999990;
+  display: none; align-items: center; gap: .55rem; height: 42px; padding: 0 .9rem;
+  border: 1px solid {CRIMSON}; background: {BG}; color: {BONE}; cursor: pointer;
+  font-family: {MONO}; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }}
+.sb-open .ico {{ font-size: .95rem; letter-spacing: 0; color: {CRIMSON}; }}
+.sb-open:hover {{ background: {CRIMSON}; }}
+.sb-open:hover .ico {{ color: {BONE}; }}
+.sb-open.show {{ display: inline-flex; }}
+/* phones: smaller hero, photo behind the whole hero, no heading notes */
+@media (max-width: 640px) {{
+  .hero {{ padding: 2.6rem 1.3rem 2.6rem; }}
+  .hero h1 {{ font-size: 2.6rem !important; }}
+  .hero.has-img > .hero-img {{ inset: 0; }}
+  .hero.has-img > .hero-fade {{ background:
+    linear-gradient(180deg, rgba(5,4,5,.55), rgba(5,4,5,.88)),
+    radial-gradient(ellipse at 100% 0%, rgba(163,41,79,.35), transparent 55%); }}
+  .hero.has-img > .credit {{ left: 1.3rem; right: 1rem; }}
+  .sec-h .note {{ display: none; }}
+  .sec-h .ttl {{ font-size: 1.75rem; }}
+}}
 
 footer {{ visibility: hidden; }}
 .foot {{
@@ -139,11 +205,29 @@ def inject():
     st.markdown(' '.join(CSS.split()), unsafe_allow_html=True)
 
 
-def hero(kicker: str, title: str, tagline: str):
+def hero(kicker: str, title: str, tagline: str, status: str = '',
+         photo: dict | None = None):
+    """photo: a content.BANNERS entry - drawn darkened on the right, faded
+    into the hero, with its credit at the bottom right."""
+    pill = f'<div class="hero-pill"><span class="pill">{status}</span></div>' \
+        if status else ''
+    img = credit = ''
+    if photo:
+        filt = f";filter:{photo['filter']}" if photo.get('filter') else ''
+        img = (f'<div class="hero-img" style="background-image:url('
+               f"'app/static/banners/{photo['file']}');background-position:"
+               f"{photo['position']}{filt}\"></div><div class=\"hero-fade\"></div>")
+        lic = (f'<a href="{photo["license_url"]}" target="_blank">'
+               f'{photo["license"]}</a>' if photo['license_url']
+               else photo['license'])
+        credit = (f'<div class="credit"><a href="{photo["source"]}" '
+                  f'target="_blank">{html.escape(photo["what"])}</a> · '
+                  f'{html.escape(photo["author"])} · {lic}</div>')
     st.markdown(
-        f'<div class="hero"><div class="kicker">{kicker}</div>'
+        f'<div class="hero{" has-img" if photo else ""}">{img}'
+        f'<div class="kicker">{kicker}</div>'
         f'<h1>{title}</h1><div class="rule"></div>'
-        f'<div class="tag">{tagline}</div></div>',
+        f'<div class="tag">{tagline}</div>{pill}{credit}</div>',
         unsafe_allow_html=True,
     )
 
@@ -180,7 +264,7 @@ if (!win.__scrollspy) {
     if (main && main.scrollTop + main.clientHeight >= main.scrollHeight - 4) {
       current = heads[heads.length - 1].id;      // at the very bottom
     }
-    doc.querySelectorAll('section[data-testid="stSidebar"] a[href^="#"]').forEach(a =>
+    doc.querySelectorAll('section[data-testid="stSidebar"] .toc a[href^="#"]').forEach(a =>
       a.classList.toggle('active', a.getAttribute('href') === '#' + current));
   };
   doc.addEventListener('scroll', update, {capture: true, passive: true});
@@ -188,9 +272,61 @@ if (!win.__scrollspy) {
   setInterval(update, 1000);                     // catches re-renders
   update();
 }
+
+// Sidebar on narrow windows. Below MIN_MAIN px of main column (a phone, or a
+// narrowed window) the sidebar folds away and comes back when the window is
+// wide again; a 'Contents' button (bottom left) opens it on demand. On narrow
+// windows it then lies over the page, and closes after a section is picked.
+if (!win.__sidebarFit) {
+  win.__sidebarFit = true;
+  const MIN_MAIN = 820, SIDEBAR = 300;
+  const bar = () => doc.querySelector('section[data-testid="stSidebar"]');
+  const openBtn = () => doc.querySelector('[data-testid="stExpandSidebarButton"]');
+  const closeBtn = () => doc.querySelector('[data-testid="stSidebarCollapseButton"] button');
+  const isOpen = () => {
+    const s = bar();
+    if (!s) return false;
+    const r = s.getBoundingClientRect();
+    return r.width > 50 && r.right > 50;
+  };
+  const narrow = () => win.innerWidth - SIDEBAR < MIN_MAIN;
+
+  const btn = doc.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sb-open';
+  btn.setAttribute('aria-label', 'Open the contents');
+  btn.innerHTML = '<span class="ico">&#9776;</span><span class="lab">Contents</span>';
+  btn.addEventListener('click', () => { const b = openBtn(); if (b) b.click(); });
+  doc.body.appendChild(btn);
+
+  let wasNarrow = null;
+  const fit = () => {
+    const n = narrow();
+    if (n !== wasNarrow) {
+      if (n && isOpen()) { const b = closeBtn(); if (b) b.click(); }
+      else if (!n && wasNarrow && !isOpen()) { const b = openBtn(); if (b) b.click(); }
+      wasNarrow = n;
+    }
+    doc.body.classList.toggle('sb-narrow', n);
+    // on phones Streamlit moves the page menus into the sidebar
+    const menus = !!doc.querySelector('section[data-testid="stSidebar"] [data-testid="stSidebarNav"]');
+    btn.querySelector('.lab').textContent = menus ? 'Menu' : 'Contents';
+    btn.classList.toggle('show', !!bar() && !isOpen());
+  };
+  // picking a section on a narrow window closes the overlay
+  doc.addEventListener('click', e => {
+    if (narrow() && e.target.closest && e.target.closest('section[data-testid="stSidebar"] .toc a'))
+      setTimeout(() => { const b = closeBtn(); if (b) b.click(); }, 60);
+  }, true);
+  win.addEventListener('resize', fit);
+  setInterval(fit, 400);                         // catches re-renders and page changes
+  setTimeout(fit, 300);
+}
 </script>
 """
 
 
 def scrollspy():
+    """Contents highlighting and the narrow-window sidebar, both in one
+    zero-height component."""
     components.html(SCROLLSPY, height=0)
