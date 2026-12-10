@@ -146,7 +146,7 @@ PIPELINES = [
         'name': 'yeast ND2 microscopy pipeline',
         'what': 'ND2 reading, background correction, Cellpose segmentation, '
                 'per-cell and nuclear fluorescence, QC previews.',
-        'url': None,
+        'url': 'https://github.com/denikb/yeast-nd2-pipeline',
     },
     {
         'name': 'FACS analysis',
