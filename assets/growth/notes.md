@@ -15,7 +15,7 @@ with cuvette or flask values.
   (Figures 17 and 19; Table 10).
 - **No effect of the construct on growth.** Averaged over the four groups,
   the constructs span 79.8–82.0 min, a range of 2.2 min. Duplicate wells of
-  one strain differ by 0.5–4.1 min, and the BY4741 duplicate by 1.5 min, so
+  one strain differ by 0.5–4.0 min, and the BY4741 duplicate by 1.5 min, so
   the differences between constructs are within well-to-well noise (Figure 19;
   Table 9).
 - **No burden signal.** Growth does not follow expression. Group 3's
