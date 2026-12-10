@@ -1,0 +1,1 @@
+Median nuclear fraction per strain and clone, with 95% bootstrap CI.

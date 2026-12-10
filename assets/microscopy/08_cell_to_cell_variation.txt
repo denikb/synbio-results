@@ -1,0 +1,1 @@
+Cell-to-cell variation: each cell divided by its clone mean, so the width of each curve shows the noise.

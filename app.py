@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+from PIL import Image
 
 import style
 from content import APPS, INTRO, PIPELINES, SECTIONS, SITE
@@ -72,6 +73,27 @@ def render_table(path: Path, key: str, plot: bool):
                            key=f'dl-{key}-{path.name}')
 
 
+def is_wide(path: Path) -> bool:
+    """Wider than 1.8:1, or a vector image whose size we do not read."""
+    if path.suffix.lower() == '.svg':
+        return True
+    with Image.open(path) as im:
+        w, h = im.size
+    return w / h > 1.8
+
+
+def figure_row(images: list[Path]):
+    """One wide figure full width, or up to two figures side by side."""
+    if not images:
+        return
+    cols = [st.container()] if is_wide(images[0]) else st.columns(2)
+    for col, img in zip(cols, images):
+        with col:
+            with st.container(border=True):
+                st.image(str(img), width='stretch')
+                st.caption(caption_for(img))
+
+
 def render_section(sec: dict, num: int):
     folder = ASSETS / sec['key']
     folder.mkdir(parents=True, exist_ok=True)
@@ -94,14 +116,20 @@ def render_section(sec: dict, num: int):
     images = [f for f in files if f.suffix.lower() in IMAGE_EXT]
     tables = [f for f in files if f.suffix.lower() in TABLE_EXT]
 
-    # tall figures read better full width; small ones go two per row
-    for i in range(0, len(images), 2):
-        cols = st.columns(2) if len(images) > 1 else [st.container()]
-        for col, img in zip(cols, images[i:i + 2]):
-            with col:
-                with st.container(border=True):
-                    st.image(str(img), width='stretch')
-                    st.caption(caption_for(img))
+    # wide figures (multi-panel plots) get the full width; the rest go two
+    # per row, in file order
+    pending = []
+    for img in images:
+        if is_wide(img):
+            figure_row(pending)
+            pending = []
+            figure_row([img])
+        else:
+            pending.append(img)
+            if len(pending) == 2:
+                figure_row(pending)
+                pending = []
+    figure_row(pending)
 
     for t in tables:
         render_table(t, sec['key'], plot=sec['key'] == 'growth')

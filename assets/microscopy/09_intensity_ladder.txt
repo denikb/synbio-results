@@ -1,0 +1,1 @@
+Intensity ladder. Total fluorescence per cell (log axis) of the PGK1, ENO2 and CDC19 reference fusions next to our constructs, per channel.

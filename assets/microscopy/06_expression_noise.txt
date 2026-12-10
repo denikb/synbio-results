@@ -1,0 +1,1 @@
+Expression noise (CV squared) per clone, raw and TagBFP-normalised, with 95% bootstrap CI.

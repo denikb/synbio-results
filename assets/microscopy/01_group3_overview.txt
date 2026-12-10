@@ -1,0 +1,1 @@
+Raw images, field 0 of each G3 well: brightfield, reporter channel and TagBFP, same contrast per channel across wells.

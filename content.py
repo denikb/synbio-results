@@ -41,7 +41,7 @@ SECTIONS = [
         'key': 'microscopy',
         'title': 'Fluorescence microscopy',
         'short': 'cell segmentation, total vs nuclear fluorescence',
-        'status': 'in progress',
+        'status': 'full run analysed',
         'intro': (
             'Quantitative fluorescence microscopy of the p1f2 reporter strains. '
             'Cells are segmented, and total cellular and nuclear fluorescence '

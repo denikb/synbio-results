@@ -1,0 +1,1 @@
+Mean expression per strain and clone, raw and TagBFP-normalised, with 95% bootstrap CI.

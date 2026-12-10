@@ -1,0 +1,1 @@
+Noise vs expression level for our clones and the control strains. Noise falls as expression rises, so promoters are best compared at similar expression.
