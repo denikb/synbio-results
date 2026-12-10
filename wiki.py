@@ -101,8 +101,8 @@ def contents(titles: list[str]):
     links = ''.join(f'<a href="#{slug(t)}"><span>{i:02d}</span>'
                     f'{html.escape(t)}</a>' for i, t in enumerate(titles, 1))
     with st.sidebar:
-        st.markdown(f'<div class="toc-h">Contents</div>{links}',
-                    unsafe_allow_html=True)
+        st.markdown(f'<div class="toc"><div class="toc-h">Contents</div>'
+                    f'{links}</div>', unsafe_allow_html=True)
 
 
 def back_to_top():

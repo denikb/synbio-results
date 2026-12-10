@@ -25,6 +25,12 @@ A small wiki with a top bar of dropdown menus:
 Every page has a banner, a breadcrumb, a title and subtitle, and a
 **Contents** list on the left that follows the section on screen.
 
+On a phone or a narrow window (less than about 820 px left for the page) the
+sidebar folds away by itself and comes back when the window is wide again.
+The **Contents** button at the bottom left (**Menu** on phones, where the
+sidebar also holds the page menus) opens it over the page; picking a section
+closes it again.
+
 ## Adding results
 
 No code changes needed. Put files in the page's folder and reload:
