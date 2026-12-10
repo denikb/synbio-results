@@ -82,6 +82,63 @@ SECTIONS = [
     },
 ]
 
+# Banner photo of each page: a file in static/banners/, which part of it to
+# show (CSS background-position), optionally a CSS filter instead of the
+# default darkening, and its credit. All from Wikimedia Commons;
+# CC BY / CC BY-SA require the credit, keep it when you swap a photo.
+BANNERS = {
+    'home': {
+        'file': 'home.jpg', 'position': 'center 40%',
+        'what': 'Saccharomyces cerevisiae, scanning electron micrograph',
+        'author': 'Mogana Das Murtey & Patchamuthu Ramasamy',
+        'source': 'https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_SEM.jpg',
+        'license': 'CC BY 3.0',
+        'license_url': 'https://creativecommons.org/licenses/by/3.0',
+    },
+    'microscopy': {
+        'file': 'microscopy.jpg', 'position': 'center 85%',
+        # a dark photo: keep its blue excitation light, darken less
+        'filter': 'saturate(1.1) brightness(.85)',
+        'what': 'Fluorescence microscope',
+        'author': 'Olivier Dugornay (Ifremer)',
+        'source': 'https://commons.wikimedia.org/wiki/File:Microscope_%C3%A0_fluorescence_(Ifremer_00642-75447_-_30190).jpg',
+        'license': 'CC BY 4.0',
+        'license_url': 'https://creativecommons.org/licenses/by/4.0',
+    },
+    'facs': {
+        'file': 'facs.jpg', 'position': 'center 45%',
+        'what': 'Flow cytometer',
+        'author': 'Biol',
+        'source': 'https://commons.wikimedia.org/wiki/File:FACS-toestel.JPG',
+        'license': 'public domain',
+        'license_url': '',
+    },
+    'growth': {
+        'file': 'growth.jpg', 'position': 'center 60%',
+        'what': 'Microplate reader',
+        'author': 'Pdcook',
+        'source': 'https://commons.wikimedia.org/wiki/File:Microplate_reader.jpg',
+        'license': 'CC BY-SA 3.0',
+        'license_url': 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
+    'pipelines': {
+        'file': 'pipelines.jpg', 'position': 'center',
+        'what': 'Code on a screen',
+        'author': 'Sai Kiran Anagani',
+        'source': 'https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg',
+        'license': 'CC0',
+        'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    'software': {
+        'file': 'software.jpg', 'position': 'center 40%',
+        'what': 'Laptop',
+        'author': 'Tirza van Dijk',
+        'source': 'https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg',
+        'license': 'CC0',
+        'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+}
+
 # GitHub repositories of finished data-analysis pipelines.
 # url=None shows the card with a "link coming soon" note.
 PIPELINES = [

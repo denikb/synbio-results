@@ -56,6 +56,16 @@ No code changes needed. Put files in the page's folder and reload:
 - Adding a figure renumbers the ones after it, so check the references in
   that page's `notes.md`.
 
+## Banner photos
+
+Each page's hero shows a photo from `static/banners/` (served by Streamlit's
+static file serving, switched on in `.streamlit/config.toml`). Which file,
+which part of it, and its credit are set in `BANNERS` in `content.py`. All
+current photos are from Wikimedia Commons (CC0, public domain, CC BY,
+CC BY-SA); the credit line in the banner is required by the CC BY and
+CC BY-SA licences, so update it when you swap a photo. Keep photos about
+1600 px wide.
+
 Text, pipeline links and app links live in `content.py`; page layout in
 `wiki.py` and `app.py`; styling in `style.py` and `.streamlit/config.toml`.
 

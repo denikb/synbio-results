@@ -76,11 +76,12 @@ def citations(text: str) -> list[tuple[str, int]]:
 # page furniture
 # --------------------------------------------------------------------------
 def page_top(kicker: str, title: str, tagline: str, trail: tuple[str, ...],
-             status: str = ''):
-    """Hero, then the breadcrumb: Home / ... / current page (only Home is a
-    link, the current page is highlighted)."""
+             status: str = '', photo: dict | None = None):
+    """Hero (with the page's banner photo), then the breadcrumb:
+    Home / ... / current page (only Home is a link, the current page is
+    highlighted)."""
     st.markdown('<div id="page-top"></div>', unsafe_allow_html=True)
-    style.hero(kicker, title, tagline, status)
+    style.hero(kicker, title, tagline, status, photo)
     parts = ['<a href="/" target="_self">Home</a>'] + \
         [html.escape(t) for t in trail[:-1]]
     if trail:
@@ -218,7 +219,8 @@ def render_figures(images: list[tuple[Path, str]]):
 # --------------------------------------------------------------------------
 # a whole results page
 # --------------------------------------------------------------------------
-def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str):
+def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str,
+                 photo: dict | None = None):
     folder = ASSETS / sec['key']
     notes = folder / 'notes.md'
     sections = split_sections(notes.read_text(encoding='utf-8')
@@ -251,7 +253,7 @@ def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str):
         placed[len(sections) - 1] = []
 
     contents([t for t, _ in sections])
-    page_top(kicker, sec['title'], sec['short'], trail, sec['status'])
+    page_top(kicker, sec['title'], sec['short'], trail, sec['status'], photo)
 
     for i, (head, body) in enumerate(sections):
         heading(i + 1, head)

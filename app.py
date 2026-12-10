@@ -14,7 +14,7 @@ import streamlit as st
 
 import style
 import wiki
-from content import APPS, INTRO, PIPELINES, SECTIONS, SITE
+from content import APPS, BANNERS, INTRO, PIPELINES, SECTIONS, SITE
 
 st.set_page_config(page_title=f"{SITE['group']} · Results", page_icon=None,
                    layout='wide')
@@ -42,7 +42,8 @@ def home():
     titles = [t for t, _ in sections] + ['Results', 'Code and apps']
     wiki.contents(titles)
     sidebar_course()
-    wiki.page_top(KICKER, 'Results', SITE['tagline'], ())
+    wiki.page_top(KICKER, 'Results', SITE['tagline'], (),
+                  photo=BANNERS.get('home'))
 
     for i, (head, body) in enumerate(sections, 1):
         wiki.heading(i, head, 'the course and the team' if i == 1 else '')
@@ -80,7 +81,8 @@ def home():
 def results(sec: dict):
     def page():
         wiki.results_page(dict(sec, short=sentence(sec['short'])), KICKER,
-                          ('Results', sec['title']), FOOT)
+                          ('Results', sec['title']), FOOT,
+                          BANNERS.get(sec['key']))
         sidebar_course()            # under the Contents list
     return page
 
@@ -89,7 +91,7 @@ def pipelines():
     wiki.contents([sentence(p['name']) for p in PIPELINES])
     sidebar_course()
     wiki.page_top(KICKER, 'Analysis pipelines', 'The code behind the figures',
-                  ('Code', 'Analysis pipelines'))
+                  ('Code', 'Analysis pipelines'), photo=BANNERS.get('pipelines'))
     for i, p in enumerate(PIPELINES, 1):
         wiki.heading(i, sentence(p['name']), 'source code')
         st.markdown(sentence(p['what']))
@@ -106,7 +108,7 @@ def software():
     wiki.contents([a['name'] for a in APPS])
     sidebar_course()
     wiki.page_top(KICKER, 'Software', 'Apps from the vibe-coding challenges',
-                  ('Code', 'Software'))
+                  ('Code', 'Software'), photo=BANNERS.get('software'))
     for i, a in enumerate(APPS, 1):
         wiki.heading(i, a['name'], a['challenge'])
         st.write(a['what'])

@@ -1,6 +1,8 @@
 """style.py - dark, restrained look: near-black, bone white, one crimson accent.
 Shared by every page of the site; the layout pieces are in wiki.py."""
 
+import html
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -130,6 +132,21 @@ header[data-testid="stHeader"] {{ background: {BG};
 .block-container {{ padding-top: 4.2rem; }}
 .hero h1 a, .hero [data-testid="stHeaderActionElements"] {{ display: none !important; }}
 .hero-pill {{ margin-top: 1.1rem; }}
+/* banner photo: right two thirds, darkened, faded into the hero's black */
+.hero.has-img {{ padding-bottom: 3.4rem; }}
+.hero.has-img > * {{ position: relative; z-index: 2; }}
+.hero.has-img > .hero-img {{ position: absolute; z-index: 0; inset: 0 0 0 32%;
+  background-size: cover; background-repeat: no-repeat;
+  filter: grayscale(.3) brightness(.6) contrast(1.05); }}
+.hero.has-img > .hero-fade {{ position: absolute; z-index: 1; inset: 0;
+  background:
+    linear-gradient(90deg, #050405 32%, rgba(5,4,5,.82) 46%, rgba(5,4,5,.2) 78%, rgba(5,4,5,.35)),
+    radial-gradient(ellipse at 100% 0%, rgba(163,41,79,.35), transparent 55%); }}
+.hero.has-img h1 {{ text-shadow: 0 0 22px #050405, 0 0 6px #050405; }}
+.hero.has-img > .credit {{ position: absolute; z-index: 3; right: .8rem; bottom: .55rem;
+  font-family: {MONO}; font-size: .6rem; letter-spacing: .06em; color: {DIM}; }}
+.hero .credit a {{ color: {DIM}; text-decoration: none; border-bottom: 1px dotted {GRAY}; }}
+.hero .credit a:hover {{ color: {BONE}; }}
 .crumb a {{ color: {DIM}; text-decoration: none; }}
 .crumb a:hover {{ color: {BONE}; }}
 /* section headings sit under the fixed top bar when jumped to */
@@ -163,13 +180,29 @@ def inject():
     st.markdown(' '.join(CSS.split()), unsafe_allow_html=True)
 
 
-def hero(kicker: str, title: str, tagline: str, status: str = ''):
+def hero(kicker: str, title: str, tagline: str, status: str = '',
+         photo: dict | None = None):
+    """photo: a content.BANNERS entry - drawn darkened on the right, faded
+    into the hero, with its credit at the bottom right."""
     pill = f'<div class="hero-pill"><span class="pill">{status}</span></div>' \
         if status else ''
+    img = credit = ''
+    if photo:
+        filt = f";filter:{photo['filter']}" if photo.get('filter') else ''
+        img = (f'<div class="hero-img" style="background-image:url('
+               f"'app/static/banners/{photo['file']}');background-position:"
+               f"{photo['position']}{filt}\"></div><div class=\"hero-fade\"></div>")
+        lic = (f'<a href="{photo["license_url"]}" target="_blank">'
+               f'{photo["license"]}</a>' if photo['license_url']
+               else photo['license'])
+        credit = (f'<div class="credit"><a href="{photo["source"]}" '
+                  f'target="_blank">{html.escape(photo["what"])}</a> · '
+                  f'{html.escape(photo["author"])} · {lic}</div>')
     st.markdown(
-        f'<div class="hero"><div class="kicker">{kicker}</div>'
+        f'<div class="hero{" has-img" if photo else ""}">{img}'
+        f'<div class="kicker">{kicker}</div>'
         f'<h1>{title}</h1><div class="rule"></div>'
-        f'<div class="tag">{tagline}</div>{pill}</div>',
+        f'<div class="tag">{tagline}</div>{pill}{credit}</div>',
         unsafe_allow_html=True,
     )
 
