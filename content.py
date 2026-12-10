@@ -52,8 +52,8 @@ SECTIONS = [
     {
         'key': 'facs',
         'title': 'Flow cytometry (FACS)',
-        'short': 'mean fluorescence and expression noise per strain',
-        'status': 'waiting for data',
+        'short': 'promoter activity relative to TEF1, expression noise',
+        'status': 'full run analysed',
         'intro': (
             'Single-cell fluorescence of each construct by flow cytometry: '
             'mean expression and cell-to-cell noise, green vs red reporter '
@@ -63,12 +63,11 @@ SECTIONS = [
     {
         'key': 'growth',
         'title': 'Growth curves',
-        'short': 'OD600 time courses, fitness cost of expression',
-        'status': 'waiting for data',
+        'short': 'OD600 time courses, doubling times, fitness cost of expression',
+        'status': 'full run analysed',
         'intro': (
             'OD600 time courses in SC medium to estimate the fitness cost of '
-            'high reporter expression. A CSV with time in the first column '
-            'and one column per strain is plotted automatically.'
+            'high reporter expression.'
         ),
     },
 ]

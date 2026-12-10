@@ -1,0 +1,2 @@
+Mean doubling time per construct and group
+Mean over the wells of each construct; only construct #1 (pSyn1-GFP) was plated in duplicate, so only it has a spread.

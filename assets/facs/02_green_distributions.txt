@@ -1,0 +1,2 @@
+Green fluorescence of the group 3 constructs
+Single-cell fluorescence in the 488-B-A detector (asinh axis) for pSyn1-GFP and pTEF-GFP, two tubes each; the YDK901-1 background is drawn in grey. The two pTEF-GFP tubes superimpose.

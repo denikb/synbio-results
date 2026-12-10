@@ -1,0 +1,2 @@
+Expression noise against expression level
+Background-corrected CV² against the background-corrected median for every sample in its reporter channel. The dashed line has slope −1, the scaling expected if expression level alone sets the noise.

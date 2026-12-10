@@ -1,0 +1,2 @@
+Gating of the group 3 samples
+Forward against side scatter for the two non-fluorescent control strains and the eight group 3 tubes, on shared logarithmic axes. Events retained by the gate are drawn in colour, excluded events in grey. (A) BY4741; (B) YDK901-1, used as the background; (C–J) G3 pSyn1-GFP, pTEF-GFP, pSyn2-RFP and pTEF-RFP, two tubes each.

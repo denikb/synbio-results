@@ -1,0 +1,2 @@
+Fluorescence of the group 3 tubes
+Statistics in each construct's reporter channel. Background is the YDK901-1 strain, whose scatter matches the constructs; corrected median = sample median − background median. Every tube is above the limit of quantification (99th percentile of the background).

@@ -81,7 +81,7 @@ def load_table(path: str, mtime: float) -> pd.DataFrame:
     return pd.read_csv(p, sep='\t' if p.suffix == '.tsv' else ',')
 
 
-def render_table(path: Path, key: str, plot: bool):
+def render_table(path: Path, key: str):
     try:
         df = load_table(str(path), path.stat().st_mtime)
     except ImportError:
@@ -90,11 +90,6 @@ def render_table(path: Path, key: str, plot: bool):
         return
     # tables carry their caption above, figures below, as in a paper
     st.markdown(caption_html(path), unsafe_allow_html=True)
-    if plot and df.shape[1] >= 2:
-        x = df.columns[0]
-        num = df.select_dtypes('number').columns.drop(x, errors='ignore')
-        if len(num):
-            st.line_chart(df, x=x, y=list(num))
     first = [c for c in ID_COLUMNS if c in df.columns]
     shown = df[first + [c for c in df.columns if c not in first]]
     st.dataframe(shown, width='stretch', hide_index=True,
@@ -160,7 +155,7 @@ def render_section(sec: dict, num: int):
     figure_row(pending)
 
     for t in tables:
-        render_table(t, sec['key'], plot=sec['key'] == 'growth')
+        render_table(t, sec['key'])
 
 
 # --------------------------------------------------------------------------

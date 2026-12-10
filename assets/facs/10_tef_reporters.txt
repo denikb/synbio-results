@@ -1,0 +1,2 @@
+Brightness of each group's reporters
+Background-corrected median of the TEF1 construct, geometric mean of two tubes, and its fraction of the brightest group in the same channel. The promoter is identical, so this compares the reporters the groups designed. G2's TEF1-RFP strain does not rise above background.
