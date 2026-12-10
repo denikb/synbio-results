@@ -23,7 +23,7 @@ No code changes needed. Put files in the section's folder and reload:
 | `assets/growth/` | Growth curves |
 
 - Images (`.png .jpg .svg ...`) are shown as figures; tables (`.csv .tsv .xlsx`)
-  as tables. In `growth/`, a CSV with time in the first column is plotted.
+  as tables.
 - Files are shown in name order: prefix them `01_`, `02_`, ...
 - Figures and tables are numbered automatically through the whole page
   (Figure 1, 2, ... and Table 1, 2, ...), in section order and then file order.

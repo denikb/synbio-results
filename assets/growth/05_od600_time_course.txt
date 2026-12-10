@@ -1,2 +1,2 @@
 OD600 time course of the group 3 wells
-Blank-corrected OD600 every 5 min for the group 3 constructs and the parental strains; hover the chart to read single values. Plate-reader OD on a 24-well plate, not comparable with cuvette OD.
+Blank-corrected OD600 every 5 min for the group 3 constructs and the parental strains, the data behind the group 3 growth figure. Plate-reader OD on a 24-well plate, not comparable with cuvette OD.

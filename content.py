@@ -67,8 +67,7 @@ SECTIONS = [
         'status': 'full run analysed',
         'intro': (
             'OD600 time courses in SC medium to estimate the fitness cost of '
-            'high reporter expression. A CSV with time in the first column '
-            'and one column per strain is plotted automatically.'
+            'high reporter expression.'
         ),
     },
 ]
