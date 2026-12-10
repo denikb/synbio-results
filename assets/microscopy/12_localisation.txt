@@ -1,1 +1,2 @@
-Median nuclear fraction per strain and clone, with 95% bootstrap CI.
+Nuclear localisation per strain and clone
+Median nuclear fraction with 95% bootstrap CI and the expected localisation of each reference strain.

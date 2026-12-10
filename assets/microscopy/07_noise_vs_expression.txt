@@ -1,1 +1,2 @@
-Noise vs expression level for our clones and the control strains. Noise falls as expression rises, so promoters are best compared at similar expression.
+Noise as a function of expression level
+CV² against mean fluorescence for our clones (colour) and the control strains (grey), with 95% bootstrap CI. Noise decreases as expression increases, so promoters are best compared at similar expression levels.

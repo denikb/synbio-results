@@ -1,1 +1,2 @@
-Raw images, field 0 of each G3 well: brightfield, reporter channel and TagBFP, same contrast per channel across wells.
+Representative raw images
+Field 0 of each Group 3 well: brightfield (left), reporter channel (middle) and TagBFP (right). Display contrast is identical for each channel across wells.

@@ -6,6 +6,7 @@ Group results hub - data analysis, pipelines and vibe-coding apps in one page.
 Edit content.py for text and links; drop result files into assets/<section>/.
 """
 
+import html
 from pathlib import Path
 
 import pandas as pd
@@ -31,15 +32,45 @@ style.inject()
 # --------------------------------------------------------------------------
 # helpers
 # --------------------------------------------------------------------------
-def caption_for(path: Path) -> str:
-    """Sidecar <name>.txt wins; otherwise a tidied file name."""
+def result_files(sec: dict) -> list[Path]:
+    folder = ASSETS / sec['key']
+    folder.mkdir(parents=True, exist_ok=True)
+    return sorted(f for f in folder.iterdir()
+                  if f.suffix.lower() in IMAGE_EXT | TABLE_EXT)
+
+
+def number_results() -> dict[Path, str]:
+    """'Figure 1', 'Table 1', ... numbered through the whole page, in
+    section order and then file order, like a paper."""
+    labels, n_fig, n_tab = {}, 0, 0
+    for sec in SECTIONS:
+        for f in result_files(sec):
+            if f.suffix.lower() in IMAGE_EXT:
+                n_fig += 1
+                labels[f] = f'Figure {n_fig}'
+            else:
+                n_tab += 1
+                labels[f] = f'Table {n_tab}'
+    return labels
+
+
+def caption_for(path: Path) -> tuple[str, str]:
+    """(title, explanation) from the sidecar <name>.txt: first line is the
+    title, the rest the explanation. Without one, a tidied file name."""
     side = path.with_suffix('.txt')
     if side.exists():
-        return side.read_text(encoding='utf-8').strip()
+        title, _, body = side.read_text(encoding='utf-8').strip().partition('\n')
+        return title.strip().rstrip('.'), ' '.join(body.split())
     stem = path.stem
     if stem[:2].isdigit() and stem[2:3] == '_':
         stem = stem[3:]
-    return stem.replace('_', ' ')
+    return stem.replace('_', ' ').capitalize(), ''
+
+
+def caption_html(path: Path) -> str:
+    title, body = caption_for(path)
+    return (f'<div class="figcap"><b>{LABELS[path]}.</b> '
+            f'<b>{html.escape(title)}.</b> {html.escape(body)}</div>')
 
 
 @st.cache_data
@@ -57,20 +88,19 @@ def render_table(path: Path, key: str, plot: bool):
         st.warning(f'{path.name}: install `openpyxl` to read .xlsx, '
                    'or save the sheet as CSV.')
         return
-    st.markdown(f'**{caption_for(path)}**  '
-                f'<span class="pill">{len(df):,} rows · {df.shape[1]} cols</span>',
-                unsafe_allow_html=True)
+    # tables carry their caption above, figures below, as in a paper
+    st.markdown(caption_html(path), unsafe_allow_html=True)
     if plot and df.shape[1] >= 2:
         x = df.columns[0]
         num = df.select_dtypes('number').columns.drop(x, errors='ignore')
         if len(num):
             st.line_chart(df, x=x, y=list(num))
-    with st.expander('Show table', expanded=not plot and len(df) <= 20):
-        first = [c for c in ID_COLUMNS if c in df.columns]
-        shown = df[first + [c for c in df.columns if c not in first]]
-        st.dataframe(shown, width='stretch', height=320, hide_index=True)
-        st.download_button('Download', path.read_bytes(), file_name=path.name,
-                           key=f'dl-{key}-{path.name}')
+    first = [c for c in ID_COLUMNS if c in df.columns]
+    shown = df[first + [c for c in df.columns if c not in first]]
+    st.dataframe(shown, width='stretch', hide_index=True,
+                 height=min(38 + 35 * len(df), 320))
+    st.download_button(f'Download {LABELS[path]} (CSV)', path.read_bytes(),
+                       file_name=path.name, key=f'dl-{key}-{path.name}')
 
 
 def is_wide(path: Path) -> bool:
@@ -91,12 +121,11 @@ def figure_row(images: list[Path]):
         with col:
             with st.container(border=True):
                 st.image(str(img), width='stretch')
-                st.caption(caption_for(img))
+                st.markdown(caption_html(img), unsafe_allow_html=True)
 
 
 def render_section(sec: dict, num: int):
     folder = ASSETS / sec['key']
-    folder.mkdir(parents=True, exist_ok=True)
     style.section_heading(sec['key'], f'{num:02d}', sec['title'],
                           sec['status'])
 
@@ -104,8 +133,7 @@ def render_section(sec: dict, num: int):
     st.markdown(notes.read_text(encoding='utf-8') if notes.exists()
                 else sec['intro'])
 
-    files = sorted(f for f in folder.iterdir()
-                   if f.suffix.lower() in IMAGE_EXT | TABLE_EXT)
+    files = result_files(sec)
     if not files:
         st.markdown(
             f'<div class="empty">No results yet. Add figures or tables to '
@@ -161,6 +189,7 @@ st.markdown('<div class="crumb">Home / <b>Results</b></div>',
 style.section_heading('about', '00', 'About', 'the course and the team')
 st.markdown(INTRO)
 
+LABELS = number_results()
 for i, sec in enumerate(SECTIONS, 1):
     style.divider()
     render_section(sec, i)

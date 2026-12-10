@@ -1,1 +1,2 @@
-Mean expression per strain and clone, raw and TagBFP-normalised, with 95% bootstrap CI.
+Expression per strain and clone
+Mean and median fluorescence per cell, raw and TagBFP-normalised, with 95% bootstrap CI, cell numbers and cells excluded as TagBFP-negative.

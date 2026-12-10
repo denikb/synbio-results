@@ -1,1 +1,2 @@
-Expression noise (CV, CV squared) per strain and clone, with 95% bootstrap CI.
+Expression noise per strain and clone
+Mean, standard deviation, CV and CV² of single-cell fluorescence with 95% bootstrap CI.

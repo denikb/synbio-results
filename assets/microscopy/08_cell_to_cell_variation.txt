@@ -1,1 +1,2 @@
-Cell-to-cell variation: each cell divided by its clone mean, so the width of each curve shows the noise.
+Cell-to-cell variation
+Single-cell fluorescence divided by the clone mean. The width of each distribution reflects the expression noise (CV given in the legend).

@@ -1,1 +1,2 @@
-Cell segmentation (Cellpose) of one field, WellE01: cell outlines on brightfield, outlines and nuclei on the green channel, and the label image.
+Cell segmentation
+Cellpose segmentation of one field (WellE01): cell outlines on brightfield (left), cell outlines and detected nuclei on the green channel (middle), and the resulting label image (right).

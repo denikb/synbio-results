@@ -1,1 +1,2 @@
-Synthetic / TEF promoter ratios, pooled and for every clone pair, with 95% bootstrap CI.
+Promoter ratios
+Synthetic/TEF ratio of mean fluorescence per cell, raw and TagBFP-normalised, pooled and for every clone pair, with 95% bootstrap CI.

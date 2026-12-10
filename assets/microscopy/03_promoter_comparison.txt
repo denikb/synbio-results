@@ -1,1 +1,2 @@
-Promoter comparison. Mean fluorescence per cell of the synthetic promoter vs the TEF reference, per clone with 95% bootstrap CI (left, middle), and the synthetic/TEF ratio (right): 0.20 in green, 0.34 in red.
+Synthetic promoter strength relative to TEF
+Mean fluorescence per cell in the green (mNeonGreen) and red (mScarlet-I) channels. Bars show the mean of clone means; markers show individual clones (circle, clone 1; square, clone 2) with 95% bootstrap CI. Right: synthetic/TEF ratio, pooled only where the two clones agree.

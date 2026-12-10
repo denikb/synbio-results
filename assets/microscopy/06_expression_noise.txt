@@ -1,1 +1,2 @@
-Expression noise (CV squared) per clone, raw and TagBFP-normalised, with 95% bootstrap CI.
+Expression noise
+CV² (variance / mean²) of single-cell fluorescence per clone, raw (filled) and TagBFP-normalised (open), with 95% bootstrap CI.

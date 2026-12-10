@@ -92,6 +92,11 @@ div[data-testid="stVerticalBlock"] {{
 button, a[data-testid="stBaseLinkButton-secondary"],
 a[data-testid="stBaseLinkButton-primary"] {{ border-radius: 0 !important; }}
 
+/* paper-style captions: 'Figure 1. Title. Explanation.' */
+.figcap {{ font-size: .86rem; line-height: 1.5; color: {DIM}; margin: .5rem 0 .3rem; }}
+.figcap b {{ color: {BONE}; font-weight: 600; }}
+.figcap b:first-child {{ color: {CRIMSON}; }}
+
 /* figures are white-background plots: give them a thin frame */
 div[data-testid="stImage"] img {{ border: 1px solid {RULE}; }}
 
