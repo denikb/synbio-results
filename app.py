@@ -217,6 +217,8 @@ for a in APPS:
         st.components.v1.iframe(f"{a['app']}/?embed=true",
                                 height=800, scrolling=True)
 
+style.scrollspy()
+
 st.markdown(f'<div class="foot">{SITE["group"]} · {SITE["course"]} · '
             'Built with Streamlit</div>',
             unsafe_allow_html=True)

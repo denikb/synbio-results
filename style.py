@@ -1,6 +1,7 @@
 """style.py - dark, restrained look: near-black, bone white, one crimson accent."""
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 BG = '#0D0B0E'
 PANEL = '#17131A'
@@ -108,6 +109,10 @@ section[data-testid="stSidebar"] a span {{
   display: inline-block; width: 2.2rem;
 }}
 section[data-testid="stSidebar"] a:hover {{ color: {BONE}; }}
+/* the section currently on screen (set by scrollspy) */
+section[data-testid="stSidebar"] a {{ border-left: 2px solid transparent;
+  padding-left: .6rem; margin-left: -.6rem; transition: color .15s, border-color .15s; }}
+section[data-testid="stSidebar"] a.active {{ color: {BONE}; border-left-color: {CRIMSON}; }}
 .toc-h {{ font-family: {MONO}; font-size: .7rem; letter-spacing: .24em;
          text-transform: uppercase; color: {BONE}; margin: .4rem 0 .8rem; }}
 
@@ -148,3 +153,39 @@ def section_heading(anchor: str, num: str, text: str, note: str = ''):
 
 def divider():
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+
+
+# Highlights the Contents link of the section on screen. Streamlit gives no
+# scroll events, so a zero-height component (same origin) watches the page's
+# scroll container from inside its iframe. Installed once per page load; the
+# links are looked up on every scroll because Streamlit re-renders them.
+SCROLLSPY = """
+<script>
+const doc = window.parent.document, win = window.parent;
+if (!win.__scrollspy) {
+  win.__scrollspy = true;
+  const update = () => {
+    const heads = [...doc.querySelectorAll('.sec-h[id]')];
+    if (!heads.length) return;
+    let current = heads[0].id;
+    for (const h of heads) {
+      if (h.getBoundingClientRect().top <= win.innerHeight * 0.35) current = h.id;
+    }
+    const main = doc.querySelector('section.stMain, main.stMain, [data-testid="stMain"]');
+    if (main && main.scrollTop + main.clientHeight >= main.scrollHeight - 4) {
+      current = heads[heads.length - 1].id;      // at the very bottom
+    }
+    doc.querySelectorAll('section[data-testid="stSidebar"] a[href^="#"]').forEach(a =>
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  };
+  doc.addEventListener('scroll', update, {capture: true, passive: true});
+  win.addEventListener('resize', update);
+  setInterval(update, 1000);                     // catches re-renders
+  update();
+}
+</script>
+"""
+
+
+def scrollspy():
+    components.html(SCROLLSPY, height=0)
