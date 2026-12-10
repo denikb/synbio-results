@@ -1,15 +1,20 @@
 """
 content.py - everything you will want to edit lives here.
 
-Adding results does NOT need code changes: drop files into the section's
-folder under assets/ and they appear on the page automatically.
+Every entry in SECTIONS is a page of its own under 'Results'. Adding
+results does NOT need code changes: drop files into the page's folder under
+assets/ and they appear on that page automatically.
 
   images  (.png .jpg .jpeg .gif .svg)  -> shown as figures
   tables  (.csv .tsv, .xlsx if openpyxl is installed) -> shown as tables
-  notes.md                             -> shown as the section's text
+  notes.md                             -> the page's text; each '## Heading'
+                                          is a section with its own header
+                                          and Contents entry
   <file>.txt next to an image/table    -> used as that figure's caption
 
-Files are shown in name order, so prefix them 01_, 02_, ... to sort.
+Files are numbered in name order (Figure 1, 2, ... per page), so prefix them
+01_, 02_, ... A figure or table appears under the first section of notes.md
+that cites it ('Figure 3', 'Figures 3–4', 'Tables 1 and 2').
 """
 
 SITE = {
@@ -19,8 +24,10 @@ SITE = {
     'tagline': 'Data analysis, pipelines and software from the design-build-test-learn cycle',
 }
 
-# Short introduction at the top of the page (Markdown).
+# Text of the home page (Markdown); each '## Heading' is a section.
 INTRO = '''
+## The course
+
 *Synthetic Biology in the Age of AI: From DNA to Data* is a practical course
 at the Center for Molecular Biology (ZMBH) in Heidelberg, taught by Konrad
 Herbst and Michael Knop. Over three one-week blocks, six teams of two run
@@ -29,13 +36,16 @@ build the strains, measure them by fluorescence microscopy, flow cytometry
 and growth curves, and analyse the data with software written through
 AI-assisted "vibe coding".
 
+## The team
+
 We are **Yaro Fokken** and **Büsra Deniz Kücükbayrak**, a team of two MCB
 master's students. This page collects our results, the analysis pipelines
 behind them and the apps we built along the way.
 '''
 
-# The analysis sections at the top of the page. Add a dict to add a section;
-# its folder is created for you if it does not exist yet.
+# The results pages. Add a dict to add a page; its folder is created for you
+# if it does not exist yet. 'short' is the page's subtitle, 'intro' its text
+# until a notes.md exists.
 SECTIONS = [
     {
         'key': 'microscopy',

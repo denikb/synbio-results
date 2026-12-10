@@ -1,4 +1,5 @@
-"""style.py - dark, restrained look: near-black, bone white, one crimson accent."""
+"""style.py - dark, restrained look: near-black, bone white, one crimson accent.
+Shared by every page of the site; the layout pieces are in wiki.py."""
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -121,6 +122,29 @@ section[data-testid="stSidebar"] a.active {{ color: {BONE}; border-left-color: {
 .toc-h {{ font-family: {MONO}; font-size: .7rem; letter-spacing: .24em;
          text-transform: uppercase; color: {BONE}; margin: .4rem 0 .8rem; }}
 
+/* --- multipage layout --------------------------------------------- */
+/* top bar with the dropdown menus: page background, gradient hairline */
+header[data-testid="stHeader"] {{ background: {BG};
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, transparent, {GRAY} 20%, {GRAY} 80%, transparent) 1; }}
+.block-container {{ padding-top: 4.2rem; }}
+.hero h1 a, .hero [data-testid="stHeaderActionElements"] {{ display: none !important; }}
+.hero-pill {{ margin-top: 1.1rem; }}
+.crumb a {{ color: {DIM}; text-decoration: none; }}
+.crumb a:hover {{ color: {BONE}; }}
+/* section headings sit under the fixed top bar when jumped to */
+.sec-h {{ scroll-margin-top: 5rem; }}
+/* cards linking to the other pages */
+.card-ttl {{ font-family: {SERIF}; font-size: 1.45rem; font-weight: 600;
+  color: {BONE}; line-height: 1.15; margin: .5rem 0 .2rem; }}
+/* back to top: square, crimson rule, like the pills */
+.to-top {{ position: fixed; right: 26px; bottom: 26px; z-index: 50;
+  width: 42px; height: 42px; border: 1px solid {CRIMSON}; background: {BG};
+  color: {BONE} !important; text-decoration: none !important;
+  display: flex; align-items: center; justify-content: center;
+  font-family: {MONO}; font-size: 1.1rem; }}
+.to-top:hover {{ background: {CRIMSON}; }}
+
 footer {{ visibility: hidden; }}
 .foot {{
   margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid;
@@ -139,11 +163,13 @@ def inject():
     st.markdown(' '.join(CSS.split()), unsafe_allow_html=True)
 
 
-def hero(kicker: str, title: str, tagline: str):
+def hero(kicker: str, title: str, tagline: str, status: str = ''):
+    pill = f'<div class="hero-pill"><span class="pill">{status}</span></div>' \
+        if status else ''
     st.markdown(
         f'<div class="hero"><div class="kicker">{kicker}</div>'
         f'<h1>{title}</h1><div class="rule"></div>'
-        f'<div class="tag">{tagline}</div></div>',
+        f'<div class="tag">{tagline}</div>{pill}</div>',
         unsafe_allow_html=True,
     )
 
