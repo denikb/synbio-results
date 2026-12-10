@@ -1,0 +1,9 @@
+group,reporter,tubes,TEF1 signal (a.u.),tube min,tube max,above LOQ,vs brightest
+G2,GFP,2,38193,36474,39993,yes,1.0
+G4,GFP,2,23231,20792,25956,yes,0.608
+G3,GFP,2,3160,3132,3188,yes,0.083
+G1,GFP,2,2949,2856,3045,yes,0.077
+G4,RFP,2,45001,41207,49143,yes,1.0
+G1,RFP,2,15165,14725,15618,yes,0.337
+G3,RFP,2,2389,2279,2504,yes,0.053
+G2,RFP,2,8,7,10,no,0.0

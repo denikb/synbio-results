@@ -1,0 +1,2 @@
+Every construct relative to TEF1
+All constructs of the run on one dimensionless scale, each channel divided by its own group's TEF1 construct. Group 3 has the heavier outline. Dashed boxes are the course control strains referenced to group 3's TEF1; their reporter does not cancel, so they compare with each other but not with the constructs.

@@ -1,0 +1,2 @@
+Growth of the group 3 constructs
+OD600 after subtraction of the medium blank, logarithmic axis. Bold segments mark the interval used for each exponential fit; the shaded band spans the fitted intervals. Grey dashed traces are the parental strains. Construct #1 (pSyn1-GFP) has two wells, the others one; fitted doubling times are in the legend.

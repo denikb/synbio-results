@@ -1,0 +1,9 @@
+construct,tube,channel,cells gated,median (a.u.),background median,corrected median,fold over background,robust CV,CV² corrected
+pSyn1-GFP,1,green,14028,872,121.8,750,7.2,0.256,0.083
+pSyn1-GFP,2,green,14992,815,121.8,693,6.7,0.27,0.115
+pTEF-GFP,1,green,11924,3310,121.8,3188,27.2,0.239,0.059
+pTEF-GFP,2,green,12394,3254,121.8,3132,26.7,0.253,0.066
+pSyn2-RFP,1,red,6818,801,32.9,768,24.3,0.282,0.089
+pSyn2-RFP,2,red,7460,771,32.9,738,23.4,0.3,0.097
+pTEF-RFP,1,red,7486,2537,32.9,2504,77.1,0.232,0.055
+pTEF-RFP,2,red,7593,2312,32.9,2279,70.3,0.267,0.074

@@ -1,0 +1,2 @@
+Growth parameters of every well
+Exponential-phase growth rate µ and doubling time ln 2/µ, fitted to ln OD over the contiguous phase that keeps ≥ 90 % of the steepest 2 h slope, within corrected OD 0.05–0.8.

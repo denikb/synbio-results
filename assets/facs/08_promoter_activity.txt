@@ -1,0 +1,2 @@
+Promoter activity of every group
+P = background-corrected median of the synthetic construct ÷ that of the same group's TEF1 construct in the same colour, paired by tube and combined as the geometric mean; min and max are the two tube values. G1 pSyn1-GFP tube 2 is below the limit of quantification and dropped. G2 pSyn2-RFP has no value because G2's TEF1-RFP strain is not fluorescent.

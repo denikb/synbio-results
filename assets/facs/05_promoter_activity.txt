@@ -1,0 +1,2 @@
+Synthetic promoter activity relative to TEF1
+Background-corrected single-cell fluorescence of each synthetic construct divided by the TEF1 construct of the same group and colour, which cancels the reporter. Boxes and whiskers as above; points are the two tube ratios. Tubes below the limit of quantification are excluded.

@@ -90,7 +90,10 @@ def render_table(path: Path, key: str, plot: bool):
         return
     # tables carry their caption above, figures below, as in a paper
     st.markdown(caption_html(path), unsafe_allow_html=True)
-    if plot and df.shape[1] >= 2:
+    # only a time course is plotted: numeric first column (time), so summary
+    # tables in the same folder stay tables
+    if (plot and df.shape[1] >= 2
+            and pd.api.types.is_numeric_dtype(df[df.columns[0]])):
         x = df.columns[0]
         num = df.select_dtypes('number').columns.drop(x, errors='ignore')
         if len(num):

@@ -1,0 +1,17 @@
+construct,group,wells,doubling (min),spread between wells (min)
+pSyn1-GFP,G1,2,78.8,4.0
+pSyn1-GFP,G2,2,84.0,1.8
+pSyn1-GFP,G3,2,78.9,1.3
+pSyn1-GFP,G4,2,77.3,0.5
+pSyn2-RFP,G1,1,79.5,
+pSyn2-RFP,G2,1,85.7,
+pSyn2-RFP,G3,1,83.0,
+pSyn2-RFP,G4,1,78.5,
+pTEF-GFP,G1,1,82.9,
+pTEF-GFP,G2,1,83.6,
+pTEF-GFP,G3,1,78.1,
+pTEF-GFP,G4,1,81.9,
+pTEF-RFP,G1,1,81.4,
+pTEF-RFP,G2,1,82.7,
+pTEF-RFP,G3,1,80.4,
+pTEF-RFP,G4,1,83.5,
