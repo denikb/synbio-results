@@ -1,0 +1,2 @@
+Synthetic promoter strength per group
+Pooled synthetic/TEF1 ratio of mean fluorescence per cell for each group, colour and normalisation, with 95% bootstrap CI and the number of cells. No ratio is given where a clone does not express or the two clones of a construct disagree; the status column says which.

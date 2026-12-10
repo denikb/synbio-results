@@ -1,0 +1,2 @@
+Nuclear localisation in every group
+Median nuclear fraction of every clone (95% bootstrap CI) against the cytoplasmic, membrane and nuclear reference strains (grey); the grey band is the range of the nuclear references. n.e.: not expressing, no signal to localise. The nucleus is found in the measured channel, so all fractions are biased upward and are read against the references.

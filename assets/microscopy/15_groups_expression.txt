@@ -1,0 +1,2 @@
+Expression of every clone in every group
+Mean fluorescence per cell (background- and autofluorescence-corrected counts, log axis) of each clone with 95% bootstrap CI; synthetic promoter in blue, TEF1 in orange, circles clone 1, squares clone 2, short lines the mean of the expressing clones. Crosses (n.e.) are clones whose median lies below 5 SD of the background strains. Green and red counts are on different scales and are not compared with each other.

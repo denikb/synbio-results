@@ -1,0 +1,2 @@
+Noise against expression level in every group
+CV² (variance / mean²) of single-cell fluorescence against mean fluorescence per cell, both on log axes. Each coloured point is one expressing clone (colour = promoter, shape = group); grey points are the control strains. Noise falls as expression rises, so groups and promoters are compared against this trend.

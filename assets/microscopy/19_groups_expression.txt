@@ -1,0 +1,2 @@
+Expression per clone in every group
+Mean and median fluorescence per cell of every clone (background- and autofluorescence-corrected counts) with the 95% bootstrap CI of the mean. A clone counts as expressing when its median exceeds 5 SD of the background strains' single cells in the same colour. Compare within a colour only.

@@ -1,0 +1,17 @@
+group,colour,values,synthetic / TEF1,CI low,CI high,n synthetic,n TEF1,status
+G1,green (mNeonGreen),raw,–,–,–,1146,1824,not pooled: not expressing: synthetic_green #2
+G1,green (mNeonGreen),BFP-normalised,–,–,–,1141,1812,not pooled: not expressing: synthetic_green #2
+G1,red (mScarlet-I),raw,0.142,0.140,0.145,2913,1924,pooled (clones agree)
+G1,red (mScarlet-I),BFP-normalised,0.137,0.134,0.139,2906,1921,pooled (clones agree)
+G2,green (mNeonGreen),raw,–,–,–,4041,1573,not pooled: not expressing: synthetic_green #2
+G2,green (mNeonGreen),BFP-normalised,–,–,–,4016,1570,not pooled: not expressing: synthetic_green #2
+G2,red (mScarlet-I),raw,–,–,–,3714,2893,"not pooled: not expressing: TEF_red #1, TEF_red #2"
+G2,red (mScarlet-I),BFP-normalised,–,–,–,3704,2893,"not pooled: not expressing: TEF_red #1, TEF_red #2"
+G3,green (mNeonGreen),raw,0.200,0.192,0.210,1946,493,pooled (clones agree)
+G3,green (mNeonGreen),BFP-normalised,0.225,0.217,0.234,1944,490,pooled (clones agree)
+G3,red (mScarlet-I),raw,0.340,0.286,0.413,335,1847,pooled (clones agree)
+G3,red (mScarlet-I),BFP-normalised,–,–,–,329,1844,not pooled: clones disagree in synthetic_red
+G4,green (mNeonGreen),raw,0.048,0.046,0.050,279,319,pooled (clones agree)
+G4,green (mNeonGreen),BFP-normalised,0.050,0.048,0.051,277,313,pooled (clones agree)
+G4,red (mScarlet-I),raw,–,–,–,89,1571,not pooled: not expressing: synthetic_red #1
+G4,red (mScarlet-I),BFP-normalised,–,–,–,83,1562,not pooled: not expressing: synthetic_red #1
