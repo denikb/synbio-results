@@ -167,12 +167,14 @@ PIPELINES = [
     },
     {
         'name': 'FACS analysis',
-        'what': 'gating, mean fluorescence and noise per strain.',
+        'what': 'FCS reading, gating, background-corrected median '
+                'fluorescence, promoter activity relative to TEF1, noise.',
         'url': None,
     },
     {
         'name': 'growth curve fitting',
-        'what': 'OD600 blank correction, growth rate and lag time.',
+        'what': 'OD600 blank correction, exponential-phase detection, '
+                'growth rate and doubling time.',
         'url': None,
     },
 ]

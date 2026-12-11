@@ -53,9 +53,9 @@ Three things will cost you if you ignore them.
    values in `sample_stats.csv` can be negative where a sample is at
    background, so a log transform there needs `asinh` or a floor.
 
-`in_gate` is a flag, not a filter: `events.csv` holds 2,000 events per
-tube drawn uniformly from the raw file, gated and ungated alike, so that the
-published gate can be reproduced, replaced or learned.
+`in_gate` is a flag, not a filter: `events.csv` holds up to 2,000 events
+per tube, drawn uniformly from the raw file, gated and ungated alike, so that the
+published gate can be reproduced, replaced or learned. Two tubes hold fewer events than that and contribute every event they have: `eno2_msc_aborted_run` (482) and `snq2_msc` (126).
 
 ## Known defects, recorded rather than removed
 
