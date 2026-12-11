@@ -1,0 +1,87 @@
+LOCUS       p1f2.b_GFP               860 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Ordered fragment p1f2.b_GFP: ymUkG1-2xSV40NLS ORF, Tsynth50
+            terminator and the two flanking overlaps
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+FEATURES             Location/Qualifiers
+     source          1..860
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..45
+                     /label="OL-G fragment overlap"
+                     /note="45 bp overlap with the promoter fragment"
+     CDS             1..750
+                     /label="ymUkG1-2xSV40NLS"
+                     /codon_start="1"
+                     /transl_table="1"
+                     /product="ymUkG1-2xSV40NLS"
+                     /translation="MVSVIKEEMKIKLHMEGNVNGHAFVIEGDGKGKPYDGTQTLNLT
+                     VKEGAPLPFSYDILTNAFQYGNRAFTKYPADIPDYFKQTFPEGYSWERTMSYEDNAIC
+                     NVRSEISMEGDCFIYKIRFDGKNFPPNGPVMQKKTLKWEPSTEMMYVRDGFLMGDVNM
+                     ALLLEGGGHHRCDFKTSYKAKKVVQLPDAHKIDHRIEILSHDRDYSKVKLYENAVARN
+                     SLLPSQASKGGSGPKKKRKVGGSGPKKKRKV"
+     misc_feature    1..681
+                     /label="ymUkG1"
+                     /note="yeast codon-optimised monomeric UkG1 (Sarcophyton
+                     sp. green fluorescent protein); 227 aa"
+     misc_feature    682..693
+                     /label="GGSG linker"
+     misc_feature    694..714
+                     /label="SV40 NLS (1)"
+                     /note="PKKKRKV"
+     misc_feature    715..726
+                     /label="GGSG linker"
+     misc_feature    727..747
+                     /label="SV40 NLS (2)"
+                     /note="PKKKRKV"
+     terminator      751..800
+                     /label="Tsynth50"
+                     /note="designed 50 bp synthetic terminator"
+     misc_feature    751..776
+                     /label="efficiency element (TA)13"
+                     /note="yeast 3'-end efficiency element; also
+                     nucleosome-disfavouring"
+     misc_feature    777..782
+                     /label="linker"
+                     /note="spacer between efficiency and positioning element"
+     polyA_signal    783..788
+                     /label="AATAAA positioning element"
+                     /note="AATAAA positioning element"
+     misc_feature    789..795
+                     /label="misc_feature"
+                     /note="TTTCAAA poly(A) site"
+     misc_feature    796..800
+                     /label="misc_feature"
+                     /note="3' T-tract"
+     misc_feature    801..860
+                     /label="OL-2 homology arm"
+                     /note="60 bp downstream overlap"
+ORIGIN
+        1 atggtcagtg tcatcaaaga agaaatgaag atcaagttgc acatggaagg taacgttaat
+       61 ggtcatgcct ttgttattga aggtgatggt aaaggtaaac catacgatgg tactcaaact
+      121 ttgaacttga ctgtcaaaga aggtgctcca ttgccattct cttacgatat tttgactaac
+      181 gccttccaat acggtaatag agcttttact aagtacccag ccgatatccc agattacttt
+      241 aagcaaactt ttccagaagg ttactcctgg gaaagaacta tgtcttacga agataacgct
+      301 atctgcaacg tcagatccga aatttctatg gaaggtgatt gcttcatcta caagatcaga
+      361 ttcgatggta agaactttcc accaaatggt ccagtcatgc aaaaaaagac tttgaagtgg
+      421 gaaccatcca ccgaaatgat gtatgttaga gatggtttct tgatgggtga tgtcaatatg
+      481 gctttgttgt tggaaggtgg tggtcatcat agatgtgatt tcaagacttc ttacaaggcc
+      541 aagaaggttg ttcaattgcc agatgctcat aagatcgatc acagaatcga aatcttgtcc
+      601 cacgatagag attactccaa ggttaagttg tacgaaaacg ctgttgctag aaactctttg
+      661 ttgccatctc aagcttctaa gggtggttct ggtccaaaga agaagagaaa ggttggtggt
+      721 tctggtccaa agaagaagag aaaggtttaa tatatatata tatatatata tatataaata
+      781 cgaataaatt tcaaatttct cacttctaaa taagcgaatt tcttatgatt tatgattttt
+      841 attattaaat aagttataaa
+//

@@ -1,0 +1,49 @@
+LOCUS       ymUkG1                   681 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  ymUkG1: fluorescent protein coding sequence without the NLS tag and
+            without a stop codon
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Reverse-translated from the protein sequence with the group's own
+            codon optimiser; no stop codon, because the tandem NLS replaces it.
+FEATURES             Location/Qualifiers
+     source          1..681
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     CDS             1..681
+                     /label="ymUkG1"
+                     /codon_start="1"
+                     /transl_table="1"
+                     /translation="MVSVIKEEMKIKLHMEGNVNGHAFVIEGDGKGKPYDGTQTLNLT
+                     VKEGAPLPFSYDILTNAFQYGNRAFTKYPADIPDYFKQTFPEGYSWERTMSYEDNAIC
+                     NVRSEISMEGDCFIYKIRFDGKNFPPNGPVMQKKTLKWEPSTEMMYVRDGFLMGDVNM
+                     ALLLEGGGHHRCDFKTSYKAKKVVQLPDAHKIDHRIEILSHDRDYSKVKLYENAVARN
+                     SLLPSQASK"
+                     /note="yeast codon-optimised monomeric UkG1 (Sarcophyton
+                     sp. green fluorescent protein)"
+ORIGIN
+        1 atggtcagtg tcatcaaaga agaaatgaag atcaagttgc acatggaagg taacgttaat
+       61 ggtcatgcct ttgttattga aggtgatggt aaaggtaaac catacgatgg tactcaaact
+      121 ttgaacttga ctgtcaaaga aggtgctcca ttgccattct cttacgatat tttgactaac
+      181 gccttccaat acggtaatag agcttttact aagtacccag ccgatatccc agattacttt
+      241 aagcaaactt ttccagaagg ttactcctgg gaaagaacta tgtcttacga agataacgct
+      301 atctgcaacg tcagatccga aatttctatg gaaggtgatt gcttcatcta caagatcaga
+      361 ttcgatggta agaactttcc accaaatggt ccagtcatgc aaaaaaagac tttgaagtgg
+      421 gaaccatcca ccgaaatgat gtatgttaga gatggtttct tgatgggtga tgtcaatatg
+      481 gctttgttgt tggaaggtgg tggtcatcat agatgtgatt tcaagacttc ttacaaggcc
+      541 aagaaggttg ttcaattgcc agatgctcat aagatcgatc acagaatcga aatcttgtcc
+      601 cacgatagag attactccaa ggttaagttg tacgaaaacg ctgttgctag aaactctttg
+      661 ttgccatctc aagcttctaa g
+//

@@ -1,0 +1,156 @@
+LOCUS       pSyn1-ymUkG1            1222 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Construct 1 (test, green): synthetic promoter SynTEF-GPD v2 driving
+            ymUkG1 with a C-terminal tandem SV40 NLS and the Tsynth50
+            terminator
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Layout: OL-1 (80) + SynTEF-GPD-v2 (282) + ymUkG1 ORF with tandem
+            SV40 NLS (750) + Tsynth50 (50) + OL-2 (60) = 1222 bp.
+            Expression cassette without the fixed homology arms: 1082 bp.
+FEATURES             Location/Qualifiers
+     source          1..1222
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..80
+                     /label="OL-1 homology arm"
+                     /note="80 bp overlap with fragment p1f1 (fixed, not part
+                     of the design)"
+     promoter        81..362
+                     /label="SynTEF-GPD-v2"
+                     /note="282 bp promoter, 285 bp counted through the start
+                     codon"
+     misc_feature    81..104
+                     /label="poly(dA:dT) tract"
+                     /note="nucleosome-disfavouring A/T tract, upstream
+                     promoter element"
+     protein_bind    105..131
+                     /label="UAS-TEF (Rap1 site)"
+                     /note="Rap1-binding upstream activation sequence of TEF1"
+     misc_feature    132..138
+                     /label="inter-UAS spacer"
+     protein_bind    139..178
+                     /label="UAS-GPD"
+                     /note="bipartite TDH3/GPD upstream activation sequence
+                     (Rap1 + Gcr1 sites)"
+     misc_feature    179..291
+                     /label="UAS-TATA A/T-rich spacer"
+                     /note="nucleosome-disfavouring spacer setting UAS-TATA
+                     distance"
+     TATA_signal     292..298
+                     /label="TATA box"
+                     /note="TATAAAA"
+     misc_feature    299..318
+                     /label="PIC region"
+                     /note="T/C/A-rich pre-initiation-complex region, ~20 bp
+                     downstream of the TATA box"
+     misc_feature    319..328
+                     /label="scanning region"
+                     /note="short TATA-to-TSS scanning segment"
+     misc_feature    329..346
+                     /label="predicted TSS region"
+                     /note="A(Arich)5NPyA(A/T)NN(Arich)6 consensus; +1 is the
+                     first base"
+     5'UTR           329..362
+                     /label="predicted 5' UTR (leader)"
+                     /note="A-rich, unstructured, no uAUG"
+     misc_feature    358..362
+                     /label="Kozak context (-5..-1)"
+                     /note="A at -3"
+     misc_feature    363..407
+                     /label="OL-G fragment overlap"
+                     /note="45 bp overlap between p1f2.a and p1f2.b; it is the
+                     first 45 bp of the reporter ORF, so the promoter fragment
+                     runs past its own ATG"
+     CDS             363..1112
+                     /label="ymUkG1-2xSV40NLS"
+                     /codon_start="1"
+                     /transl_table="1"
+                     /product="ymUkG1-2xSV40NLS"
+                     /translation="MVSVIKEEMKIKLHMEGNVNGHAFVIEGDGKGKPYDGTQTLNLT
+                     VKEGAPLPFSYDILTNAFQYGNRAFTKYPADIPDYFKQTFPEGYSWERTMSYEDNAIC
+                     NVRSEISMEGDCFIYKIRFDGKNFPPNGPVMQKKTLKWEPSTEMMYVRDGFLMGDVNM
+                     ALLLEGGGHHRCDFKTSYKAKKVVQLPDAHKIDHRIEILSHDRDYSKVKLYENAVARN
+                     SLLPSQASKGGSGPKKKRKVGGSGPKKKRKV"
+                     /note="750 bp ORF: fluorescent protein, tandem SV40 NLS in
+                     place of the protein's own stop codon"
+     misc_feature    363..1043
+                     /label="ymUkG1"
+                     /note="yeast codon-optimised monomeric UkG1 (Sarcophyton
+                     sp. green fluorescent protein); 227 aa"
+     misc_feature    1044..1055
+                     /label="GGSG linker"
+                     /note="flexible Gly-Gly-Ser-Gly spacer"
+     misc_feature    1056..1076
+                     /label="SV40 NLS (1)"
+                     /note="PKKKRKV"
+     misc_feature    1077..1088
+                     /label="GGSG linker"
+                     /note="flexible Gly-Gly-Ser-Gly spacer"
+     misc_feature    1089..1109
+                     /label="SV40 NLS (2)"
+                     /note="PKKKRKV"
+     terminator      1113..1162
+                     /label="Tsynth50"
+                     /note="designed 50 bp synthetic terminator"
+     misc_feature    1113..1138
+                     /label="efficiency element (TA)13"
+                     /note="yeast 3'-end efficiency element; also
+                     nucleosome-disfavouring"
+     misc_feature    1139..1144
+                     /label="linker"
+                     /note="spacer between efficiency and positioning element"
+     polyA_signal    1145..1150
+                     /label="AATAAA positioning element"
+                     /note="AATAAA positioning element"
+     misc_feature    1151..1157
+                     /label="misc_feature"
+                     /note="TTTCAAA poly(A) site"
+     misc_feature    1158..1162
+                     /label="misc_feature"
+                     /note="3' T-tract"
+     misc_feature    1163..1222
+                     /label="OL-2 homology arm"
+                     /note="60 bp downstream overlap (fixed, not part of the
+                     design)"
+     misc_feature    1..407
+                     /label="fragment p1f2.a (ordered)"
+                     /note="407 bp synthesised promoter fragment"
+     misc_feature    363..1222
+                     /label="fragment p1f2.b (ordered)"
+                     /note="860 bp synthesised reporter fragment"
+ORIGIN
+        1 atcaaatagt taaaaactaa tgaaatgtaa actagaaata tggtgttcgg aacttttcaa
+       61 tataattagg aacgacacgg ttaaattttt atatttttta aaaacttcaa aacacccaag
+      121 cacagcatac tttaaattgt aggtgtctgg gtgaacagtt tattcctggc atccactatt
+      181 aaattttctt atttaaactt taaattattt cttaaatttg ctccaaactt aaatttattt
+      241 tcttaaattt aattttactt gtttaaattt ctccaatcta tttagattcc gtataaaatc
+      301 tttatttctt tattttcttt attttattaa aaaagtaagc aaaaaaaaac aaacaaaaaa
+      361 aaatggtcag tgtcatcaaa gaagaaatga agatcaagtt gcacatggaa ggtaacgtta
+      421 atggtcatgc ctttgttatt gaaggtgatg gtaaaggtaa accatacgat ggtactcaaa
+      481 ctttgaactt gactgtcaaa gaaggtgctc cattgccatt ctcttacgat attttgacta
+      541 acgccttcca atacggtaat agagctttta ctaagtaccc agccgatatc ccagattact
+      601 ttaagcaaac ttttccagaa ggttactcct gggaaagaac tatgtcttac gaagataacg
+      661 ctatctgcaa cgtcagatcc gaaatttcta tggaaggtga ttgcttcatc tacaagatca
+      721 gattcgatgg taagaacttt ccaccaaatg gtccagtcat gcaaaaaaag actttgaagt
+      781 gggaaccatc caccgaaatg atgtatgtta gagatggttt cttgatgggt gatgtcaata
+      841 tggctttgtt gttggaaggt ggtggtcatc atagatgtga tttcaagact tcttacaagg
+      901 ccaagaaggt tgttcaattg ccagatgctc ataagatcga tcacagaatc gaaatcttgt
+      961 cccacgatag agattactcc aaggttaagt tgtacgaaaa cgctgttgct agaaactctt
+     1021 tgttgccatc tcaagcttct aagggtggtt ctggtccaaa gaagaagaga aaggttggtg
+     1081 gttctggtcc aaagaagaag agaaaggttt aatatatata tatatatata tatatataaa
+     1141 tacgaataaa tttcaaattt ctcacttcta aataagcgaa tttcttatga tttatgattt
+     1201 ttattattaa ataagttata aa
+//

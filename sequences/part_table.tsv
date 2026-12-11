@@ -1,0 +1,24 @@
+kind	name	length_bp	GC_pct	description
+construct	1_pSyn1-ymUkG1	1222	32.6	Construct 1 (test, green): synthetic promoter SynTEF-GPD v2 driving ym
+construct	2_pTEF1-ymUkG1	1519	35.7	Construct 2 (reference, green): native TEF1 promoter driving ymUkG1 wi
+construct	3_pSyn2-ymScarlet	1237	33.3	Construct 3 (test, red): synthetic promoter SynUASrpg driving ymScarle
+construct	4_pTEF1-ymScarlet	1534	34.7	Construct 4 (reference, red): native TEF1 promoter driving ymScarlet w
+part	OL-1	80	28.8	OL-1: 80 bp homology arm / overlap to fragment p1f1, 5' of all four pr
+part	OL-2	60	16.7	OL-2: 60 bp homology arm / overlap 3' of both reporter fragments
+part	OL-G	45	37.8	OL-G: 45 bp overlap between the green promoter fragment and the green 
+part	OL-R	45	33.3	OL-R: 45 bp overlap between the red promoter fragment and the red repo
+part	SynTEF-GPD-v2	282	20.6	SynTEF-GPD v2: synthetic S. cerevisiae promoter, hybrid UAS-TEF + UAS-
+part	SynUASrpg	282	29.4	SynUASrpg: synthetic S. cerevisiae promoter carrying the 149 bp TEF2-d
+part	pTEF1	579	35.1	pTEF1: native S. cerevisiae TEF1 promoter, from the stop codon of the 
+part	ymUkG1-2xSV40NLS	750	40.4	ymUkG1-2xSV40NLS: 750 bp open reading frame including the stop codon
+part	ymUkG1	681	40.1	ymUkG1: fluorescent protein coding sequence without the NLS tag and wi
+part	ymScarlet-2xSV40NLS	765	38.2	ymScarlet-2xSV40NLS: 765 bp open reading frame including the stop codo
+part	ymScarlet	696	37.5	ymScarlet: fluorescent protein coding sequence without the NLS tag and
+part	2xSV40NLS	66	45.5	Tandem SV40 large-T nuclear localisation signal with GGSG linkers, 66 
+part	Tsynth50	50	8.0	Tsynth50: designed 50 bp synthetic S. cerevisiae terminator
+fragment	p1f2.a_SynTEF-GPD-v2_GFP	407	24.1	SynTEF-GPD-v2 promoter fragment
+fragment	p1f2.a_SynUASrpg_RFP	407	29.7	SynUASrpg promoter fragment
+fragment	p1f2.a_pTEF1_GFP	704	34.5	pTEF1 promoter fragment
+fragment	p1f2.a_pTEF1_RFP	704	34.2	pTEF1 promoter fragment
+fragment	p1f2.b_GFP	860	36.9	ymUkG1 reporter fragment
+fragment	p1f2.b_RFP	875	35.0	ymScarlet reporter fragment

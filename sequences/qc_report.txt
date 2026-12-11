@@ -1,0 +1,36 @@
+==============================================================================
+ASSEMBLED CONSTRUCTS
+==============================================================================
+1_pSyn1-ymUkG1          1222 bp   GC 32.6%   cassette 1082 bp
+2_pTEF1-ymUkG1          1519 bp   GC 35.7%   cassette 1379 bp
+3_pSyn2-ymScarlet       1237 bp   GC 33.3%   cassette 1097 bp
+4_pTEF1-ymScarlet       1534 bp   GC 34.7%   cassette 1394 bp
+
+==============================================================================
+PARTS
+==============================================================================
+OL-1                      80 bp   GC 28.8%   OL-1: 80 bp homology arm / overlap to fragment p1f1, 5' of a
+OL-2                      60 bp   GC 16.7%   OL-2: 60 bp homology arm / overlap 3' of both reporter fragm
+OL-G                      45 bp   GC 37.8%   OL-G: 45 bp overlap between the green promoter fragment and 
+OL-R                      45 bp   GC 33.3%   OL-R: 45 bp overlap between the red promoter fragment and th
+SynTEF-GPD-v2            282 bp   GC 20.6%   SynTEF-GPD v2: synthetic S. cerevisiae promoter, hybrid UAS-
+SynUASrpg                282 bp   GC 29.4%   SynUASrpg: synthetic S. cerevisiae promoter carrying the 149
+pTEF1                    579 bp   GC 35.1%   pTEF1: native S. cerevisiae TEF1 promoter, from the stop cod
+ymUkG1-2xSV40NLS         750 bp   GC 40.4%   ymUkG1-2xSV40NLS: 750 bp open reading frame including the st
+ymUkG1                   681 bp   GC 40.1%   ymUkG1: fluorescent protein coding sequence without the NLS 
+ymScarlet-2xSV40NLS      765 bp   GC 38.2%   ymScarlet-2xSV40NLS: 765 bp open reading frame including the
+ymScarlet                696 bp   GC 37.5%   ymScarlet: fluorescent protein coding sequence without the N
+2xSV40NLS                 66 bp   GC 45.5%   Tandem SV40 large-T nuclear localisation signal with GGSG li
+Tsynth50                  50 bp   GC  8.0%   Tsynth50: designed 50 bp synthetic S. cerevisiae terminator
+
+==============================================================================
+ORDERED FRAGMENTS (as synthesised)
+==============================================================================
+p1f2.a_SynTEF-GPD-v2_GFP       407 bp   GC 24.1%
+p1f2.a_SynUASrpg_RFP           407 bp   GC 29.7%
+p1f2.a_pTEF1_GFP               704 bp   GC 34.5%
+p1f2.a_pTEF1_RFP               704 bp   GC 34.2%
+p1f2.b_GFP                     860 bp   GC 36.9%
+p1f2.b_RFP                     875 bp   GC 35.0%
+
+-> C:\Users\student\Desktop\Claude Yaro\Project1_annotation\part_table.tsv

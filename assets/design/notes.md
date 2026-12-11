@@ -120,10 +120,20 @@ one of the cytometer's two laser lines, so the green and the red construct are
 read in separate detector channels (Figure 9).
 
 Both ORFs were reverse-translated from the protein sequence with our own codon
-optimiser: ymUkG1 at CAI 0.877 and 39.9% GC, ymScarlet at CAI 0.929 and 38.8%
-GC, each free of internal stops, of homopolymer runs of four or more bases and
-of the ten most common restriction sites — unlike the published Addgene
-ymScarlet, which carries internal EcoRI, XbaI and HindIII sites.
+optimiser and then adjusted for synthesis compatibility, so what follows
+describes the fragments as ordered rather than the optimiser's first output:
+ymUkG1 at CAI 0.877 and 39.9% GC, ymScarlet at CAI 0.929 and 37.5% GC, both
+free of internal stop codons and of Type IIS sites — no BsaI, BsmBI, SapI or
+BbsI in either — and with no G or C run longer than three anywhere.
+
+Two things the adjustment left behind. ymUkG1 carries a 7-base A tract at ORF
+position 401, the only homopolymer run longer than four in either ORF and the
+place where synthesis and Sanger reads are most likely to slip; recoding that
+one stretch would cost nothing. And both ORFs carry common restriction sites —
+HindIII at 671 in ymUkG1, EcoRI at 31, XbaI at 208 and HindIII at 434 in
+ymScarlet. Neither matters for this assembly, which joins fragments by
+homologous recombination rather than by cutting and ligating, but it does mean
+the ORFs are not drop-in parts for a restriction-cloning workflow.
 
 ## The nuclear localisation signal
 
@@ -239,6 +249,11 @@ chromosome records themselves.
   because its length carries the larger effect.
 - Because (TA)₁₃ is a 26 bp tandem repeat shared by both cassettes, the
   assembled loci are worth confirming by colony PCR.
+- The tandem NLS is a 33 bp exact direct repeat, because both GGSG–PKKKRKV
+  units ended up with identical codons. It is the longest direct repeat in
+  every construct, longer than the (TA)₁₃ tract, and recoding the second copy
+  synonymously would have removed it for nothing. It is the other thing the
+  colony PCR above is checking.
 - The matched comparison set for the NLS also listed an NLS-free
   passive-distribution control and a bipartite comparator, neither of which was
   built, so the tandem choice is reasoned rather than measured against its

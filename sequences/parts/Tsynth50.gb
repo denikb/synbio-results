@@ -1,0 +1,45 @@
+LOCUS       Tsynth50                  50 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Tsynth50: designed 50 bp synthetic S. cerevisiae terminator
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Efficiency element, linker, positioning element, poly(A) site and
+            T-tract in 50 bp. The same terminator sits in both cassettes.
+FEATURES             Location/Qualifiers
+     source          1..50
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     terminator      1..50
+                     /label="Tsynth50"
+                     /note="designed 50 bp synthetic terminator"
+     misc_feature    1..26
+                     /label="efficiency element (TA)13"
+                     /note="yeast 3'-end efficiency element; also
+                     nucleosome-disfavouring"
+     misc_feature    27..32
+                     /label="linker"
+                     /note="spacer between efficiency and positioning element"
+     polyA_signal    33..38
+                     /label="AATAAA positioning element"
+                     /note="AATAAA positioning element"
+     misc_feature    39..45
+                     /label="misc_feature"
+                     /note="TTTCAAA poly(A) site"
+     misc_feature    46..50
+                     /label="misc_feature"
+                     /note="3' T-tract"
+ORIGIN
+        1 tatatatata tatatatata tatataaata cgaataaatt tcaaatttct
+//

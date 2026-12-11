@@ -1,0 +1,49 @@
+LOCUS       ymScarlet                696 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  ymScarlet: fluorescent protein coding sequence without the NLS tag
+            and without a stop codon
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Reverse-translated from the protein sequence with the group's own
+            codon optimiser; no stop codon, because the tandem NLS replaces it.
+FEATURES             Location/Qualifiers
+     source          1..696
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     CDS             1..696
+                     /label="ymScarlet"
+                     /codon_start="1"
+                     /transl_table="1"
+                     /translation="MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQT
+                     AKLKVTKGGPLPFSWDILSPQFMYGSRAFTKHPADIPDYYKQSFPEGFKWERVMNFED
+                     GGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKG
+                     DIKMALRLKDGGRYLADFKTTYKAKKPVQMPGAYNVDRKLDITSHNEDYTVVEQYERS
+                     EGRHSTGGMDELYK"
+                     /note="yeast codon-optimised mScarlet red fluorescent
+                     protein"
+ORIGIN
+        1 atggtttcta aaggtgaagc agttattaag gaattcatga gattcaaggt acacatggaa
+       61 ggttctatga atggtcacga atttgaaatt gaaggtgaag gtgaaggtag accatatgaa
+      121 ggtactcaaa ctgctaagtt gaaggttact aaaggtggtc cattgccatt ttcttgggat
+      181 attttgtctc cacaattcat gtacggttct agagctttta caaaacatcc agcagatatt
+      241 ccagattact acaagcaatc attcccagaa ggttttaaat gggaaagagt tatgaacttc
+      301 gaagatggtg gtgcagttac tgttacacaa gatacttctt tggaagatgg tacattgatc
+      361 tataaggtta agttgagagg tactaatttt ccaccagatg gtccagttat gcaaaagaaa
+      421 actatgggtt gggaagcttc aacagaaaga ttgtacccag aagatggtgt tttgaagggt
+      481 gacattaaga tggcattgag attgaaggat ggtggtagat atttggctga tttcaagact
+      541 acatacaagg ctaagaaacc agttcaaatg ccaggtgctt acaacgttga tagaaagttg
+      601 gatattactt ctcataatga agattacaca gttgttgaac aatatgaaag aagtgaaggt
+      661 agacacagta caggtggtat ggatgaatta tacaaa
+//

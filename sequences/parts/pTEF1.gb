@@ -1,0 +1,46 @@
+LOCUS       pTEF1                    579 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  pTEF1: native S. cerevisiae TEF1 promoter, from the stop codon of
+            the upstream gene to the TEF1 start codon
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Coordinates are relative to the first base of the promoter, i.e.
+            with the 80 bp OL-1 arm removed.
+FEATURES             Location/Qualifiers
+     source          1..579
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     promoter        1..579
+                     /label="pTEF1"
+                     /note="579 bp; 582 bp counted through the start codon of
+                     the reporter"
+     protein_bind    239..265
+                     /label="UAS-TEF (Rap1 site)"
+                     /note="Rap1-binding upstream activation sequence"
+     misc_feature    575..579
+                     /label="Kozak context (-5..-1)"
+                     /note="native TEF1 context, A at -3"
+ORIGIN
+        1 acaatgcata ctttgtacgt tcaaaataca atgcagtaga tatatttatg catattacat
+       61 ataatacata tcacatagga agcaacaggc gcgttggact tttaattttc gaggaccgcg
+      121 aatccttaca tcacacccaa tcccccacaa gtgatccccc acacaccata gcttcaaaat
+      181 gtttctactc cttttttact cttccagatt ttctcggact ccgcgcatcg ccgtaccact
+      241 tcaaaacacc caagcacagc atactaaatt tcccctcttt cttcctctag ggtgtcgtta
+      301 attacccgta ctaaaggttt ggaaaagaaa aaagagaccg cctcgtttct ttttcttcgt
+      361 cgaaaaaggc aataaaaatt tttatcacgt ttctttttct tgaaaatttt tttttttgat
+      421 ttttttctct ttcgatgacc tcccattgat atttaagtta ataaacggtc ttcaatttct
+      481 caagtttcag tttcattttt cttgttctat tacaactttt tttacttctt gctcattaga
+      541 aagaaagcat agcaatctaa tctaagtttt aattacaaa
+//

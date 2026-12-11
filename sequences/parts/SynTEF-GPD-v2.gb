@@ -1,0 +1,72 @@
+LOCUS       SynTEF-GPD-v2            282 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  SynTEF-GPD v2: synthetic S. cerevisiae promoter, hybrid UAS-TEF +
+            UAS-GPD, GC-window-optimised version 2
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Coordinates are relative to the first base of the promoter, i.e.
+            with the 80 bp OL-1 arm removed.
+FEATURES             Location/Qualifiers
+     source          1..282
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     promoter        1..282
+                     /label="SynTEF-GPD-v2"
+                     /note="282 bp; 285 bp counted through the start codon of
+                     the reporter"
+     misc_feature    1..24
+                     /label="poly(dA:dT) tract"
+                     /note="nucleosome-disfavouring A/T tract, upstream
+                     promoter element"
+     protein_bind    25..51
+                     /label="UAS-TEF (Rap1 site)"
+                     /note="Rap1-binding upstream activation sequence of TEF1"
+     misc_feature    52..58
+                     /label="inter-UAS spacer"
+     protein_bind    59..98
+                     /label="UAS-GPD"
+                     /note="bipartite TDH3/GPD upstream activation sequence
+                     (Rap1 + Gcr1 sites)"
+     misc_feature    99..211
+                     /label="UAS-TATA A/T-rich spacer"
+                     /note="nucleosome-disfavouring spacer setting UAS-TATA
+                     distance"
+     TATA_signal     212..218
+                     /label="TATA box"
+                     /note="TATAAAA"
+     misc_feature    219..238
+                     /label="PIC region"
+                     /note="T/C/A-rich pre-initiation-complex region, ~20 bp
+                     downstream of the TATA box"
+     misc_feature    239..248
+                     /label="scanning region"
+                     /note="short TATA-to-TSS scanning segment"
+     misc_feature    249..266
+                     /label="predicted TSS region"
+                     /note="A(Arich)5NPyA(A/T)NN(Arich)6 consensus; +1 is the
+                     first base"
+     5'UTR           249..282
+                     /label="predicted 5' UTR (leader)"
+                     /note="A-rich, unstructured, no uAUG"
+     misc_feature    278..282
+                     /label="Kozak context (-5..-1)"
+                     /note="A at -3"
+ORIGIN
+        1 ttaaattttt atatttttta aaaacttcaa aacacccaag cacagcatac tttaaattgt
+       61 aggtgtctgg gtgaacagtt tattcctggc atccactatt aaattttctt atttaaactt
+      121 taaattattt cttaaatttg ctccaaactt aaatttattt tcttaaattt aattttactt
+      181 gtttaaattt ctccaatcta tttagattcc gtataaaatc tttatttctt tattttcttt
+      241 attttattaa aaaagtaagc aaaaaaaaac aaacaaaaaa aa
+//

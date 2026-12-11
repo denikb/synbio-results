@@ -1,0 +1,42 @@
+LOCUS       2xSV40NLS                 66 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Tandem SV40 large-T nuclear localisation signal with GGSG linkers,
+            66 bp, fused to the C-terminus of both reporters
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Identical in both cassettes, so a green-versus-red difference in
+            localisation reports on the protein rather than on the tag.
+FEATURES             Location/Qualifiers
+     source          1..66
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..66
+                     /label="GGSG-PKKKRKV-GGSG-PKKKRKV"
+                     /note="tandem SV40 large-T NLS; two copies because a
+                     FP-sized monomer can cross the nuclear pore passively"
+     misc_feature    1..12
+                     /label="GGSG linker"
+     misc_feature    13..33
+                     /label="SV40 NLS (1)"
+                     /note="PKKKRKV"
+     misc_feature    34..45
+                     /label="GGSG linker"
+     misc_feature    46..66
+                     /label="SV40 NLS (2)"
+                     /note="PKKKRKV"
+ORIGIN
+        1 ggtggttctg gtccaaagaa gaagagaaag gttggtggtt ctggtccaaa gaagaagaga
+       61 aaggtt
+//

@@ -1,0 +1,32 @@
+LOCUS       OL-1                      80 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  OL-1: 80 bp homology arm / overlap to fragment p1f1, 5' of all four
+            promoter fragments
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Shared 5' prefix of all four p1f2.a fragments, found by comparing
+            them.
+FEATURES             Location/Qualifiers
+     source          1..80
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..80
+                     /label="OL-1 homology arm"
+                     /note="identical in all four promoter fragments; fixed by
+                     the course, not part of the group design"
+ORIGIN
+        1 atcaaatagt taaaaactaa tgaaatgtaa actagaaata tggtgttcgg aacttttcaa
+       61 tataattagg aacgacacgg
+//

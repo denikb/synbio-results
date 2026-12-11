@@ -1,0 +1,82 @@
+LOCUS       p1f2.a_SynUASrpg         407 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Ordered fragment p1f2.a_SynUASrpg_RFP: SynUASrpg promoter with the
+            OL-1 arm and the 45 bp overlap into the ymScarlet ORF
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+FEATURES             Location/Qualifiers
+     source          1..407
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..80
+                     /label="OL-1 homology arm"
+                     /note="80 bp overlap with fragment p1f1"
+     promoter        81..362
+                     /label="SynUASrpg"
+                     /note="282 bp"
+     misc_feature    81..104
+                     /label="poly(dA:dT) tract"
+                     /note="nucleosome-disfavouring A/T tract, upstream
+                     promoter element"
+     protein_bind    105..253
+                     /label="UASrpg (TEF2-derived)"
+                     /note="Rap1/Gcr1-dependent ribosomal-protein-gene UAS
+                     taken from the TEF2 promoter"
+     protein_bind    155..167
+                     /label="Rap1 core (RMACCCANNCAYY)"
+                     /note="Rap1 consensus core inside UASrpg"
+     misc_feature    254..260
+                     /label="inter-UAS linker"
+     misc_feature    254..291
+                     /label="UAS-TATA A/T-rich spacer"
+                     /note="nucleosome-disfavouring spacer setting UAS-TATA
+                     distance"
+     TATA_signal     292..298
+                     /label="TATA box"
+                     /note="TATAAAA"
+     misc_feature    299..318
+                     /label="PIC region"
+                     /note="T/C/A-rich pre-initiation-complex region, ~20 bp
+                     downstream of the TATA box"
+     misc_feature    319..328
+                     /label="scanning region"
+                     /note="short TATA-to-TSS scanning segment"
+     misc_feature    329..346
+                     /label="predicted TSS region"
+                     /note="A(Arich)5NPyA(A/T)NN(Arich)6 consensus; +1 is the
+                     first base"
+     5'UTR           329..362
+                     /label="predicted 5' UTR (leader)"
+                     /note="A-rich, unstructured, no uAUG"
+     misc_feature    358..362
+                     /label="Kozak context (-5..-1)"
+                     /note="A at -3"
+     misc_feature    363..407
+                     /label="OL-R fragment overlap"
+                     /note="45 bp overlap with the ymScarlet reporter fragment;
+                     the first 45 bp of its ORF"
+     CDS             363..407
+                     /label="ymScarlet (5' end)"
+                     /codon_start="1"
+                     /translation="MVSKGEAVIKEFMRF"
+                     /note="start codon and first 14 codons of the reporter"
+ORIGIN
+        1 atcaaatagt taaaaactaa tgaaatgtaa actagaaata tggtgttcgg aacttttcaa
+       61 tataattagg aacgacacgg ttaaattttt atatttttta aaaaaaggta tctatagacc
+      121 gccaatcagc aaactacctc cgtacattcc tgttgcaccc acacatttat acacccagac
+      181 cgcgacaaat tacccataag gttgtttgtg acggcgtcgt acaagagaac gtgggaactt
+      241 tttaggctca ccattaaatt ttcttattta aactttaaag tatttctcag atataaaatc
+      301 tttatttctt tattttcttt attttattaa aaaagtaagc aaaaaaaaaa aaacaaaaaa
+      361 aaatggtttc taaaggtgaa gcagttatta aggaattcat gagattc
+//

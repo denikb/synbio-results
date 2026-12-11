@@ -1,0 +1,56 @@
+LOCUS       p1f2.a_pTEF1_RFP         704 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  Ordered fragment p1f2.a_pTEF1_RFP: pTEF1 promoter with the OL-1 arm
+            and the 45 bp overlap into the ymScarlet ORF
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+FEATURES             Location/Qualifiers
+     source          1..704
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..80
+                     /label="OL-1 homology arm"
+                     /note="80 bp overlap with fragment p1f1"
+     promoter        81..659
+                     /label="pTEF1"
+                     /note="579 bp"
+     protein_bind    319..345
+                     /label="UAS-TEF (Rap1 site)"
+                     /note="Rap1-binding upstream activation sequence"
+     misc_feature    655..659
+                     /label="Kozak context (-5..-1)"
+                     /note="native TEF1 context, A at -3"
+     misc_feature    660..704
+                     /label="OL-R fragment overlap"
+                     /note="45 bp overlap with the ymScarlet reporter fragment;
+                     the first 45 bp of its ORF"
+     CDS             660..704
+                     /label="ymScarlet (5' end)"
+                     /codon_start="1"
+                     /translation="MVSKGEAVIKEFMRF"
+                     /note="start codon and first 14 codons of the reporter"
+ORIGIN
+        1 atcaaatagt taaaaactaa tgaaatgtaa actagaaata tggtgttcgg aacttttcaa
+       61 tataattagg aacgacacgg acaatgcata ctttgtacgt tcaaaataca atgcagtaga
+      121 tatatttatg catattacat ataatacata tcacatagga agcaacaggc gcgttggact
+      181 tttaattttc gaggaccgcg aatccttaca tcacacccaa tcccccacaa gtgatccccc
+      241 acacaccata gcttcaaaat gtttctactc cttttttact cttccagatt ttctcggact
+      301 ccgcgcatcg ccgtaccact tcaaaacacc caagcacagc atactaaatt tcccctcttt
+      361 cttcctctag ggtgtcgtta attacccgta ctaaaggttt ggaaaagaaa aaagagaccg
+      421 cctcgtttct ttttcttcgt cgaaaaaggc aataaaaatt tttatcacgt ttctttttct
+      481 tgaaaatttt tttttttgat ttttttctct ttcgatgacc tcccattgat atttaagtta
+      541 ataaacggtc ttcaatttct caagtttcag tttcattttt cttgttctat tacaactttt
+      601 tttacttctt gctcattaga aagaaagcat agcaatctaa tctaagtttt aattacaaaa
+      661 tggtttctaa aggtgaagca gttattaagg aattcatgag attc
+//

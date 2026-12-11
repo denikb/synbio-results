@@ -1,0 +1,72 @@
+LOCUS       SynUASrpg                282 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  SynUASrpg: synthetic S. cerevisiae promoter carrying the 149 bp
+            TEF2-derived ribosomal-protein-gene UAS
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+
+            Coordinates are relative to the first base of the promoter, i.e.
+            with the 80 bp OL-1 arm removed.
+FEATURES             Location/Qualifiers
+     source          1..282
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     promoter        1..282
+                     /label="SynUASrpg"
+                     /note="282 bp; 285 bp counted through the start codon of
+                     the reporter"
+     misc_feature    1..24
+                     /label="poly(dA:dT) tract"
+                     /note="nucleosome-disfavouring A/T tract, upstream
+                     promoter element"
+     protein_bind    25..173
+                     /label="UASrpg (TEF2-derived)"
+                     /note="Rap1/Gcr1-dependent ribosomal-protein-gene UAS
+                     taken from the TEF2 promoter"
+     protein_bind    75..87
+                     /label="Rap1 core (RMACCCANNCAYY)"
+                     /note="Rap1 consensus core inside UASrpg"
+     misc_feature    174..180
+                     /label="inter-UAS linker"
+     misc_feature    174..211
+                     /label="UAS-TATA A/T-rich spacer"
+                     /note="nucleosome-disfavouring spacer setting UAS-TATA
+                     distance"
+     TATA_signal     212..218
+                     /label="TATA box"
+                     /note="TATAAAA"
+     misc_feature    219..238
+                     /label="PIC region"
+                     /note="T/C/A-rich pre-initiation-complex region, ~20 bp
+                     downstream of the TATA box"
+     misc_feature    239..248
+                     /label="scanning region"
+                     /note="short TATA-to-TSS scanning segment"
+     misc_feature    249..266
+                     /label="predicted TSS region"
+                     /note="A(Arich)5NPyA(A/T)NN(Arich)6 consensus; +1 is the
+                     first base"
+     5'UTR           249..282
+                     /label="predicted 5' UTR (leader)"
+                     /note="A-rich, unstructured, no uAUG"
+     misc_feature    278..282
+                     /label="Kozak context (-5..-1)"
+                     /note="A at -3"
+ORIGIN
+        1 ttaaattttt atatttttta aaaaaaggta tctatagacc gccaatcagc aaactacctc
+       61 cgtacattcc tgttgcaccc acacatttat acacccagac cgcgacaaat tacccataag
+      121 gttgtttgtg acggcgtcgt acaagagaac gtgggaactt tttaggctca ccattaaatt
+      181 ttcttattta aactttaaag tatttctcag atataaaatc tttatttctt tattttcttt
+      241 attttattaa aaaagtaagc aaaaaaaaaa aaacaaaaaa aa
+//

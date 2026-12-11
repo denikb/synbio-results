@@ -1,0 +1,33 @@
+LOCUS       OL-G                      45 bp    DNA     linear   SYN 11-DEC-2026
+DEFINITION  OL-G: 45 bp overlap between the green promoter fragment and the
+            green reporter fragment
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      synthetic DNA construct
+  ORGANISM  synthetic DNA construct
+            other sequences; artificial sequences.
+COMMENT     Group 3, Project 1 "two promoters per fluorescent protein", master
+            course in synthetic biology. Annotation derived from the submitted
+            synthesis sequences (Sequences Project 1 Round 1 Group 3.tsv);
+            every boundary below was located in the sequence itself, not copied
+            from the design document.
+            Assembly: the fragments are co-transformed and recombine through
+            their overlaps directly at the target site in the yeast genome; no
+            vector is involved.
+FEATURES             Location/Qualifiers
+     source          1..45
+                     /organism="synthetic DNA construct"
+                     /mol_type="other DNA"
+     misc_feature    1..45
+                     /label="OL-G fragment overlap"
+                     /note="the first 45 bp of the ymUkG1 ORF; the promoter
+                     fragment runs past its own ATG so that the overlap sits
+                     inside the CDS"
+     CDS             1..45
+                     /label="ymUkG1 (first 15 codons)"
+                     /codon_start="1"
+                     /translation="MVSVIKEEMKIKLHM"
+ORIGIN
+        1 atggtcagtg tcatcaaaga agaaatgaag atcaagttgc acatg
+//
