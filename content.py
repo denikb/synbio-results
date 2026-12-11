@@ -152,6 +152,8 @@ BANNERS = {
         'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
     },
 }
+# the Colony Counter page reuses the Software photo
+BANNERS['colony-counter'] = dict(BANNERS['software'], position='center 70%')
 
 # GitHub repositories of finished data-analysis pipelines.
 # url=None shows the card with a "link coming soon" note.
@@ -187,8 +189,23 @@ APPS = [
     {
         'name': 'Colony Counter',
         'challenge': 'Challenge 2',
-        'what': 'Counts yeast colonies on a plate photo automatically.',
+        'what': 'Counts yeast colonies on plate photos automatically, several '
+                'plates per photo; wrong detections are corrected with a tap. '
+                'Runs in the browser, or as an Android app to download.',
         'app': None,
-        'repo': None,
+        'page': 'colony-counter',   # a page of this site (Code > Colony Counter)
+        'repo': None,               # the app repository is private
     },
 ]
+
+# The Colony Counter page: Android download and the example photo of the
+# browser version. For a new app version, put the APK into downloads/ and
+# update version, released and apk.
+COLONY_APP = {
+    'version': '0.7.1',
+    'released': 'October 2026',
+    'android': '10',
+    'apk': 'downloads/colony-counter-0.7.1.apk',
+    'guide': 'downloads/Colony-Counter-install-Android.txt',
+    'example': 'colony/example_plate.jpg',
+}
