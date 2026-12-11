@@ -1,0 +1,2 @@
+Every exact match of 25 bp or more to the yeast genome
+The numbers behind Figure 12, as non-overlapping matches, longest first. query_start and query_end are 0-based positions in the designed sequence; genome_start is 1-based, and strand − means the design matches the reverse complement at that coordinate. n_genomic_copies is how many places in the genome carry that exact run. "Where it falls" names the designed element: every row at this length is a module copied on purpose, or the low-complexity (TA)ₙ tract of the terminator.

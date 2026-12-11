@@ -48,12 +48,13 @@ behind them and the apps we built along the way.
 DESIGN = {
     'key': 'design',
     'title': 'Construct design',
-    'short': 'synthetic promoter, synthetic terminator, reporter choice',
+    'short': 'promoter, terminator, reporter and NLS, and the construct they build',
     'status': 'design rationale',
     'intro': (
-        'The synthetic promoter, synthetic terminator and the two nuclear '
-        'fluorescent reporters we designed for p1f2, and the reasoning '
-        'behind each choice.'
+        'The two synthetic promoters, the synthetic terminator, the two '
+        'nuclear fluorescent reporters and the tag that puts them in the '
+        'nucleus — part by part, with the reasoning behind each choice '
+        'and how much of each one is yeast genome.'
     ),
 }
 

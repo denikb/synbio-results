@@ -1,0 +1,2 @@
+GC content in a 50 bp sliding window
+The A/T-rich spacer that keeps nucleosomes off the promoter is also what makes it hard to synthesise. Version 1 of SynTEF–GPD fell to 4% GC in its weakest 50 bp window and was rejected at the synthesis check; version 2 keeps every functional element untouched and seeds G and C into the spacer only, lifting the floor to 12%. SynUASrpg clears it at 10%, because its large native UAS is itself GC-bearing. The window runs over the promoter including the start codon; filled dots mark each sequence’s weakest window.

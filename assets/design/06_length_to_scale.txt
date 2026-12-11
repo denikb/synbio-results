@@ -1,0 +1,2 @@
+The designed promoters against the native control, to scale
+The same three promoters on one base-pair axis. Ours are 285 bp against 582 bp for pTEF1 — less than half the length, for two activator modules instead of the two Rap1 sites the native promoter spreads over 580 bp. Only the documented Rap1 sites and the start codon are marked on pTEF1; the designed promoters carry their full annotation.

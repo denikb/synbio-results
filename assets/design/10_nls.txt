@@ -1,0 +1,2 @@
+The tandem SV40 nuclear localisation tag
+The tag as built: two SV40 large-T signals, each on a flexible Gly-Gly-Ser-Gly linker, fused to the C-terminus of the fluorescent protein in place of the ORF’s own stop codon — 66 bp in all, identical in both cassettes. C-terminal because that is the configuration reported to work for fluorescent-protein fusions; flexible linkers because terminal accessibility is what importin has to reach; two copies because a GFP-sized monomer crosses the nuclear pore by passive diffusion, so one signal can leave detectable cytoplasmic fluorescence.
