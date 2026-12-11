@@ -43,7 +43,7 @@ against the run-wide trend (Figure 7; Table 3).
 
 ## Quality checks
 
-Spillover is −0.015% green into red and +0.195% red into green, so no
+Spillover is −0.015% green into red and +0.188% red into green, so no
 compensation was applied. Every group 3 tube is 6.7–77× above background.
 Tube G3 pSyn1-GFP 1 followed the bright setup mixtures and picked up some of
 their cells: 16 events in green and 13 in red, 0.10% of singlets. Too few to
@@ -60,7 +60,11 @@ standard deviation.
 **Acquisition.** All 50 tubes of the course were acquired on a BD FACSCanto
 on 09 Dec 2026 in one session, at one set of detector voltages (FSC 80,
 SSC 310, 488 nm B detector 400, 561 nm C detector 550). Green fluorescence
-was read in 488-B-A and red in 561-C-A. The group 3 tubes held 15,000–30,000
+was read in 488-B-A (excitation 488 nm, emission band-pass 530/30 nm) and red
+in 561-C-A (excitation 561 nm, band-pass 610/20 nm). The FCS files name the
+lasers but not the filters; the filters are those of the facility's
+FACSCanto configuration (3-laser, 8-color, 2B-4YG-2V) in its instrument
+specification sheet. The group 3 tubes held 15,000–30,000
 events each. The FCS 3.0 files were read directly by our own Python script;
 no vendor software or FlowCal was used for the numbers on this page.
 
@@ -91,7 +95,7 @@ unusable.
 **Background and limit of quantification.** Autofluorescence was taken from
 the non-fluorescent parental strain YDK901-1, gated the same way. We chose
 it over BY4741 because its scatter matches the constructs. Using BY4741
-instead changes P by +4.5% in green and +1.3% in red, less than the spread
+instead changes P by +4.6% in green and +1.3% in red, less than the spread
 between tubes. The limit of quantification is the 99th percentile of the
 background; a tube whose median lies below it is flagged.
 
@@ -127,7 +131,7 @@ samples of the run, because CV² falls as expression rises.
 **Spillover.** Every strain carries one reporter, so each bright single-colour
 tube of the run is its own spillover control: the rise in the other channel is
 divided by the rise in the reporter channel, and the median over tubes is
-taken. Spillover was −0.015% (green into red) and +0.195% (red into green),
+taken. Spillover was −0.015% (green into red) and +0.188% (red into green),
 so no compensation was applied.
 
 **Figures.** Fluorescence axes use an asinh scale (cofactor 150), which is

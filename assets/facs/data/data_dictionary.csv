@@ -38,7 +38,7 @@ sample_stats.csv,tube,string,,Tube name as typed at the cytometer.
 sample_stats.csv,group,string,,"Course group, as in samples.csv."
 sample_stats.csv,role,string,,"Sample role, as in samples.csv."
 sample_stats.csv,channel_colour,string,,Which detector this row describes: green or red. Each tube contributes one row per detector.
-sample_stats.csv,colour,string,,"Reporter channel of the sample itself, which is not always the channel of the row; a green sample also has a row for the red detector."
+sample_stats.csv,colour,string,,"Detector this row describes, green or red: the same value as channel_colour, kept because the analysis script keys on it. The sample's own reporter channel is the row where is_reporter_channel is true."
 sample_stats.csv,construct,string,,Construct name including the group.
 sample_stats.csv,plain_construct,string,,Construct name without the group prefix.
 sample_stats.csv,number,integer,,"Construct number 1-4 within a group, following the course numbering."
@@ -54,7 +54,7 @@ sample_stats.csv,p25,float,a.u.,25th percentile of the gated cells.
 sample_stats.csv,p75,float,a.u.,75th percentile of the gated cells.
 sample_stats.csv,p99,float,a.u.,99th percentile of the gated cells.
 sample_stats.csv,cv_robust,float,,"Robust coefficient of variation, from the interquartile range, which resists the tail of the distribution."
-sample_stats.csv,frac_positive,float,,Fraction of gated cells above the 99th percentile of the background strain.
+sample_stats.csv,frac_positive,float,,"Fraction of gated cells whose value in this detector is above 0, before background subtraction."
 sample_stats.csv,background,string,,Label of the non-fluorescent strain subtracted as autofluorescence.
 sample_stats.csv,bg_median,float,a.u.,Median of that background strain in this detector.
 sample_stats.csv,bg_mean,float,a.u.,Mean of that background strain in this detector.
@@ -64,7 +64,7 @@ sample_stats.csv,cv2_corr,float,,"Squared coefficient of variation after subtrac
 sample_stats.csv,cv_corr,float,,Square root of cv2_corr.
 sample_stats.csv,fold_over_bg,float,,median divided by bg_median.
 sample_stats.csv,loq_p99_bg,float,a.u.,Limit of quantification: the 99th percentile of the background strain in this detector.
-sample_stats.csv,above_loq,boolean,,"False where median_corr does not exceed the limit of quantification, in which case the sample is not distinguishable from autofluorescence."
+sample_stats.csv,above_loq,boolean,,"True where median (not background-subtracted) exceeds loq_p99_bg. False means the sample is not distinguishable from autofluorescence, and no ratio is formed from it."
 sample_stats.csv,is_reporter_channel,boolean,,True where this row's detector is the sample's own reporter channel. Filter on this for one row per sample.
 qc.csv,sample_id,string,,"Tube. Foreign key to samples.csv, and the primary key of this table."
 qc.csv,label,string,,Human-readable sample name.

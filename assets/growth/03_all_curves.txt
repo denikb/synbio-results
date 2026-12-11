@@ -1,2 +1,5 @@
 Growth curves of every group
-(A–D) one panel per group, with all wells of the plate repeated in grey behind each; (E) the parental strains and the medium blank. Hue denotes the group and lightness the construct within it. Axes are shared across panels.
+OD600 after subtraction of the medium blank. (A–D) one panel per group, with all 23 culture wells of the plate repeated in grey behind each; (E) the parental strains. Hue denotes the group and lightness the construct within it. Axes are shared across panels.
+How calculated:
+OD_corr(t) = OD_well(t) − OD_blank(t), point by point; the medium blank (B6) read 0.1267 (range 0.1265–0.1286) throughout the run.
+ln OD_corr = ln OD₀ + µ·t fitted by least squares over the exponential phase: the contiguous run of 2 h windows (R² ≥ 0.99) that keeps ≥ 90% of the steepest slope, within OD_corr 0.05–0.8. t_d = ln 2 / µ, in minutes.

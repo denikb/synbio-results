@@ -1,2 +1,4 @@
 Synthetic promoter activity relative to TEF1
-Background-corrected single-cell fluorescence of each synthetic construct divided by the TEF1 construct of the same group and colour, which cancels the reporter. Boxes and whiskers as above; points are the two tube ratios. Tubes below the limit of quantification are excluded.
+Background-corrected single-cell fluorescence of each synthetic construct divided by the TEF1 construct of the same group and colour, which cancels the reporter. Boxes and whiskers as above; points are the two tube ratios, and the number above each box is their geometric mean. Tubes below the limit of quantification are excluded.
+How calculated:
+P = [median(test) − median(bg)] ÷ [median(pTEF1) − median(bg)], test and pTEF1 tubes of the same group, colour and replicate number; bg = YDK901-1. Points: P of each tube pair; printed value: their geometric mean. Box: every cell of the test tubes as (x − median(bg)) ÷ R, R = geometric mean of the group's pTEF1 corrected medians.

@@ -744,7 +744,7 @@
           "@type": "cr:Field",
           "@id": "sample_stats_csv/colour",
           "name": "colour",
-          "description": "Reporter channel of the sample itself, which is not always the channel of the row; a green sample also has a row for the red detector.",
+          "description": "Detector this row describes, green or red: the same value as channel_colour, kept because the analysis script keys on it. The sample's own reporter channel is the row where is_reporter_channel is true.",
           "dataType": "sc:Text",
           "source": {
             "fileObject": {
@@ -984,7 +984,7 @@
           "@type": "cr:Field",
           "@id": "sample_stats_csv/frac_positive",
           "name": "frac_positive",
-          "description": "Fraction of gated cells above the 99th percentile of the background strain.",
+          "description": "Fraction of gated cells whose value in this detector is above 0, before background subtraction.",
           "dataType": "sc:Float",
           "source": {
             "fileObject": {
@@ -1134,7 +1134,7 @@
           "@type": "cr:Field",
           "@id": "sample_stats_csv/above_loq",
           "name": "above_loq",
-          "description": "False where median_corr does not exceed the limit of quantification, in which case the sample is not distinguishable from autofluorescence.",
+          "description": "True where median (not background-subtracted) exceeds loq_p99_bg. False means the sample is not distinguishable from autofluorescence, and no ratio is formed from it.",
           "dataType": "sc:Boolean",
           "source": {
             "fileObject": {

@@ -207,23 +207,45 @@ def number(files: list[Path]) -> dict[Path, tuple[str, int]]:
     return labels
 
 
-def caption_for(path: Path) -> tuple[str, str]:
-    """(title, explanation) from the sidecar <name>.txt: first line is the
-    title, the rest the explanation. Without one, a tidied file name."""
+CALC_MARK = 'How calculated:'
+
+
+def caption_parts(path: Path) -> tuple[str, str, list[str]]:
+    """(title, explanation, calculation lines) from the sidecar <name>.txt.
+
+    The first line is the title and the rest the explanation, up to an
+    optional line reading 'How calculated:'; every line after that is one
+    paragraph of the calculation box shown under the caption. Without a
+    sidecar, a tidied file name.
+    """
     side = path.with_suffix('.txt')
     if side.exists():
-        head, _, body = side.read_text(encoding='utf-8').strip().partition('\n')
-        return head.strip().rstrip('.'), ' '.join(body.split())
+        text = side.read_text(encoding='utf-8').strip()
+        text, _, calc = text.partition('\n' + CALC_MARK)
+        head, _, body = text.partition('\n')
+        calc_lines = [' '.join(l.split()) for l in calc.splitlines() if l.strip()]
+        return head.strip().rstrip('.'), ' '.join(body.split()), calc_lines
     stem = path.stem
     if stem[:2].isdigit() and stem[2:3] == '_':
         stem = stem[3:]
-    return stem.replace('_', ' ').capitalize(), ''
+    return stem.replace('_', ' ').capitalize(), '', []
+
+
+def caption_for(path: Path) -> tuple[str, str]:
+    """(title, explanation), without the calculation box."""
+    head, body, _ = caption_parts(path)
+    return head, body
 
 
 def caption_html(path: Path, label: str) -> str:
-    head, body = caption_for(path)
+    head, body, calc = caption_parts(path)
+    box = ''
+    if calc:
+        paras = ''.join(f'<p>{html.escape(l)}</p>' for l in calc)
+        box = (f'<div class="calcbox"><div class="calcbox-h">How the values were '
+               f'calculated</div>{paras}</div>')
     return (f'<div class="figcap"><b>{label}.</b> '
-            f'<b>{html.escape(head)}.</b> {html.escape(body)}</div>')
+            f'<b>{html.escape(head)}.</b> {html.escape(body)}</div>{box}')
 
 
 @st.cache_data
