@@ -1,0 +1,6 @@
+design,query_start,query_end,match_length_bp,chromosome,genome_start,strand,n_genomic_copies,where it falls
+SynTEF-GPD_v2,58,97,40,chrVII,884287,-,1,UAS_GPD module
+SynTEF-GPD_v2,23,50,28,chrXVI,700252,+,1,UAS_TEF module
+SynUASrpg,70,172,103,chrII,477230,+,1,UASrpg block (TEF2-derived)
+SynUASrpg,24,68,45,chrII,477184,+,1,UASrpg block (TEF2-derived)
+Tsynth50,0,29,30,chrIV,329638,-,2,(TA)13 efficiency element

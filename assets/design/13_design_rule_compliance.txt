@@ -1,0 +1,2 @@
+Design-rule compliance of the submitted promoters
+Every value was measured from the submitted sequences, not taken from the design document. Coordinates are 0-based from the first base after the p1f1 overhang. The one rule we knowingly broke is the UAS-to-TATA distance in SynUASrpg, traded to keep the promoter at 285 bp. pTEF1 is the native control, so engineered features are absent by definition and its transcription start site is not annotated in the fragment we ordered.
