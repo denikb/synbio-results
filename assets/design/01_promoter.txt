@@ -1,2 +1,0 @@
-Promoter 1 and promoter 2, drawn to scale
-Both promoters are 285 bp and share an identical core, so only two blocks differ. Promoter 2 replaces the two short activation elements with the intact 149 bp UAS_rpg of TEF2, whose three natively spaced Rap1 sites should recruit more activator, and clear more chromatin, than two isolated sites taken out of their context. The A/T-rich spacer was then trimmed from 113 bp to a GC-corrected 38 bp to stay inside the 400 bp limit, which moves the UAS midpoint from 150 bp to 113 bp upstream of the TATA box.

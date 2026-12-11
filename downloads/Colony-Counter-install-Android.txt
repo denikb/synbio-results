@@ -1,0 +1,55 @@
+COLONY COUNTER FOR ANDROID - HOW TO INSTALL
+===========================================
+
+Version 0.7.1. The app is not in the Google Play Store, so Android
+installs it from the downloaded file (an "APK"). That takes a few extra
+taps the first time.
+
+WHAT YOU NEED
+- A phone or tablet with Android 10 or newer.
+- A 64-bit ARM processor (nearly every phone and tablet since 2017).
+- About 70 MB for the download and 150 MB of free space.
+
+INSTALL
+1. On the phone or tablet, open the results site in Chrome, go to
+   Code > Colony Counter and tap "Download for Android (APK)".
+2. Chrome may warn that the file can be harmful. Tap "Download anyway".
+3. Open the downloaded file: tap the download notification, or open
+   the Files app > Downloads > colony-counter-0.7.1.apk.
+4. Android asks whether to allow installing apps from this source.
+   Tap "Settings", switch on "Allow from this source", then go back.
+5. Tap "Install".
+6. Google Play Protect may say the app is unknown or ask you to scan it.
+   Tap "More details" > "Install anyway" (or let it scan; it finds
+   nothing). The warning appears because the app is not signed by a
+   Play Store developer account.
+7. Tap "Open". The app icon is now on the home screen as "Colony Counter".
+
+You can switch "Allow from this source" off again afterwards
+(Settings > Apps > Special app access > Install unknown apps).
+
+UPDATING
+Download the newer APK and install it over the old one, as above.
+If Android says "App not installed" or "conflicts with an existing
+package", the new file was signed on a different computer: export
+your results first, uninstall the old app, then install the new one.
+
+UNINSTALLING
+Long-press the app icon > Uninstall.
+
+PRIVACY
+All counting happens on the device. The app needs no internet
+connection and sends no photos anywhere. It uses the system camera
+app to take photos, so it asks for no camera permission itself.
+
+FIRST STEPS IN THE APP
+- Take a photo of one or more plates, or open photos from the gallery
+  (also via Share > Colony Counter).
+- Counted colonies are circled in red. Tap a circle to unselect a
+  wrong detection, tap again to count it again. Add missed colonies
+  in "Colonies: Add" mode.
+- Check the plate name the app read from the writing on the plate.
+- Export the results as CSV, JSON or the annotated image.
+
+No Android device? Use the browser version on the same page: it runs
+the same counting pipeline, without plate-name reading.

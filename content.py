@@ -48,12 +48,13 @@ behind them and the apps we built along the way.
 DESIGN = {
     'key': 'design',
     'title': 'Construct design',
-    'short': 'synthetic promoter, synthetic terminator, reporter choice',
+    'short': 'promoter, terminator, reporter and NLS, and the construct they build',
     'status': 'design rationale',
     'intro': (
-        'The synthetic promoter, synthetic terminator and the two nuclear '
-        'fluorescent reporters we designed for p1f2, and the reasoning '
-        'behind each choice.'
+        'The two synthetic promoters, the synthetic terminator, the two '
+        'nuclear fluorescent reporters and the tag that puts them in the '
+        'nucleus — part by part, with the reasoning behind each choice '
+        'and how much of each one is yeast genome.'
     ),
 }
 
@@ -152,6 +153,8 @@ BANNERS = {
         'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
     },
 }
+# the Colony Counter page reuses the Software photo
+BANNERS['colony-counter'] = dict(BANNERS['software'], position='center 70%')
 
 # GitHub repositories of finished data-analysis pipelines.
 # url=None shows the card with a "link coming soon" note.
@@ -164,12 +167,14 @@ PIPELINES = [
     },
     {
         'name': 'FACS analysis',
-        'what': 'gating, mean fluorescence and noise per strain.',
+        'what': 'FCS reading, gating, background-corrected median '
+                'fluorescence, promoter activity relative to TEF1, noise.',
         'url': None,
     },
     {
         'name': 'growth curve fitting',
-        'what': 'OD600 blank correction, growth rate and lag time.',
+        'what': 'OD600 blank correction, exponential-phase detection, '
+                'growth rate and doubling time.',
         'url': None,
     },
 ]
@@ -187,8 +192,23 @@ APPS = [
     {
         'name': 'Colony Counter',
         'challenge': 'Challenge 2',
-        'what': 'Counts yeast colonies on a plate photo automatically.',
+        'what': 'Counts yeast colonies on plate photos automatically, several '
+                'plates per photo; wrong detections are corrected with a tap. '
+                'Runs in the browser, or as an Android app to download.',
         'app': None,
-        'repo': None,
+        'page': 'colony-counter',   # a page of this site (Code > Colony Counter)
+        'repo': None,               # the app repository is private
     },
 ]
+
+# The Colony Counter page: Android download and the example photo of the
+# browser version. For a new app version, put the APK into downloads/ and
+# update version, released and apk.
+COLONY_APP = {
+    'version': '0.7.1',
+    'released': 'October 2026',
+    'android': '10',
+    'apk': 'downloads/colony-counter-0.7.1.apk',
+    'guide': 'downloads/Colony-Counter-install-Android.txt',
+    'example': 'colony/example_plate.jpg',
+}

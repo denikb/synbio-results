@@ -1,0 +1,51 @@
+sample_id,tube,acquired,sample,group,role,channel,replicate,tube_name,events,gated,usable,note,file
+mix_1,002,13:00:43,Mix 1,shared,setup,both,,Mix_001,35418,17534,yes,,Samples_Mix_001_002.fcs
+mix_2,003,13:51:18,Mix 2,shared,setup,both,,Mix_002,61978,29434,yes,,Samples_Mix_002_003.fcs
+g3_psyn1_gfp_r1,004,14:07:56,G3 pSyn1-GFP r1,G3,test,green,1,G3#1-1,28291,14028,yes,,Samples_G3#1-1_004.fcs
+g3_psyn1_gfp_r2,005,14:10:51,G3 pSyn1-GFP r2,G3,test,green,2,G3#1-2,30238,14992,yes,,Samples_G3#1-2_005.fcs
+g2_ptef_rfp_r1,006,14:16:57,G2 pTEF-RFP r1,G2,reference,red,1,G2#4-1,29040,14422,yes,,Samples_G2#4-1_006.fcs
+eno2_msc_aborted_run,007,14:20:59,ENO2-mSc (aborted run),ctrl,other,red,,G2#ENO2-mSc,482,238,no,too few events,Samples_G2#ENO2-mSc_007.fcs
+g3_ptef_gfp_r1,008,14:24:02,G3 pTEF-GFP r1,G3,reference,green,1,G3#2-1,24754,11924,yes,,Samples_G3#2-1_008.fcs
+g3_ptef_gfp_r2,009,14:26:16,G3 pTEF-GFP r2,G3,reference,green,2,G3#2-2,25187,12394,yes,,Samples_G3#2-2_009.fcs
+g2_psyn1_gfp_r1,010,14:29:27,G2 pSyn1-GFP r1,G2,test,green,1,G2#1-1,26623,12912,yes,,Samples_G2#1-1_010.fcs
+g2_psyn2_rfp_r1,011,14:32:06,G2 pSyn2-RFP r1,G2,test,red,1,G2#3-1,19437,9475,yes,,Samples_G2#3-1_011.fcs
+g3_psyn2_rfp_r1,012,14:34:13,G3 pSyn2-RFP r1,G3,test,red,1,G3#3-1,15393,6818,yes,,Samples_G3#3-1_012.fcs
+g3_psyn2_rfp_r2,013,14:35:32,G3 pSyn2-RFP r2,G3,test,red,2,G3#3-2,16491,7460,yes,,Samples_G3#3-2_013.fcs
+g2_ptef_gfp_r1,014,14:39:30,G2 pTEF-GFP r1,G2,reference,green,1,G2#2-1,19931,9356,yes,,Samples_G2#2-1_014.fcs
+g2_ptef_rfp_r2,015,14:42:15,G2 pTEF-RFP r2,G2,reference,red,2,G2#4-1 #2,17672,8312,yes,"named like a repeat of r1, used as r2",Samples_G2#4-1 #2_015.fcs
+g3_ptef_rfp_r1,016,14:44:24,G3 pTEF-RFP r1,G3,reference,red,1,g3#4-1,17218,7486,yes,,Samples_g3#4-1_016.fcs
+g3_ptef_rfp_r2,017,14:45:41,G3 pTEF-RFP r2,G3,reference,red,2,g3#4-2,16891,7593,yes,,Samples_g3#4-2_017.fcs
+g4_psyn1_gfp_r1,018,14:47:50,G4 pSyn1-GFP r1,G4,test,green,1,G4 #1-1,21123,10443,yes,,Samples_G4 #1-1_018.fcs
+g4_psyn1_gfp_r2,019,14:50:22,G4 pSyn1-GFP r2,G4,test,green,2,G4 #1-2,28563,14193,yes,,Samples_G4 #1-2_019.fcs
+g2_psyn2_rfp_r2,021,14:55:19,G2 pSyn2-RFP r2,G2,test,red,2,G2 #3-2,16901,7228,yes,,Samples_G2 #3-2_021.fcs
+cdc19_mng,022,14:57:36,CDC19-mNG,ctrl,other,green,,G3-CDC19-mNG,26505,12913,yes,,Samples_G3-CDC19-mNG_022.fcs
+cdc19_msc,023,14:59:17,CDC19-mSc,ctrl,other,red,,G3-CDC19-mSc,20844,10352,yes,,Samples_G3-CDC19-mSc_023.fcs
+g1_psyn1_gfp_r1,024,15:01:11,G1 pSyn1-GFP r1,G1,test,green,1,G1 #1-1,29381,14606,yes,,Samples_G1 #1-1_024.fcs
+g1_psyn1_gfp_r2,025,15:03:34,G1 pSyn1-GFP r2,G1,test,green,2,G1 #1-2,28287,14064,yes,,Samples_G1 #1-2_025.fcs
+g4_ptef_gfp_r1,026,15:06:10,G4 pTEF-GFP r1,G4,reference,green,1,G4 #2-1,24579,12182,yes,,Samples_G4 #2-1_026.fcs
+g4_ptef_gfp_r2,027,15:08:42,G4 pTEF-GFP r2,G4,reference,green,2,G4 #2-2,21348,10524,yes,,Samples_G4 #2-2_027.fcs
+sem1_mng,028,15:13:51,SEM1-mNG,ctrl,other,green,,G2#SEM1 mNG,16387,7874,yes,,Samples_G2#SEM1 mNG_028.fcs
+g2_ptef_gfp_r2,029,15:16:03,G2 pTEF-GFP r2,G2,reference,green,2,G2#2-1 #2,20481,8470,yes,"named like a repeat of r1, used as r2",Samples_G2#2-1 #2_029.fcs
+pdr5_mng,030,15:19:18,PDR5-mNG,ctrl,other,green,,G3-PDR5-MNG,16586,8068,yes,,Samples_G3-PDR5-MNG_030.fcs
+pdr5_msc,031,15:20:35,PDR5-mSc,ctrl,other,red,,G3-PDR5-MSC,15696,7457,yes,,Samples_G3-PDR5-MSC_031.fcs
+g1_ptef_gfp_r1,032,15:23:15,G1 pTEF-GFP r1,G1,reference,green,1,G1-#2-1,20182,9880,yes,,Samples_G1-#2-1_032.fcs
+g1_ptef_gfp_r2,033,15:24:57,G1 pTEF-GFP r2,G1,reference,green,2,G1-#2-2,24614,12194,yes,,Samples_G1-#2-2_033.fcs
+g4_psyn2_rfp_r1,034,15:27:06,G4 pSyn2-RFP r1,G4,test,red,1,G4 #3-1,21310,10568,yes,,Samples_G4 #3-1_034.fcs
+g4_psyn2_rfp_r2,035,15:30:20,G4 pSyn2-RFP r2,G4,test,red,2,G4 #3-2,24854,12343,yes,,Samples_G4 #3-2_035.fcs
+eno2_mng,036,15:36:34,ENO2-mNG,ctrl,other,green,,G2 #ENO2 mNG,19482,9686,yes,,Samples_G2 #ENO2 mNG_036.fcs
+sem1_msc,037,15:38:50,SEM1-mSc,ctrl,other,red,,G2 #SEM1 mSc,20409,10144,yes,,Samples_G2 #SEM1 mSc_037.fcs
+g1_psyn2_rfp_r1,038,15:40:47,G1 pSyn2-RFP r1,G1,test,red,1,G1 #3-1,18363,8102,yes,,Samples_G1 #3-1_038.fcs
+g1_psyn2_rfp_r2,039,15:42:01,G1 pSyn2-RFP r2,G1,test,red,2,G1 #3-2,20357,9638,yes,,Samples_G1 #3-2_039.fcs
+g4_ptef_rfp_r1,040,15:44:08,G4 pTEF-RFP r1,G4,reference,red,1,G4 #4-1,14178,6398,yes,,Samples_G4 #4-1_040.fcs
+g4_ptef_rfp_r2,041,15:45:56,G4 pTEF-RFP r2,G4,reference,red,2,G4 #4-2,17088,7776,yes,,Samples_G4 #4-2_041.fcs
+g1_ptef_rfp_r1,042,15:48:40,G1 pTEF-RFP r1,G1,reference,red,1,G1 #4-1,16037,6725,yes,,Samples_G1 #4-1_042.fcs
+g1_ptef_rfp_r2,043,15:49:50,G1 pTEF-RFP r2,G1,reference,red,2,G1 #4-2,16592,6894,yes,,Samples_G1 #4-2_043.fcs
+pgk1_mng,044,15:51:06,PGK1-mNG,ctrl,other,green,,G1 PGK1-mNG,21030,10486,yes,,Samples_G1 PGK1-mNG_044.fcs
+eno2_msc,045,15:54:28,ENO2-mSc,ctrl,other,red,,G2#ENO2 mSc,19161,9234,yes,,Samples_G2#ENO2 mSc_045.fcs
+by4741,046,15:56:23,BY4741,shared,control,both,,g4 BY4741,21424,10689,yes,,Samples_g4 BY4741_046.fcs
+ydk901_1,047,15:59:06,YDK901-1,shared,control,both,,G4 YDK901-1,17636,7490,yes,,Samples_G4 YDK901-1_047.fcs
+snq2_mng,048,16:01:30,SNQ2-mNG,ctrl,other,green,,G4 SNQ2-mNG,23949,11964,yes,,Samples_G4 SNQ2-mNG_048.fcs
+pgk1_msc,050,16:09:11,PGK1-mSc,ctrl,other,red,,G1 PGK1-mSC,16323,7842,yes,,Samples_G1 PGK1-mSC_050.fcs
+msn5_mng,051,16:10:53,MSN5-mNG,ctrl,other,green,,G1 MSN5-mNG,18752,8904,yes,,Samples_G1 MSN5-mNG_051.fcs
+snq2_msc,049,16:15:28,SNQ2-mSc,ctrl,other,red,,G4 SNQ2-mSC,126,102,no,too few events,Samples_G4 SNQ2-mSC_049.fcs
+msn5_msc,052,16:17:03,MSN5-mSc,ctrl,other,red,,G1 MSN5-mSC,19635,9699,yes,,Samples_G1 MSN5-mSC_052.fcs

@@ -1,2 +1,4 @@
 Gating of the group 3 samples
 Forward against side scatter for the two non-fluorescent control strains and the eight group 3 tubes, on shared logarithmic axes. Events retained by the gate are drawn in colour, excluded events in grey. (A) BY4741; (B) YDK901-1, used as the background; (C–J) G3 pSyn1-GFP, pTEF-GFP, pSyn2-RFP and pTEF-RFP, two tubes each.
+How calculated:
+Per tube, in order: (1) boundary events removed (≥ 262,143 in any scatter or fluorescence channel, or scatter ≤ 0); (2) singlets kept where |FSC-H/FSC-A − median| < 3 robust SD (1.4826 × MAD); (3) the densest 50 % of singlets kept on log FSC-A × log SSC-A (128 × 128 bins, Gaussian σ = 2 bins); (4) carryover guard: reporter channel > 5 robust SD above the median of asinh(x/150), the other channel > 20,000 a.u. Coloured events passed all four steps.

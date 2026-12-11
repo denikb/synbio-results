@@ -1,0 +1,2 @@
+Checksums
+SHA-256 of every file, for checking a copy against this one.

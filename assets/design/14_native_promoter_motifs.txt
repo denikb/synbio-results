@@ -1,0 +1,2 @@
+Motifs found in the eight native promoters
+The inventory behind Figure 4. start_bp and end_bp are 1-based positions from the distal 5′ end of each promoter — verified against our own pTEF1 sequence, where the documented Rap1 site at 246–255 falls inside the 27 nt UAS element at 239–265 that we reused in pSyn1. Lengths here exclude the start codon, so pTEF1 reads 579 bp where Table 1 and the text give 582 bp including it. Rows with literature_verified = True rest on published binding evidence; the rest are consensus or position-weight-matrix predictions.

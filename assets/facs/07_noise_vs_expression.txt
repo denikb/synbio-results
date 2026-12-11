@@ -1,2 +1,4 @@
 Expression noise against expression level
-Background-corrected CV² against the background-corrected median for every sample in its reporter channel. The dashed line has slope −1, the scaling expected if expression level alone sets the noise.
+Background-corrected CV² against the background-corrected median for every sample in its reporter channel (green: excitation 488 nm, emission 530/30 nm; red: excitation 561 nm, emission 610/20 nm). The dashed line has slope −1, the scaling expected if expression level alone sets the noise. Green and red arbitrary units come from different detectors and are not comparable.
+How calculated:
+CV²corr = [Var(x) − Var(bg)] ÷ [mean(x) − mean(bg)]² (variance with n − 1), plotted against median(x) − median(bg); reporter channel only, tubes with ≥ 5,000 gated cells. Dashed line: slope −1 through the median of all points.

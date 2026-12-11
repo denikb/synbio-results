@@ -1,2 +1,4 @@
 The TEF1 construct in each group
-Every group built the same pTEF1 construct, so differences between groups are differences between their designed reporters. Boxes, interquartile range of the single-cell distribution; whiskers, 10th–90th percentile; points, the two tube medians. Group 3 has the heavier outline. Arbitrary units compare within a channel only.
+Every group built the same pTEF1 construct, so differences between groups are differences between their designed reporters. Boxes, interquartile range of the single-cell distribution; whiskers, 10th–90th percentile; points, the two tube medians. Group 3 has the heavier outline; the dotted line is the limit of quantification. Background-corrected arbitrary units, which compare within a channel only.
+How calculated:
+Per cell, x − median(YDK901-1) in the same channel. Box: quartiles of the pooled corrected cells of the group's two pTEF1 tubes; whiskers: 10th–90th percentile; points: each tube's corrected median. Printed level: geometric mean of the two tube values; “n× dimmer” = brightest group's level ÷ this group's. LOQ = 99th percentile of YDK901-1 − its median.

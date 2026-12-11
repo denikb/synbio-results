@@ -99,6 +99,18 @@ a[data-testid="stBaseLinkButton-primary"] {{ border-radius: 0 !important; }}
 .figcap {{ font-size: .86rem; line-height: 1.5; color: {DIM}; margin: .5rem 0 .3rem; }}
 .figcap b {{ color: {BONE}; font-weight: 600; }}
 .figcap b:first-child {{ color: {CRIMSON}; }}
+/* "how the values were calculated" box under a figure caption */
+.calcbox {{ font-size: .8rem; line-height: 1.5; color: {DIM}; margin: .35rem 0 .4rem;
+  padding: .45rem .75rem; border-left: 3px solid {CRIMSON};
+  background: rgba(255,255,255,.04); border-radius: 0 4px 4px 0; }}
+.calcbox-h {{ font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: {BONE}; margin-bottom: .2rem; font-weight: 600; }}
+.calcbox p {{ margin: 0 0 .25rem; }}
+.calcbox p:last-child {{ margin-bottom: 0; }}
+.dlrow {{ font-size: .9rem; line-height: 1.45; margin: .35rem 0; }}
+.dlrow b {{ color: {BONE}; font-weight: 600; }}
+.dlmeta {{ color: {DIM}; font-size: .8rem; }}
+.dlwhat {{ color: {DIM}; font-size: .84rem; margin-top: .15rem; }}
 
 /* figures are white-background plots: give them a thin frame */
 div[data-testid="stImage"] img {{ border: 1px solid {RULE}; }}

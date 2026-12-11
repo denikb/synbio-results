@@ -1,0 +1,2 @@
+Data dictionary
+The type, unit and meaning of every column of every table.

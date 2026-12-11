@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<!--
+colony/viewer.html - the interactive result viewer of the Colony Counter page.
+
+page.py fills in __DATA__ (photos, detected plates and colonies) and shows
+this page in an iframe. Everything after the counting happens here, in the
+visitor's browser, so corrections need no round trip to the server:
+
+  - zoom (wheel, pinch, +/-) and pan (drag) the photo
+  - Colonies: Select - tap a circled colony to unselect it (not counted),
+                       tap again to count it again; tap an added one to remove it
+  - Colonies: Add    - tap a missed colony to add it
+  - plate names, undo, reset
+  - exports: plates CSV, colonies CSV, JSON (same columns and fields as the
+    Android app), annotated image
+
+Corrections are kept in sessionStorage per photo and settings, so they
+survive the page re-rendering while the tab stays open.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg:#0D0B0E; --panel:#17131A; --rule:#2C2530; --text:#E6E0E4;
+          --dim:#9A8F96; --accent:#A3294F; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font: 14px/1.45 "Source Sans Pro", "Source Sans 3", system-ui, sans-serif; }
+  button, select, input { font: inherit; color: var(--text); }
+  .bar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:.5rem; }
+  .seg { display:inline-flex; border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
+  .seg button { background:transparent; border:0; padding:.35rem .8rem; cursor:pointer; }
+  .seg button + button { border-left:1px solid var(--rule); }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .btn { background:var(--panel); border:1px solid var(--rule); border-radius:6px;
+         padding:.35rem .75rem; cursor:pointer; }
+  .btn:hover, .seg button:hover:not(.on) { border-color:var(--accent); }
+  .btn:disabled { opacity:.4; cursor:default; }
+  select { background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:.3rem .5rem; }
+  .lbl { color:var(--dim); font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; }
+  .tabs { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.6rem; }
+  .tabs button { background:var(--panel); border:1px solid var(--rule); border-radius:999px;
+                 padding:.25rem .8rem; cursor:pointer; max-width:16rem; overflow:hidden;
+                 text-overflow:ellipsis; white-space:nowrap; }
+  .tabs button.on { border-color:var(--accent); background:#2a1520; }
+  .hint { color:var(--dim); font-size:.9rem; min-height:1.3em; margin:.2rem 0 .45rem; }
+  .hint.warn { color:#f0b35a; }
+  #stage { position:relative; width:100%; background:#000; border:1px solid var(--rule);
+           border-radius:6px; overflow:hidden; touch-action:none; cursor:grab; }
+  #stage.add { cursor:crosshair; }
+  #stage canvas { display:block; width:100%; height:100%; }
+  .zoom { position:absolute; right:.5rem; top:.5rem; display:flex; flex-direction:column; gap:.3rem; }
+  .zoom button { width:2.1rem; height:2.1rem; padding:0; background:rgba(23,19,26,.85);
+                 border:1px solid var(--rule); border-radius:6px; cursor:pointer; font-size:1.1rem; }
+  .empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+           text-align:center; padding:2rem; color:#f0b35a; background:rgba(13,11,14,.6); }
+  .tablewrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin-top:.8rem; }
+  @media (max-width: 520px) { th, td { padding:.3rem .3rem; } .lbl { font-size:.75rem; } }
+  th, td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--rule); }
+  th { color:var(--dim); font-weight:600; font-size:.85rem; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  td input { width:100%; min-width:6rem; background:var(--bg); border:1px solid var(--rule);
+             border-radius:4px; padding:.2rem .4rem; }
+  tr.total td { font-weight:700; border-bottom:0; }
+  .exports { margin-top:.8rem; }
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs"></div>
+<div class="bar">
+  <span class="lbl">Colonies</span>
+  <span class="seg"><button id="m-select" class="on">Select</button><button id="m-add">Add</button></span>
+  <button class="btn" id="undo" title="Undo the last correction">Undo</button>
+  <button class="btn" id="reset" title="Back to the automatic result">Reset</button>
+  <span style="flex:1"></span>
+  <span class="lbl">Circles</span>
+  <select id="colour"></select>
+</div>
+<div class="hint" id="hint"></div>
+<div id="stage"><canvas id="cv"></canvas>
+  <div class="zoom"><button id="z-in" title="Zoom in">+</button><button id="z-out" title="Zoom out">&minus;</button><button id="z-fit" title="Fit the plates">&#x2922;</button></div>
+</div>
+<div class="tablewrap"><table id="plates"></table></div>
+<div class="bar exports">
+  <span class="lbl">Download</span>
+  <button class="btn" id="x-plates">Plates CSV</button>
+  <button class="btn" id="x-colonies">Colonies CSV</button>
+  <button class="btn" id="x-json">JSON</button>
+  <button class="btn" id="x-image">Annotated image</button>
+</div>
+<div class="hint" id="xhint"></div>
+
+<script>
+const D = __DATA__;
+
+const COLOURS = { Red:'#ff2020', Yellow:'#ffe600', Cyan:'#00e5ff', Magenta:'#ff2bd6',
+                  Green:'#29ff4d', Blue:'#2f6bff', White:'#ffffff' };
+const GREY = 'rgba(160,160,160,0.85)', PLATE = 'rgb(0,150,255)';
+const HINTS = {
+  select: 'Tap a circled colony to unselect it (not counted); tap again to select it. Tap an added colony to remove it. Drag to move, scroll or pinch to zoom.',
+  add: 'Tap a colony that was missed to add it.',
+};
+
+// ------------------------------------------------------------------ state
+const $ = id => document.getElementById(id);
+const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
+const load = (k, dflt) => { try { const v = store && store.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } };
+const save = (k, v) => { try { store && store.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+// per photo: flip = ids whose automatic included-state the user inverted,
+// added = colonies tapped in by hand, names = plate names
+const S = D.photos.map(p => Object.assign({ flip: [], added: [], names: {}, next: 1 },
+                                          load('cc:' + p.key, {})));
+const undoStack = D.photos.map(() => []);
+let cur = 0, mode = 'select';
+let colour = load('cc:colour', D.colour);
+if (!COLOURS[colour]) colour = 'Red';
+
+const images = D.photos.map(p => { const im = new Image(); im.src = p.src; im.onload = draw; return im; });
+
+function persist(i) { save('cc:' + D.photos[i].key, S[i]); }
+function remember(i) {               // snapshot for Undo
+  undoStack[i].push(JSON.stringify({ flip: S[i].flip, added: S[i].added, next: S[i].next }));
+  if (undoStack[i].length > 200) undoStack[i].shift();
+}
+
+// colonies of one plate with their effective state
+function colonies(i, pi) {
+  const st = S[i], flip = new Set(st.flip), out = [];
+  D.photos[i].plates[pi].colonies.forEach((c, j) => {
+    const id = `d${pi}-${j}`;
+    out.push({ id, x: c.x, y: c.y, radius: c.radius, count: c.count,
+               included: c.included !== flip.has(id), source: 'auto' });
+  });
+  st.added.filter(a => a.plate === pi).forEach(a =>
+    out.push({ id: a.id, x: a.x, y: a.y, radius: a.radius, count: 1, included: true, source: 'manual' }));
+  return out;
+}
+function plateStats(i, pi) {
+  const cs = colonies(i, pi);
+  return {
+    total: cs.reduce((s, c) => s + (c.included ? c.count : 0), 0),
+    clusters: cs.filter(c => c.included && c.count > 1).length,
+    manual: cs.filter(c => c.source === 'manual').length,
+    excluded: cs.filter(c => !c.included).length,
+    colonies: cs,
+  };
+}
+const plateName = (i, pi) => (S[i].names[pi] || '').trim();
+const displayName = (i, pi) => plateName(i, pi) ? `Plate ${pi + 1} (${plateName(i, pi)})` : `Plate ${pi + 1}`;
+
+// ------------------------------------------------------------------ view
+const stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+let view = { s: 1, tx: 0, ty: 0 }, fitted = false;
+
+function hostHeight() { try { return window.parent.innerHeight || 900; } catch (e) { return 900; } }
+function layout() {
+  const p = D.photos[cur], w = stage.clientWidth;
+  const h = Math.round(Math.max(260, Math.min(hostHeight() * 0.75, 680, w * p.height / p.width)));
+  stage.style.height = h + 'px';
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+}
+// start with the plates filling the view (whole photo if none was found)
+function fit() {
+  const p = D.photos[cur], w = stage.clientWidth, h = stage.clientHeight;
+  let x0 = 0, y0 = 0, x1 = p.width, y1 = p.height;
+  if (p.plates.length) {
+    x0 = Math.min(...p.plates.map(q => q.cx - q.r)); x1 = Math.max(...p.plates.map(q => q.cx + q.r));
+    y0 = Math.min(...p.plates.map(q => q.cy - q.r)); y1 = Math.max(...p.plates.map(q => q.cy + q.r));
+    const m = 0.06 * Math.max(x1 - x0, y1 - y0);
+    x0 -= m; y0 -= m; x1 += m; y1 += m;
+  }
+  const s = Math.min(w / (x1 - x0), h / (y1 - y0));
+  view = { s, tx: w / 2 - s * (x0 + x1) / 2, ty: h / 2 - s * (y0 + y1) / 2 };
+  fitted = true;
+}
+function zoomAt(f, sx, sy) {
+  const p = D.photos[cur], w = stage.clientWidth, h = stage.clientHeight;
+  const min = Math.min(w / p.width, h / p.height) * 0.8, max = 40 * (p.view_scale || 1);
+  const s = Math.min(max, Math.max(min, view.s * f));
+  view.tx = sx - (sx - view.tx) * s / view.s;
+  view.ty = sy - (sy - view.ty) * s / view.s;
+  view.s = s; fitted = false; draw();
+}
+const toImage = (sx, sy) => [(sx - view.tx) / view.s, (sy - view.ty) / view.s];
+
+function ring(c, x, y, r, lw, style, dash) {
+  c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI);
+  c.lineWidth = lw; c.strokeStyle = style; c.setLineDash(dash || []); c.stroke();
+}
+
+function draw() {
+  const p = D.photos[cur], dpr = window.devicePixelRatio || 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const im = images[cur];
+  if (!im.complete) return;
+  ctx.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.tx, dpr * view.ty);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(im, 0, 0, p.width, p.height);
+  const px = 1 / view.s;                      // one screen pixel in image pixels
+  const col = COLOURS[colour];
+  p.plates.forEach((pl, pi) => {
+    ring(ctx, pl.cx, pl.cy, pl.r, 2.5 * px, PLATE, pl.confident ? [] : [8 * px, 5 * px]);
+    for (const c of plateStats(cur, pi).colonies) {
+      const r = Math.max(c.radius + 2 * px, 4 * px);
+      if (!c.included) ring(ctx, c.x, c.y, r, 1.4 * px, GREY, [4 * px, 3 * px]);
+      else ring(ctx, c.x, c.y, r, (c.source === 'manual' ? 2.4 : 1.8) * px, col);
+    }
+  });
+  // labels in screen pixels, so they stay readable at any zoom
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.setLineDash([]);
+  ctx.textBaseline = 'bottom';
+  p.plates.forEach((pl, pi) => {
+    const st = plateStats(cur, pi);
+    ctx.font = 'bold 12px system-ui, sans-serif'; ctx.fillStyle = col;
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 3;
+    if (view.s > 0.35) for (const c of st.colonies) if (c.included && c.count > 1) {
+      const r = Math.max(c.radius * view.s + 2, 4);
+      ctx.fillText(String(c.count), c.x * view.s + view.tx + r * 0.75, c.y * view.s + view.ty - r * 0.75);
+    }
+    ctx.font = 'bold 16px system-ui, sans-serif'; ctx.fillStyle = '#fff'; ctx.shadowBlur = 4;
+    const x = Math.max(4, (pl.cx - pl.r) * view.s + view.tx);
+    const y = Math.max(20, (pl.cy - pl.r) * view.s + view.ty - 6);
+    ctx.fillText(`${displayName(cur, pi)}: ${st.total}`, x, y);
+  });
+  ctx.shadowBlur = 0;
+}
+
+// ------------------------------------------------------------------ editing
+function setHint(text, warn) { const h = $('hint'); h.textContent = text; h.className = 'hint' + (warn ? ' warn' : ''); }
+
+function tap(sx, sy) {
+  const p = D.photos[cur], [x, y] = toImage(sx, sy), st = S[cur];
+  if (!p.plates.length) return;
+  if (mode === 'select') {
+    let best = null, bestD = Infinity;
+    p.plates.forEach((_, pi) => plateStats(cur, pi).colonies.forEach(c => {
+      const d = Math.hypot(c.x - x, c.y - y);
+      const reach = Math.max(c.radius + 2 / view.s, 14 / view.s);
+      if (d <= reach && d < bestD) { best = c; bestD = d; }
+    }));
+    if (!best) { setHint('No colony here. To add a missed colony, switch to Add.', true); return; }
+    remember(cur);
+    if (best.source === 'manual') st.added = st.added.filter(a => a.id !== best.id);
+    else st.flip = st.flip.includes(best.id) ? st.flip.filter(f => f !== best.id) : st.flip.concat(best.id);
+    setHint(HINTS.select);
+  } else {
+    // the plate the tap is on (nearest centre if plates overlap)
+    let pi = -1, bestD = Infinity;
+    p.plates.forEach((pl, k) => { const d = Math.hypot(pl.cx - x, pl.cy - y); if (d <= pl.r && d < bestD) { pi = k; bestD = d; } });
+    if (pi < 0) { setHint('That is outside every plate. Tap inside a plate to add a colony.', true); return; }
+    // size of a typical counted colony on this plate
+    const radii = plateStats(cur, pi).colonies.filter(c => c.included && c.count === 1).map(c => c.radius).sort((a, b) => a - b);
+    const radius = radii.length ? radii[Math.floor(radii.length / 2)] : p.plates[pi].r * 0.02;
+    remember(cur);
+    st.added.push({ id: 'a' + st.next++, plate: pi, x, y, radius });
+    setHint(HINTS.add);
+  }
+  persist(cur); draw(); table();
+}
+
+function setMode(m) {
+  mode = m;
+  $('m-select').classList.toggle('on', m === 'select');
+  $('m-add').classList.toggle('on', m === 'add');
+  stage.classList.toggle('add', m === 'add');
+  setHint(HINTS[m]);
+}
+$('m-select').onclick = () => setMode('select');
+$('m-add').onclick = () => setMode('add');
+$('undo').onclick = () => {
+  const h = undoStack[cur].pop(); if (!h) return;
+  Object.assign(S[cur], JSON.parse(h)); persist(cur); draw(); table();
+};
+$('reset').onclick = () => {
+  remember(cur); S[cur].flip = []; S[cur].added = []; persist(cur); draw(); table();
+  setHint('Back to the automatic result. Undo brings your corrections back.');
+};
+
+// ------------------------------------------------------------------ pointer input
+const pts = new Map();
+let gesture = null;     // {x, y, moved, t} for one finger/mouse, {d, mx, my} for pinch
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.zoom')) return;
+  stage.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (pts.size === 1) gesture = { x: e.offsetX, y: e.offsetY, moved: false, t: Date.now() };
+  else if (pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    gesture = { pinch: true, d: Math.hypot(a[0] - b[0], a[1] - b[1]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 };
+  }
+});
+stage.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId) || !gesture) return;
+  const prev = pts.get(e.pointerId);
+  pts.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (gesture.pinch && pts.size === 2) {
+    const [a, b] = [...pts.values()];
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    view.tx += mx - gesture.mx; view.ty += my - gesture.my;
+    zoomAt(d / gesture.d, mx, my);
+    gesture.d = d; gesture.mx = mx; gesture.my = my;
+  } else if (!gesture.pinch) {
+    if (Math.hypot(e.offsetX - gesture.x, e.offsetY - gesture.y) > 6) gesture.moved = true;
+    if (gesture.moved) {
+      view.tx += e.offsetX - prev[0]; view.ty += e.offsetY - prev[1]; fitted = false;
+      stage.style.cursor = 'grabbing'; draw();
+    }
+  }
+});
+function up(e) {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId);
+  stage.style.cursor = '';
+  if (gesture && !gesture.pinch && !gesture.moved && e.type === 'pointerup' && Date.now() - gesture.t < 800)
+    tap(e.offsetX, e.offsetY);
+  if (pts.size === 0) gesture = null;
+  else if (gesture && gesture.pinch) gesture = { pinch: false, moved: true, x: 0, y: 0, t: 0 };
+}
+stage.addEventListener('pointerup', up);
+stage.addEventListener('pointercancel', up);
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.offsetX, e.offsetY);
+}, { passive: false });
+$('z-in').onclick = () => zoomAt(1.5, stage.clientWidth / 2, stage.clientHeight / 2);
+$('z-out').onclick = () => zoomAt(1 / 1.5, stage.clientWidth / 2, stage.clientHeight / 2);
+$('z-fit').onclick = () => { fit(); draw(); };
+new ResizeObserver(() => { layout(); if (fitted) fit(); draw(); }).observe(stage);
+
+// ------------------------------------------------------------------ table, tabs, colour
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function table() {
+  const p = D.photos[cur], t = $('plates');
+  if (!p.plates.length) { t.innerHTML = ''; tabs(); return; }
+  let rows = '<tr><th>Plate</th><th>Name</th><th class="n">Colonies</th><th class="n">Clusters</th>' +
+             '<th class="n">Added</th><th class="n">Not counted</th></tr>';
+  let sum = 0;
+  p.plates.forEach((_, pi) => {
+    const st = plateStats(cur, pi); sum += st.total;
+    rows += `<tr><td>${pi + 1}</td><td><input data-p="${pi}" value="${esc(S[cur].names[pi] || '')}" placeholder="e.g. YPD 1:100"></td>` +
+            `<td class="n"><b>${st.total}</b></td><td class="n">${st.clusters}</td><td class="n">${st.manual}</td><td class="n">${st.excluded}</td></tr>`;
+  });
+  if (p.plates.length > 1) rows += `<tr class="total"><td colspan="2">Total</td><td class="n">${sum}</td><td colspan="3"></td></tr>`;
+  t.innerHTML = rows;
+  t.querySelectorAll('input').forEach(inp => inp.oninput = () => {
+    S[cur].names[+inp.dataset.p] = inp.value; persist(cur); draw();
+  });
+  tabs();
+}
+function tabs() {
+  const el = $('tabs');
+  if (D.photos.length < 2) { el.innerHTML = ''; return; }
+  el.innerHTML = D.photos.map((p, i) => {
+    const n = p.plates.reduce((s, _, pi) => s + plateStats(i, pi).total, 0);
+    return `<button data-i="${i}" class="${i === cur ? 'on' : ''}" title="${esc(p.name)}">${i + 1} · ${esc(p.name)} · ${p.plates.length ? n : 'no plate'}</button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => show(+b.dataset.i));
+}
+function show(i) {
+  cur = i; layout(); fit(); draw(); table();
+  const empty = stage.querySelector('.empty'); if (empty) empty.remove();
+  if (!D.photos[i].plates.length) {
+    const div = document.createElement('div'); div.className = 'empty';
+    div.textContent = 'No plate found in this photo. Photograph the dish from straight above with the whole plate in view, or use the Android app, where plates can be added by hand.';
+    stage.appendChild(div);
+  }
+  setHint(HINTS[mode]);
+}
+const sel = $('colour');
+sel.innerHTML = Object.keys(COLOURS).map(c => `<option${c === colour ? ' selected' : ''}>${c}</option>`).join('');
+sel.onchange = () => { colour = sel.value; save('cc:colour', colour); draw(); };
+
+// ------------------------------------------------------------------ exports
+const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+const csvCell = s => { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const csvRow = a => a.map(csvCell).join(',');
+
+function imageJson(i) {
+  const p = D.photos[i];
+  const plates = p.plates.map((pl, pi) => {
+    const st = plateStats(i, pi), mm = D.plate_mm / (2 * pl.r);
+    return {
+      plate: pi + 1, label: plateName(i, pi) || null,
+      label_source: plateName(i, pi) ? 'manual' : null, label_confidence: null,
+      colony_count: st.total, clusters: st.clusters, manually_added: st.manual, not_counted: st.excluded,
+      detector: D.detector,
+      circle: { cx: r1(pl.cx), cy: r1(pl.cy), r: r1(pl.r), auto_detected: pl.confident },
+      colonies: st.colonies.map((c, k) => ({
+        id: k + 1, x: r1(c.x), y: r1(c.y), radius_px: r1(c.radius), diameter_mm: r2(2 * c.radius * mm),
+        count: c.count, included: c.included, source: c.source, confidence: c.source === 'manual' ? 1 : null })),
+    };
+  });
+  return { schema_version: 1, image: p.name, analyzed_at: D.analyzed_at,
+           image_width: p.width, image_height: p.height,
+           total_colonies: plates.reduce((s, pl) => s + pl.colony_count, 0),
+           plate_diameter_mm: D.plate_mm, settings: D.settings, plates };
+}
+function download(name, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('xhint').textContent = `Saved ${name}` + (D.photos.length > 1 && !name.endsWith('.jpg') ? ' (all photos).' : '.');
+}
+const stem = name => name.replace(/\.[^.]+$/, '');
+const base = () => D.photos.length === 1 ? stem(D.photos[0].name) : 'colony-counts';
+
+$('x-plates').onclick = () => {
+  const out = ['image,analyzed_at,plate,plate_label,colony_count,clusters,manually_added,not_counted,detector'];
+  D.photos.forEach((p, i) => p.plates.forEach((_, pi) => {
+    const st = plateStats(i, pi);
+    out.push(csvRow([p.name, D.analyzed_at, pi + 1, plateName(i, pi), st.total, st.clusters, st.manual, st.excluded, D.detector]));
+  }));
+  download(base() + '_plates.csv', new Blob([out.join('\n') + '\n'], { type: 'text/csv' }));
+};
+$('x-colonies').onclick = () => {
+  const out = ['image,plate,plate_label,colony_id,x_px,y_px,radius_px,diameter_mm,count,included,source,confidence'];
+  D.photos.forEach((p, i) => p.plates.forEach((pl, pi) => {
+    const mm = D.plate_mm / (2 * pl.r);
+    plateStats(i, pi).colonies.forEach((c, k) => out.push(csvRow([p.name, pi + 1, plateName(i, pi), k + 1,
+      r1(c.x), r1(c.y), r1(c.radius), r2(2 * c.radius * mm), c.count, c.included, c.source,
+      c.source === 'manual' ? 1 : ''])));
+  }));
+  download(base() + '_colonies.csv', new Blob([out.join('\n') + '\n'], { type: 'text/csv' }));
+};
+$('x-json').onclick = () => {
+  const data = D.photos.length === 1 ? imageJson(0) : D.photos.map((_, i) => imageJson(i));
+  download(base() + '.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+};
+$('x-image').onclick = () => {
+  // same style as the app's annotated image, at the resolution shown here
+  const p = D.photos[cur], im = images[cur], k = im.naturalWidth / p.width;
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  g.scale(k, k);
+  const unit = Math.max(p.width, p.height) / 1000, col = COLOURS[colour];
+  p.plates.forEach((pl, pi) => {
+    const st = plateStats(cur, pi);
+    ring(g, pl.cx, pl.cy, pl.r, 3 * unit, PLATE);
+    for (const cc of st.colonies) {
+      const r = Math.max(cc.radius + 2 * unit, 4 * unit);
+      if (!cc.included) { ring(g, cc.x, cc.y, r, unit, GREY, [3 * unit, 2 * unit]); continue; }
+      ring(g, cc.x, cc.y, r, 1.6 * unit, col);
+      if (cc.count > 1) {
+        g.font = `bold ${12 * unit}px sans-serif`; g.fillStyle = col; g.shadowColor = '#000'; g.shadowBlur = 2 * unit * k;
+        g.fillText(String(cc.count), cc.x + r, cc.y - r); g.shadowBlur = 0;
+      }
+    }
+    g.setLineDash([]);
+    g.font = `bold ${28 * unit}px sans-serif`; g.fillStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 4 * unit * k;
+    g.fillText(`${displayName(cur, pi)}: ${st.total}`, Math.max(0, pl.cx - pl.r), Math.max(28 * unit, pl.cy - pl.r - 8 * unit));
+    g.shadowBlur = 0;
+  });
+  c.toBlob(b => download(stem(p.name) + '_annotated.jpg', b), 'image/jpeg', 0.92);
+};
+
+// grow or shrink the iframe to the content (the iframe is same-origin, so its
+// element can be resized from here; if not, the fixed height from page.py stays)
+function fitFrame() {
+  const h = Math.ceil(document.body.getBoundingClientRect().height) + 6;
+  try {
+    const fe = window.frameElement;
+    if (fe && Math.abs(fe.offsetHeight - h) > 2) { fe.style.height = h + 'px'; fe.height = h; }
+  } catch (e) {}
+}
+new ResizeObserver(fitFrame).observe(document.body);
+
+show(0);
+fitFrame();
+</script>
+</body>
+</html>

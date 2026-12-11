@@ -1,0 +1,2 @@
+Promoter activity, summarised
+One row per test construct: replicates combined.

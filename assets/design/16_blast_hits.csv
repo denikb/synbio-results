@@ -1,0 +1,5 @@
+design,alignments_with_E_below_1e-5,query_start,query_end,alignment_length_bp,identity_pct,chromosome,e_value,bit_score,where it falls,locus
+SynTEF-GPD_v2,2,59,98,40,100.0,chrVII,1.69e-14,77.4,UAS_GPD module,promoter of TDH3
+SynTEF-GPD_v2,2,24,51,28,100.0,chrXVI,1.44e-07,54.4,UAS_TEF module,promoter of TEF1
+SynUASrpg,1,25,173,149,99.33,chrII,1e-75,280.8,UASrpg block (TEF2-derived),promoter of TKL2/TEF2
+Tsynth50,723,1,41,41,92.68,chrXIV,1.24e-10,62.1,(TA)13 efficiency element,promoter of HEF3

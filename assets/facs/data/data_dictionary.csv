@@ -1,0 +1,133 @@
+file,column,type,unit,description
+samples.csv,sample_id,string,,Stable identifier for one tube. Primary key; every other table refers to it.
+samples.csv,label,string,,Human-readable sample name as used in the report figures.
+samples.csv,tube_name,string,,"Tube name as typed at the cytometer, verbatim, including its inconsistent separators."
+samples.csv,fcs_file,string,,Name of the source .fcs file. Provenance: every measurement traces back to this file.
+samples.csv,tube_number,integer,,Acquisition sequence number parsed from the file name.
+samples.csv,acquired_time,string,,"Clock time of acquisition from the FCS $BTIM keyword, as HH:MM:SS."
+samples.csv,group,string,,"Course group that built the construct: G1-G4, ctrl for the supplied control strains, shared for controls and setup tubes."
+samples.csv,role,string,,"test (synthetic promoter), reference (TEF1 promoter), control (non-fluorescent), setup (voltage-setting mixture), other (supplied control strain)."
+samples.csv,construct,string,,"Construct name including the group, e.g. G3 pSyn1-GFP. Empty for control and setup tubes."
+samples.csv,promoter,string,,"Promoter driving the reporter: pSyn1 and pSyn2 are the designed synthetic promoters, pTEF1 the reference, native the gene's own promoter in a supplied control strain."
+samples.csv,reporter_class,string,,"GFP or RFP, meaning the green or the red reporter of that group's design. Empty where there is no reporter."
+samples.csv,reporter_protein,string,,"Fluorescent protein of a supplied control strain: mNeonGreen for the mNG tag, mScarlet for mSc. Empty for the group constructs, which carry each group's own designed fluorescent proteins rather than these, so their raw units are not comparable between groups."
+samples.csv,reporter_channel,string,,Detector the reporter is read in: green (488-B-A) or red (561-C-A).
+samples.csv,replicate,integer,,"Replicate number within a construct, 1 or 2. Empty where the sample is not one of a replicate pair."
+samples.csv,gene_symbol,string,,"Tagged gene in a supplied control strain, as an SGD standard gene name."
+samples.csv,gene_systematic_name,string,,"Systematic ORF name of that gene, from SGD."
+samples.csv,sgd_id,string,,"SGD accession of that gene, a persistent identifier."
+samples.csv,sgd_url,string,,Resolvable SGD locus page for that gene.
+samples.csv,gene_description,string,,"One-line gene product description, from SGD."
+samples.csv,background_sample_id,string,,sample_id of the non-fluorescent strain whose median was subtracted as autofluorescence.
+samples.csv,events_total,integer,count,Events recorded in the .fcs file.
+samples.csv,events_gated,integer,count,Events surviving the gate described in the report.
+samples.csv,usable,boolean,,False where the tube has fewer than 5000 gated events and is excluded from the analysis.
+samples.csv,note,string,,Known defect or caveat for this tube. Empty where there is none.
+events.csv,sample_id,string,,Tube this cell was measured in. Foreign key to samples.csv.
+events.csv,event_index,integer,,"Zero-based position of this event in its .fcs file, so a row can be traced back to the raw measurement."
+events.csv,fsc_a,float,a.u.,"Forward scatter, area. Proxy for cell size."
+events.csv,fsc_h,float,a.u.,"Forward scatter, height. Used with fsc_a to discriminate singlets from doublets."
+events.csv,ssc_a,float,a.u.,"Side scatter, area. Proxy for internal granularity."
+events.csv,fl_488_b_a,float,a.u.,"Green fluorescence, 488 nm excitation, B detector, area. The GFP reporter channel."
+events.csv,fl_561_c_a,float,a.u.,"Red fluorescence, 561 nm excitation, C detector, area. The RFP reporter channel."
+events.csv,time,float,a.u.,"Acquisition time stamp of the event within the tube, in instrument units."
+events.csv,in_gate,boolean,,True where the event survives the published gate. Both gated and ungated events are included so that the gating can be reproduced or replaced.
+sample_stats.csv,sample_id,string,,Tube. Foreign key to samples.csv. With channel_colour this is the primary key of this table.
+sample_stats.csv,label,string,,Human-readable sample name.
+sample_stats.csv,tube,string,,Tube name as typed at the cytometer.
+sample_stats.csv,group,string,,"Course group, as in samples.csv."
+sample_stats.csv,role,string,,"Sample role, as in samples.csv."
+sample_stats.csv,channel_colour,string,,Which detector this row describes: green or red. Each tube contributes one row per detector.
+sample_stats.csv,colour,string,,"Detector this row describes, green or red: the same value as channel_colour, kept because the analysis script keys on it. The sample's own reporter channel is the row where is_reporter_channel is true."
+sample_stats.csv,construct,string,,Construct name including the group.
+sample_stats.csv,plain_construct,string,,Construct name without the group prefix.
+sample_stats.csv,number,integer,,"Construct number 1-4 within a group, following the course numbering."
+sample_stats.csv,replicate,integer,,Replicate number within the construct.
+sample_stats.csv,suspect,boolean,,True for the two G2 tubes named as though they repeat replicate 1 but used as replicate 2.
+sample_stats.csv,is_ours,boolean,,"True for group 3, the group that produced this report."
+sample_stats.csv,usable,boolean,,False where the tube has too few gated events.
+sample_stats.csv,n_gated,integer,count,Gated events contributing to this row's statistics.
+sample_stats.csv,median,float,a.u.,"Median fluorescence of the gated cells in this detector. The median rather than the mean, the distribution being lognormal."
+sample_stats.csv,mean,float,a.u.,Arithmetic mean fluorescence of the gated cells.
+sample_stats.csv,var,float,a.u.^2,"Variance of the gated cells, needed for the background-corrected noise."
+sample_stats.csv,p25,float,a.u.,25th percentile of the gated cells.
+sample_stats.csv,p75,float,a.u.,75th percentile of the gated cells.
+sample_stats.csv,p99,float,a.u.,99th percentile of the gated cells.
+sample_stats.csv,cv_robust,float,,"Robust coefficient of variation, from the interquartile range, which resists the tail of the distribution."
+sample_stats.csv,frac_positive,float,,"Fraction of gated cells whose value in this detector is above 0, before background subtraction."
+sample_stats.csv,background,string,,Label of the non-fluorescent strain subtracted as autofluorescence.
+sample_stats.csv,bg_median,float,a.u.,Median of that background strain in this detector.
+sample_stats.csv,bg_mean,float,a.u.,Mean of that background strain in this detector.
+sample_stats.csv,median_corr,float,a.u.,"median minus bg_median. The background-subtracted signal, and the quantity the promoter ratios are built from."
+sample_stats.csv,mean_corr,float,a.u.,mean minus bg_mean.
+sample_stats.csv,cv2_corr,float,,"Squared coefficient of variation after subtracting the background variance; variances being additive, the background variance is removed as well as the background mean."
+sample_stats.csv,cv_corr,float,,Square root of cv2_corr.
+sample_stats.csv,fold_over_bg,float,,median divided by bg_median.
+sample_stats.csv,loq_p99_bg,float,a.u.,Limit of quantification: the 99th percentile of the background strain in this detector.
+sample_stats.csv,above_loq,boolean,,"True where median (not background-subtracted) exceeds loq_p99_bg. False means the sample is not distinguishable from autofluorescence, and no ratio is formed from it."
+sample_stats.csv,is_reporter_channel,boolean,,True where this row's detector is the sample's own reporter channel. Filter on this for one row per sample.
+qc.csv,sample_id,string,,"Tube. Foreign key to samples.csv, and the primary key of this table."
+qc.csv,label,string,,Human-readable sample name.
+qc.csv,tube,string,,Tube name as typed at the cytometer.
+qc.csv,role,string,,"Sample role, as in samples.csv."
+qc.csv,file,string,,Source .fcs file name.
+qc.csv,start,string,,"Acquisition clock time, HH:MM:SS."
+qc.csv,duration_s,float,s,Acquisition duration.
+qc.csv,events_total,integer,count,Events recorded.
+qc.csv,events_per_s,float,1/s,Acquisition rate. A rate far below the others indicates a tube that did not run.
+qc.csv,after_boundary,integer,count,Events left after removing those at the edge of the detector range.
+qc.csv,after_singlet,integer,count,Events left after discriminating singlets on FSC-H against FSC-A.
+qc.csv,gated,integer,count,Events left after the density gate; the final count.
+qc.csv,pct_kept,float,%,gated as a percentage of events_total.
+qc.csv,sat_fsc,integer,count,Events at the top of the forward scatter range.
+qc.csv,sat_ssc,integer,count,Events at the top of the side scatter range.
+qc.csv,sat_green,integer,count,Events at the top of the green detector range.
+qc.csv,sat_red,integer,count,Events at the top of the red detector range.
+qc.csv,outlier_green,integer,count,Events removed from the green channel by the carryover guard.
+qc.csv,outlier_red,integer,count,Events removed from the red channel by the carryover guard.
+qc.csv,outlier_cut_green,float,a.u.,Threshold the green carryover guard used.
+qc.csv,outlier_cut_red,float,a.u.,Threshold the red carryover guard used.
+qc.csv,usable,boolean,,False where the tube has fewer than 5000 gated events.
+qc.csv,v_fsc,float,V,Forward scatter detector voltage.
+qc.csv,v_ssc,float,V,Side scatter detector voltage.
+qc.csv,v_561,float,V,Red detector voltage.
+qc.csv,v_488,float,V,Green detector voltage.
+ratios.csv,test_sample_id,string,,Tube of the synthetic-promoter construct. Foreign key to samples.csv.
+ratios.csv,reference_sample_id,string,,"Tube of the TEF1 construct it was divided by, from the same group, colour and replicate."
+ratios.csv,group,string,,Course group.
+ratios.csv,construct,string,,Construct name including the group.
+ratios.csv,colour,string,,Reporter channel: green or red.
+ratios.csv,replicate,integer,,"Replicate number, 1 or 2."
+ratios.csv,reference,string,,Construct name of the reference.
+ratios.csv,test_median_corr,float,a.u.,Background-subtracted median of the test construct.
+ratios.csv,ref_median_corr,float,a.u.,Background-subtracted median of the reference construct.
+ratios.csv,P,float,,"Promoter activity in units of that group's TEF1 promoter: test_median_corr divided by ref_median_corr. Dimensionless, the reporter and the instrument gain having cancelled. This is the main response variable of the dataset."
+ratios.csv,P_from_means,float,,"The same ratio computed from means rather than medians, as a sensitivity check."
+ratios.csv,test_above_loq,boolean,,False where the test construct is not above its limit of quantification.
+ratios.csv,ref_above_loq,boolean,,"False where the reference is not above its limit of quantification, in which case the ratio has a near-zero denominator and is meaningless."
+ratios.csv,usable_ratio,boolean,,True where both sides are above the limit of quantification. Filter on this before using P.
+ratios.csv,test_cv2,float,,Background-corrected squared coefficient of variation of the test construct.
+ratios.csv,ref_cv2,float,,The same for the reference.
+ratios_summary.csv,construct,string,,Construct name including the group. Primary key of this table.
+ratios_summary.csv,group,string,,Course group.
+ratios_summary.csv,colour,string,,Reporter channel.
+ratios_summary.csv,n_replicates,integer,count,Replicates that passed the limit of quantification and were combined.
+ratios_summary.csv,n_dropped,integer,count,Replicates excluded for failing it.
+ratios_summary.csv,P_geomean,float,,Geometric mean of P over the usable replicates; geometric because ratios are multiplicative.
+ratios_summary.csv,P_min,float,,Smallest usable replicate value of P.
+ratios_summary.csv,P_max,float,,"Largest usable replicate value of P. With two replicates, P_min to P_max is the measurement range and no standard deviation is meaningful."
+ratios_summary.csv,fold_range,float,,P_max divided by P_min.
+tube_numbers.csv,sample_id,string,,Tube. Foreign key to samples.csv.
+tube_numbers.csv,tube,string,,Acquisition sequence number from the file name.
+tube_numbers.csv,acquired,string,,"Acquisition clock time, HH:MM:SS."
+tube_numbers.csv,sample,string,,Human-readable sample name.
+tube_numbers.csv,group,string,,Course group.
+tube_numbers.csv,role,string,,Sample role.
+tube_numbers.csv,channel,string,,"Reporter channel, or both where the sample has no single reporter."
+tube_numbers.csv,replicate,string,,"Replicate number as text, empty where not applicable."
+tube_numbers.csv,tube_name,string,,Tube name as typed at the cytometer.
+tube_numbers.csv,events,integer,count,Events recorded.
+tube_numbers.csv,gated,integer,count,Events surviving the gate.
+tube_numbers.csv,usable,string,,"yes or no, on the 5000-event threshold."
+tube_numbers.csv,note,string,,Known defect or caveat.
+tube_numbers.csv,file,string,,Source .fcs file name.

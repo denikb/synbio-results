@@ -1,0 +1,2173 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "sc": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "column": "cr:column",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source",
+    "conformsTo": "dct:conformsTo"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "Synthetic promoter activity in Saccharomyces cerevisiae measured by flow cytometry",
+  "description": "Single-cell flow cytometry of Saccharomyces cerevisiae carrying synthetic promoters driving green and red fluorescent reporters, with the derived promoter activities relative to the TEF1 promoter. Includes the event-level measurements, the per-sample summary statistics, acquisition quality control and the experimental design.",
+  "version": "1.0.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "givenName": "Büsra Deniz",
+      "familyName": "Kücükbayrak",
+      "name": "Büsra Deniz Kücükbayrak",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Group 3, synthetic biology practical course, Heidelberg University"
+      }
+    },
+    {
+      "@type": "sc:Person",
+      "givenName": "Yaro",
+      "familyName": "Fokken",
+      "name": "Yaro Fokken",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "Group 3, synthetic biology practical course, Heidelberg University"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "Heidelberg University"
+  },
+  "datePublished": "2026-12-11",
+  "keywords": [
+    "flow cytometry",
+    "Saccharomyces cerevisiae",
+    "synthetic promoter",
+    "mNeonGreen",
+    "mScarlet",
+    "relative promoter units",
+    "single-cell fluorescence",
+    "synthetic biology"
+  ],
+  "measurementTechnique": "Flow cytometry (BD FACSCanto)",
+  "isAccessibleForFree": true,
+  "citation": "Kücükbayrak, Büsra Deniz & Fokken, Yaro (2026). Synthetic promoter activity in Saccharomyces cerevisiae measured by flow cytometry, version 1.0.0.",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "samples_csv",
+      "name": "samples.csv",
+      "description": "One row per tube: the design of the experiment, and the key every other table joins on.",
+      "contentUrl": "samples.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0c9bf19605fd64d58cdd6fccc8e014521f695acaf46f4c9e749de628dfe27a9c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "events_csv",
+      "name": "events.csv",
+      "description": "One row per cell. Scatter and fluorescence as measured, with the gate as a flag rather than a filter.",
+      "contentUrl": "events.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "53448e69b6bd4c8b702db4a82669a379a60b2366be4287b62254a9898b330e7f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "sample_stats_csv",
+      "name": "sample_stats.csv",
+      "description": "One row per tube per detector: the summary statistics the report is built from.",
+      "contentUrl": "sample_stats.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "aaa9378d788d0a1ceaa2c8e6b19ed0f54a824169d98893708952b0735d6cdd7e"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "qc_csv",
+      "name": "qc.csv",
+      "description": "One row per tube: acquisition and gating quality control, including the detector voltages.",
+      "contentUrl": "qc.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "b6da8196087f43513c308bfaf988cfd9078cbcb01ec1a9558f48cb300158048c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ratios_csv",
+      "name": "ratios.csv",
+      "description": "One row per test construct per replicate: promoter activity relative to TEF1.",
+      "contentUrl": "ratios.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "5ffbe4a8fe0f77f97a09aa9f873430d26f45c81939935167224543efcda68dad"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ratios_summary_csv",
+      "name": "ratios_summary.csv",
+      "description": "One row per test construct: replicates combined.",
+      "contentUrl": "ratios_summary.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "751541ac7d6eb28b720f64f3a5240024f19fdb593e68ada6741907ad675be94b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "tube_numbers_csv",
+      "name": "tube_numbers.csv",
+      "description": "Acquisition order, for looking a tube number up against a sample name.",
+      "contentUrl": "tube_numbers.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "3198021f4b4ee4f40158fc0528eeb3dbab0a13e9775d54d43c591213da3e5407"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "samples",
+      "name": "samples",
+      "description": "One row per tube: the design of the experiment, and the key every other table joins on.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/sample_id",
+          "name": "sample_id",
+          "description": "Stable identifier for one tube. Primary key; every other table refers to it.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/label",
+          "name": "label",
+          "description": "Human-readable sample name as used in the report figures.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/tube_name",
+          "name": "tube_name",
+          "description": "Tube name as typed at the cytometer, verbatim, including its inconsistent separators.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "tube_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/fcs_file",
+          "name": "fcs_file",
+          "description": "Name of the source .fcs file. Provenance: every measurement traces back to this file.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "fcs_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/tube_number",
+          "name": "tube_number",
+          "description": "Acquisition sequence number parsed from the file name.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "tube_number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/acquired_time",
+          "name": "acquired_time",
+          "description": "Clock time of acquisition from the FCS $BTIM keyword, as HH:MM:SS.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "acquired_time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/group",
+          "name": "group",
+          "description": "Course group that built the construct: G1-G4, ctrl for the supplied control strains, shared for controls and setup tubes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/role",
+          "name": "role",
+          "description": "test (synthetic promoter), reference (TEF1 promoter), control (non-fluorescent), setup (voltage-setting mixture), other (supplied control strain).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/construct",
+          "name": "construct",
+          "description": "Construct name including the group, e.g. G3 pSyn1-GFP. Empty for control and setup tubes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "construct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/promoter",
+          "name": "promoter",
+          "description": "Promoter driving the reporter: pSyn1 and pSyn2 are the designed synthetic promoters, pTEF1 the reference, native the gene's own promoter in a supplied control strain.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "promoter"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/reporter_class",
+          "name": "reporter_class",
+          "description": "GFP or RFP, meaning the green or the red reporter of that group's design. Empty where there is no reporter.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "reporter_class"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/reporter_protein",
+          "name": "reporter_protein",
+          "description": "Fluorescent protein of a supplied control strain: mNeonGreen for the mNG tag, mScarlet for mSc. Empty for the group constructs, which carry each group's own designed fluorescent proteins rather than these, so their raw units are not comparable between groups.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "reporter_protein"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/reporter_channel",
+          "name": "reporter_channel",
+          "description": "Detector the reporter is read in: green (488-B-A) or red (561-C-A).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "reporter_channel"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/replicate",
+          "name": "replicate",
+          "description": "Replicate number within a construct, 1 or 2. Empty where the sample is not one of a replicate pair.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/gene_symbol",
+          "name": "gene_symbol",
+          "description": "Tagged gene in a supplied control strain, as an SGD standard gene name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "gene_symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/gene_systematic_name",
+          "name": "gene_systematic_name",
+          "description": "Systematic ORF name of that gene, from SGD.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "gene_systematic_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/sgd_id",
+          "name": "sgd_id",
+          "description": "SGD accession of that gene, a persistent identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "sgd_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/sgd_url",
+          "name": "sgd_url",
+          "description": "Resolvable SGD locus page for that gene.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "sgd_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/gene_description",
+          "name": "gene_description",
+          "description": "One-line gene product description, from SGD.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "gene_description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/background_sample_id",
+          "name": "background_sample_id",
+          "description": "sample_id of the non-fluorescent strain whose median was subtracted as autofluorescence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "background_sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/events_total",
+          "name": "events_total",
+          "description": "Events recorded in the .fcs file. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "events_total"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/events_gated",
+          "name": "events_gated",
+          "description": "Events surviving the gate described in the report. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "events_gated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/usable",
+          "name": "usable",
+          "description": "False where the tube has fewer than 5000 gated events and is excluded from the analysis.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "usable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "samples_csv/note",
+          "name": "note",
+          "description": "Known defect or caveat for this tube. Empty where there is none.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "samples_csv"
+            },
+            "extract": {
+              "column": "note"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "events",
+      "name": "events",
+      "description": "One row per cell. Scatter and fluorescence as measured, with the gate as a flag rather than a filter.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/sample_id",
+          "name": "sample_id",
+          "description": "Tube this cell was measured in. Foreign key to samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/event_index",
+          "name": "event_index",
+          "description": "Zero-based position of this event in its .fcs file, so a row can be traced back to the raw measurement.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "event_index"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/fsc_a",
+          "name": "fsc_a",
+          "description": "Forward scatter, area. Proxy for cell size. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "fsc_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/fsc_h",
+          "name": "fsc_h",
+          "description": "Forward scatter, height. Used with fsc_a to discriminate singlets from doublets. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "fsc_h"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/ssc_a",
+          "name": "ssc_a",
+          "description": "Side scatter, area. Proxy for internal granularity. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "ssc_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/fl_488_b_a",
+          "name": "fl_488_b_a",
+          "description": "Green fluorescence, 488 nm excitation, B detector, area. The GFP reporter channel. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "fl_488_b_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/fl_561_c_a",
+          "name": "fl_561_c_a",
+          "description": "Red fluorescence, 561 nm excitation, C detector, area. The RFP reporter channel. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "fl_561_c_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/time",
+          "name": "time",
+          "description": "Acquisition time stamp of the event within the tube, in instrument units. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "time"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "events_csv/in_gate",
+          "name": "in_gate",
+          "description": "True where the event survives the published gate. Both gated and ungated events are included so that the gating can be reproduced or replaced.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "events_csv"
+            },
+            "extract": {
+              "column": "in_gate"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "sample_stats",
+      "name": "sample_stats",
+      "description": "One row per tube per detector: the summary statistics the report is built from.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/sample_id",
+          "name": "sample_id",
+          "description": "Tube. Foreign key to samples.csv. With channel_colour this is the primary key of this table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/label",
+          "name": "label",
+          "description": "Human-readable sample name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/tube",
+          "name": "tube",
+          "description": "Tube name as typed at the cytometer.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "tube"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/group",
+          "name": "group",
+          "description": "Course group, as in samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/role",
+          "name": "role",
+          "description": "Sample role, as in samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/channel_colour",
+          "name": "channel_colour",
+          "description": "Which detector this row describes: green or red. Each tube contributes one row per detector.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "channel_colour"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/colour",
+          "name": "colour",
+          "description": "Detector this row describes, green or red: the same value as channel_colour, kept because the analysis script keys on it. The sample's own reporter channel is the row where is_reporter_channel is true.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "colour"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/construct",
+          "name": "construct",
+          "description": "Construct name including the group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "construct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/plain_construct",
+          "name": "plain_construct",
+          "description": "Construct name without the group prefix.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "plain_construct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/number",
+          "name": "number",
+          "description": "Construct number 1-4 within a group, following the course numbering.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "number"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/replicate",
+          "name": "replicate",
+          "description": "Replicate number within the construct.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/suspect",
+          "name": "suspect",
+          "description": "True for the two G2 tubes named as though they repeat replicate 1 but used as replicate 2.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "suspect"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/is_ours",
+          "name": "is_ours",
+          "description": "True for group 3, the group that produced this report.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "is_ours"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/usable",
+          "name": "usable",
+          "description": "False where the tube has too few gated events.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "usable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/n_gated",
+          "name": "n_gated",
+          "description": "Gated events contributing to this row's statistics. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "n_gated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/median",
+          "name": "median",
+          "description": "Median fluorescence of the gated cells in this detector. The median rather than the mean, the distribution being lognormal. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/mean",
+          "name": "mean",
+          "description": "Arithmetic mean fluorescence of the gated cells. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/var",
+          "name": "var",
+          "description": "Variance of the gated cells, needed for the background-corrected noise. Unit: a.u.^2.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "var"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/p25",
+          "name": "p25",
+          "description": "25th percentile of the gated cells. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "p25"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/p75",
+          "name": "p75",
+          "description": "75th percentile of the gated cells. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "p75"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/p99",
+          "name": "p99",
+          "description": "99th percentile of the gated cells. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "p99"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/cv_robust",
+          "name": "cv_robust",
+          "description": "Robust coefficient of variation, from the interquartile range, which resists the tail of the distribution.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "cv_robust"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/frac_positive",
+          "name": "frac_positive",
+          "description": "Fraction of gated cells whose value in this detector is above 0, before background subtraction.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "frac_positive"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/background",
+          "name": "background",
+          "description": "Label of the non-fluorescent strain subtracted as autofluorescence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "background"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/bg_median",
+          "name": "bg_median",
+          "description": "Median of that background strain in this detector. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "bg_median"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/bg_mean",
+          "name": "bg_mean",
+          "description": "Mean of that background strain in this detector. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "bg_mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/median_corr",
+          "name": "median_corr",
+          "description": "median minus bg_median. The background-subtracted signal, and the quantity the promoter ratios are built from. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "median_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/mean_corr",
+          "name": "mean_corr",
+          "description": "mean minus bg_mean. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "mean_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/cv2_corr",
+          "name": "cv2_corr",
+          "description": "Squared coefficient of variation after subtracting the background variance; variances being additive, the background variance is removed as well as the background mean.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "cv2_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/cv_corr",
+          "name": "cv_corr",
+          "description": "Square root of cv2_corr.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "cv_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/fold_over_bg",
+          "name": "fold_over_bg",
+          "description": "median divided by bg_median.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "fold_over_bg"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/loq_p99_bg",
+          "name": "loq_p99_bg",
+          "description": "Limit of quantification: the 99th percentile of the background strain in this detector. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "loq_p99_bg"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/above_loq",
+          "name": "above_loq",
+          "description": "True where median (not background-subtracted) exceeds loq_p99_bg. False means the sample is not distinguishable from autofluorescence, and no ratio is formed from it.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "above_loq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "sample_stats_csv/is_reporter_channel",
+          "name": "is_reporter_channel",
+          "description": "True where this row's detector is the sample's own reporter channel. Filter on this for one row per sample.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "sample_stats_csv"
+            },
+            "extract": {
+              "column": "is_reporter_channel"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "qc",
+      "name": "qc",
+      "description": "One row per tube: acquisition and gating quality control, including the detector voltages.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/sample_id",
+          "name": "sample_id",
+          "description": "Tube. Foreign key to samples.csv, and the primary key of this table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/label",
+          "name": "label",
+          "description": "Human-readable sample name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/tube",
+          "name": "tube",
+          "description": "Tube name as typed at the cytometer.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "tube"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/role",
+          "name": "role",
+          "description": "Sample role, as in samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/file",
+          "name": "file",
+          "description": "Source .fcs file name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/start",
+          "name": "start",
+          "description": "Acquisition clock time, HH:MM:SS.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "start"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/duration_s",
+          "name": "duration_s",
+          "description": "Acquisition duration. Unit: s.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "duration_s"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/events_total",
+          "name": "events_total",
+          "description": "Events recorded. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "events_total"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/events_per_s",
+          "name": "events_per_s",
+          "description": "Acquisition rate. A rate far below the others indicates a tube that did not run. Unit: 1/s.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "events_per_s"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/after_boundary",
+          "name": "after_boundary",
+          "description": "Events left after removing those at the edge of the detector range. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "after_boundary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/after_singlet",
+          "name": "after_singlet",
+          "description": "Events left after discriminating singlets on FSC-H against FSC-A. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "after_singlet"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/gated",
+          "name": "gated",
+          "description": "Events left after the density gate; the final count. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "gated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/pct_kept",
+          "name": "pct_kept",
+          "description": "gated as a percentage of events_total. Unit: %.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "pct_kept"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/sat_fsc",
+          "name": "sat_fsc",
+          "description": "Events at the top of the forward scatter range. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "sat_fsc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/sat_ssc",
+          "name": "sat_ssc",
+          "description": "Events at the top of the side scatter range. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "sat_ssc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/sat_green",
+          "name": "sat_green",
+          "description": "Events at the top of the green detector range. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "sat_green"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/sat_red",
+          "name": "sat_red",
+          "description": "Events at the top of the red detector range. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "sat_red"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/outlier_green",
+          "name": "outlier_green",
+          "description": "Events removed from the green channel by the carryover guard. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "outlier_green"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/outlier_red",
+          "name": "outlier_red",
+          "description": "Events removed from the red channel by the carryover guard. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "outlier_red"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/outlier_cut_green",
+          "name": "outlier_cut_green",
+          "description": "Threshold the green carryover guard used. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "outlier_cut_green"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/outlier_cut_red",
+          "name": "outlier_cut_red",
+          "description": "Threshold the red carryover guard used. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "outlier_cut_red"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/usable",
+          "name": "usable",
+          "description": "False where the tube has fewer than 5000 gated events.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "usable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/v_fsc",
+          "name": "v_fsc",
+          "description": "Forward scatter detector voltage. Unit: V.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "v_fsc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/v_ssc",
+          "name": "v_ssc",
+          "description": "Side scatter detector voltage. Unit: V.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "v_ssc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/v_561",
+          "name": "v_561",
+          "description": "Red detector voltage. Unit: V.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "v_561"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "qc_csv/v_488",
+          "name": "v_488",
+          "description": "Green detector voltage. Unit: V.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "qc_csv"
+            },
+            "extract": {
+              "column": "v_488"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ratios",
+      "name": "ratios",
+      "description": "One row per test construct per replicate: promoter activity relative to TEF1.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/test_sample_id",
+          "name": "test_sample_id",
+          "description": "Tube of the synthetic-promoter construct. Foreign key to samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "test_sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/reference_sample_id",
+          "name": "reference_sample_id",
+          "description": "Tube of the TEF1 construct it was divided by, from the same group, colour and replicate.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "reference_sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/group",
+          "name": "group",
+          "description": "Course group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/construct",
+          "name": "construct",
+          "description": "Construct name including the group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "construct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/colour",
+          "name": "colour",
+          "description": "Reporter channel: green or red.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "colour"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/replicate",
+          "name": "replicate",
+          "description": "Replicate number, 1 or 2.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/reference",
+          "name": "reference",
+          "description": "Construct name of the reference.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "reference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/test_median_corr",
+          "name": "test_median_corr",
+          "description": "Background-subtracted median of the test construct. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "test_median_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/ref_median_corr",
+          "name": "ref_median_corr",
+          "description": "Background-subtracted median of the reference construct. Unit: a.u..",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "ref_median_corr"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/P",
+          "name": "P",
+          "description": "Promoter activity in units of that group's TEF1 promoter: test_median_corr divided by ref_median_corr. Dimensionless, the reporter and the instrument gain having cancelled. This is the main response variable of the dataset.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "P"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/P_from_means",
+          "name": "P_from_means",
+          "description": "The same ratio computed from means rather than medians, as a sensitivity check.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "P_from_means"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/test_above_loq",
+          "name": "test_above_loq",
+          "description": "False where the test construct is not above its limit of quantification.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "test_above_loq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/ref_above_loq",
+          "name": "ref_above_loq",
+          "description": "False where the reference is not above its limit of quantification, in which case the ratio has a near-zero denominator and is meaningless.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "ref_above_loq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/usable_ratio",
+          "name": "usable_ratio",
+          "description": "True where both sides are above the limit of quantification. Filter on this before using P.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "usable_ratio"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/test_cv2",
+          "name": "test_cv2",
+          "description": "Background-corrected squared coefficient of variation of the test construct.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "test_cv2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_csv/ref_cv2",
+          "name": "ref_cv2",
+          "description": "The same for the reference.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_csv"
+            },
+            "extract": {
+              "column": "ref_cv2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ratios_summary",
+      "name": "ratios_summary",
+      "description": "One row per test construct: replicates combined.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/construct",
+          "name": "construct",
+          "description": "Construct name including the group. Primary key of this table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "construct"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/group",
+          "name": "group",
+          "description": "Course group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/colour",
+          "name": "colour",
+          "description": "Reporter channel.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "colour"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/n_replicates",
+          "name": "n_replicates",
+          "description": "Replicates that passed the limit of quantification and were combined. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "n_replicates"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/n_dropped",
+          "name": "n_dropped",
+          "description": "Replicates excluded for failing it. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "n_dropped"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/P_geomean",
+          "name": "P_geomean",
+          "description": "Geometric mean of P over the usable replicates; geometric because ratios are multiplicative.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "P_geomean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/P_min",
+          "name": "P_min",
+          "description": "Smallest usable replicate value of P.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "P_min"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/P_max",
+          "name": "P_max",
+          "description": "Largest usable replicate value of P. With two replicates, P_min to P_max is the measurement range and no standard deviation is meaningful.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "P_max"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ratios_summary_csv/fold_range",
+          "name": "fold_range",
+          "description": "P_max divided by P_min.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "ratios_summary_csv"
+            },
+            "extract": {
+              "column": "fold_range"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "tube_numbers",
+      "name": "tube_numbers",
+      "description": "Acquisition order, for looking a tube number up against a sample name.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/sample_id",
+          "name": "sample_id",
+          "description": "Tube. Foreign key to samples.csv.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "sample_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/tube",
+          "name": "tube",
+          "description": "Acquisition sequence number from the file name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "tube"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/acquired",
+          "name": "acquired",
+          "description": "Acquisition clock time, HH:MM:SS.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "acquired"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/sample",
+          "name": "sample",
+          "description": "Human-readable sample name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "sample"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/group",
+          "name": "group",
+          "description": "Course group.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/role",
+          "name": "role",
+          "description": "Sample role.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "role"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/channel",
+          "name": "channel",
+          "description": "Reporter channel, or both where the sample has no single reporter.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "channel"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/replicate",
+          "name": "replicate",
+          "description": "Replicate number as text, empty where not applicable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "replicate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/tube_name",
+          "name": "tube_name",
+          "description": "Tube name as typed at the cytometer.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "tube_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/events",
+          "name": "events",
+          "description": "Events recorded. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "events"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/gated",
+          "name": "gated",
+          "description": "Events surviving the gate. Unit: count.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "gated"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/usable",
+          "name": "usable",
+          "description": "yes or no, on the 5000-event threshold.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "usable"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/note",
+          "name": "note",
+          "description": "Known defect or caveat.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tube_numbers_csv/file",
+          "name": "file",
+          "description": "Source .fcs file name.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "tube_numbers_csv"
+            },
+            "extract": {
+              "column": "file"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

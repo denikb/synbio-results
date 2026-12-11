@@ -1,2 +1,4 @@
 Green fluorescence of the group 3 constructs
-Single-cell fluorescence in the 488-B-A detector (asinh axis) for pSyn1-GFP and pTEF-GFP, two tubes each; the YDK901-1 background is drawn in grey. The two pTEF-GFP tubes superimpose.
+Single-cell fluorescence in the 488-B-A detector (excitation 488 nm, emission 530/30 nm; asinh axis) for pSyn1-GFP and pTEF-GFP, two tubes each, as measured (not background-subtracted); the YDK901-1 background is drawn in grey. The two pTEF-GFP tubes superimpose.
+How calculated:
+Gated single cells, raw values (not background-subtracted). Each curve: histogram of asinh(x/150) in 160 bins, Gaussian-smoothed (σ = 1.4 bins), normalised to unit area; all curves are then scaled together so that the tallest peak is 1. Grey: YDK901-1, the autofluorescence background subtracted in every later figure.

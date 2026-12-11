@@ -16,6 +16,7 @@ import streamlit as st
 
 import style
 import wiki
+from colony import page as colony_page
 from content import APPS, BANNERS, DESIGN, INTRO, PIPELINES, SECTIONS, SITE
 
 st.set_page_config(page_title=f"{SITE['group']} · Results", page_icon=None,
@@ -44,7 +45,7 @@ def home():
     titles = [t for t, _ in sections] + ['Design', 'Results', 'Code and apps']
     wiki.contents(titles)
     sidebar_course()
-    wiki.page_top(KICKER, 'Results', SITE['tagline'], (),
+    wiki.page_top(KICKER, 'Project', SITE['tagline'], (),
                   photo=BANNERS.get('home'))
 
     for i, (head, body) in enumerate(sections, 1):
@@ -77,7 +78,8 @@ def home():
              'The code behind the figures: microscopy, flow cytometry and '
              'growth-curve analysis.'),
             (c2, SOFTWARE_PAGE, 'Software',
-             'Apps from the vibe-coding challenges.')):
+             'Apps from the vibe-coding challenges, including the '
+             'Colony Counter for the browser and Android.')):
         with col, st.container(border=True):
             st.markdown(f'<div class="card-ttl">{name}</div>',
                         unsafe_allow_html=True)
@@ -126,7 +128,11 @@ def software():
         st.write(a['what'])
         b1, b2, _ = st.columns([1, 1, 2])
         with b1:
-            if a['app']:
+            if a.get('page'):
+                if st.button('Open app →', type='primary', width='stretch',
+                             key=f"app-{a['name']}"):
+                    st.switch_page(APP_PAGES[a['page']])
+            elif a['app']:
                 st.link_button('Open app ↗', a['app'], type='primary',
                                width='stretch')
             else:
@@ -135,12 +141,27 @@ def software():
         with b2:
             if a['repo']:
                 st.link_button('Source ↗', a['repo'], width='stretch')
-        if a['app'] and st.toggle('Embed in this page', key=f"embed-{a['name']}"):
-            st.caption(f"{a['name']} (embedded from {a['app']})")
-            st.components.v1.iframe(f"{a['app']}/?embed=true",
-                                    height=800, scrolling=True)
+            elif a.get('page') == 'colony-counter':
+                colony_page.apk_button('Android app (APK)', key='sw-apk')
+        embeddable = a['app'] or a.get('page')
+        if embeddable and st.toggle('Embed in this page', key=f"embed-{a['name']}"):
+            if a.get('page'):
+                # runs inside this site: shown directly instead of an iframe
+                st.caption(f"{a['name']} (embedded from the "
+                           f"{APP_PAGES[a['page']].title} page)")
+                with st.container(border=True):
+                    APP_EMBEDS[a['page']]()
+            else:
+                st.caption(f"{a['name']} (embedded from {a['app']})")
+                st.components.v1.iframe(f"{a['app']}/?embed=true",
+                                        height=800, scrolling=True)
     wiki.back_to_top()
     wiki.footer(FOOT)
+
+
+def colony_counter():
+    colony_page.render(KICKER, FOOT, BANNERS.get('colony-counter'),
+                       sidebar_course)
 
 
 # --------------------------------------------------------------------------
@@ -155,12 +176,16 @@ RESULT_PAGES = {sec['key']: st.Page(results(sec), title=sec['title'],
 PIPELINES_PAGE = st.Page(pipelines, title='Analysis pipelines',
                          url_path='pipelines')
 SOFTWARE_PAGE = st.Page(software, title='Software', url_path='software')
+# apps that run as pages of this site (APPS entries with a 'page')
+APP_PAGES = {'colony-counter': st.Page(colony_counter, title='Colony Counter',
+                                       url_path='colony-counter')}
+APP_EMBEDS = {'colony-counter': colony_page.embed}
 
 nav = st.navigation({
     'Project': [HOME_PAGE],
     'Design': [DESIGN_PAGE],
     'Results': list(RESULT_PAGES.values()),
-    'Code': [PIPELINES_PAGE, SOFTWARE_PAGE],
+    'Code': [PIPELINES_PAGE, SOFTWARE_PAGE, *APP_PAGES.values()],
 }, position='top')
 nav.run()
 style.scrollspy()

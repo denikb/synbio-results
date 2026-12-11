@@ -1,0 +1,17 @@
+Design rule,Element or target,pSyn1 — SynTEF-GPD v2,pSyn2 — SynUASrpg,pTEF1 (native control)
+Nucleosome-disfavouring tract at the 5′ end,"poly(dA:dT), A/T only",24 nt (0–23),24 nt (0–23),native A/T tracts up to 15 nt; no engineered tract
+UAS composition,Rap1-containing activation element(s),UAS_TEF 27 nt (24–50) + 7 nt linker + UAS_GPD 40 nt (58–97),"UASrpg, TEF2-derived, 149 nt (24–172), Rap1 cores at native spacing","two documented Rap1 sites (133–142 and 246–255, 1-based)"
+UAS cluster mid-point ~150 bp upstream of TATA,~150 bp,150.0 bp — met,112.5 bp — traded to keep 285 bp,n/a (native spacing)
+A/T-rich spacer between UAS and TATA,nucleosome-disfavouring,"113 nt (98–210), 83% A/T","38 nt: 7 nt linker + 31 nt spacer (180–210), 81% A/T","native A/T segments, not engineered as a spacer"
+TATA box,TATAAAA,present (211–217),present (211–217),no canonical TATAAAA; degenerate motifs at 40 and 59
+TATA-to-TSS distance,29–69 bp,37 bp,37 bp,not determinable (native TSS not annotated)
+PIC region ~20 bp downstream of TATA,"T/C/A-rich, 20 nt",TCTTTATTTCTTTATTTTCT (218–237),TCTTTATTTCTTTATTTTCT (218–237),not present as a designed element
+Scanning region,keep short,10 nt (238–247),10 nt (238–247),n/a
+TSS region,A(A-rich)5 N Py A(A/T) NN (A-rich)6,AAAAAAGTAAGCAAAAAA (248–265),AAAAAAGTAAGCAAAAAA (248–265),native TSS not annotated in the ordered fragment
+"5′UTR: short, A-rich, unstructured","A-rich leader, no uORF","34 nt, 82% A, no ATG","34 nt, 85% A, no ATG",leader A-rich but TSS not annotated
+"Kozak context −5..−1, A at −3",AAAAA,"AAAAA, A at −3","AAAAA, A at −3","ACAAA, A at −3"
+Start codon merged with the CDS,final ATG = CDS start,282–284,282–284,579–581
+No uAUG or uORF in the leader,none,none,none,not determinable
+Keep the promoter short,"minimal, non-homologous",285 bp incl. ATG,285 bp incl. ATG,582 bp incl. ATG
+GC in any 50 bp window,synthesisable,12–42% (overall 21%),10–54% (overall 30%),14–58% (overall 35%)
+Longest exact match to the yeast genome,as short as possible,"40 bp, inside UAS_GPD","103 bp, inside UASrpg (149 bp at 99.3%)",native sequence by definition
