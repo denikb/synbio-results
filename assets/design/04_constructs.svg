@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 540" width="1560" height="540">
+<rect width="1560" height="540" fill="#0d0b0e"/>
+<text x="40.0" y="42.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="26" fill="#e6e0e4" font-weight="600" text-anchor="start">The two p1f2 reporter constructs</text>
+<text x="40.0" y="68.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="15" fill="#a39ca6" font-weight="400" text-anchor="start">Same promoter, same terminator, same NLS and linker in both. Only the ORF differs, so any green-vs-red difference comes from the ORF itself.</text>
+<circle cx="46" cy="127" r="7" fill="#3fb950"/>
+<text x="62.0" y="133.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="17" fill="#e6e0e4" font-weight="600" text-anchor="start">Green construct</text>
+<text x="1520.0" y="133.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#a39ca6" font-weight="400" text-anchor="end">1,082 bp designed · stop codon TAA</text>
+<rect x="40.0" y="147" width="381.5" height="48" rx="3" fill="#3a1526" stroke="#7e2842" stroke-width="2"/>
+<text x="230.8" y="176.4" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="15" fill="#9b6476" font-weight="500" text-anchor="middle">synthetic promoter 285 bp</text>
+<rect x="424.5" y="147" width="911.7" height="48" rx="3" fill="#15301b" stroke="#2c7536" stroke-width="2"/>
+<text x="880.4" y="176.4" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="15" fill="#3cb04d" font-weight="500" text-anchor="middle">ymUkG1 · 684 bp</text>
+<rect x="1339.2" y="147" width="13.2" height="48" rx="3" fill="#241e27" stroke="#1f1c22" stroke-width="2"/>
+<rect x="1355.4" y="147" width="25.3" height="48" rx="3" fill="#46243a" stroke="#7e2842" stroke-width="2"/>
+<rect x="1383.7" y="147" width="13.2" height="48" rx="3" fill="#241e27" stroke="#1f1c22" stroke-width="2"/>
+<rect x="1399.9" y="147" width="25.3" height="48" rx="3" fill="#46243a" stroke="#7e2842" stroke-width="2"/>
+<rect x="1428.3" y="147" width="1.0" height="48" rx="3" fill="#0d0b0e" stroke="#0d0b0e" stroke-width="2"/>
+<rect x="1432.3" y="147" width="64.5" height="48" rx="3" fill="#3a1526" stroke="#561f2e" stroke-width="2"/>
+<line x1="1464.5" y1="197" x2="1464.5" y2="210" stroke="#38323c" stroke-width="2"/>
+<text x="1464.5" y="227.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#e6e0e4" font-weight="500" text-anchor="middle">Tsynth50</text>
+<path d="M 1339.2 197 v 10 H 1425.3 v -10" fill="none" stroke="#38323c" stroke-width="2"/>
+<text x="1382.2" y="253.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#d08aa4" font-weight="500" text-anchor="middle">GGSG–PKKKRKV–GGSG–PKKKRKV · 66 bp</text>
+<circle cx="46" cy="313" r="7" fill="#e5484d"/>
+<text x="62.0" y="319.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="17" fill="#e6e0e4" font-weight="600" text-anchor="start">Red construct</text>
+<text x="1520.0" y="319.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#a39ca6" font-weight="400" text-anchor="end">1,097 bp designed · stop codon TGA</text>
+<rect x="40.0" y="333" width="381.5" height="48" rx="3" fill="#3a1526" stroke="#7e2842" stroke-width="2"/>
+<text x="230.8" y="362.4" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="15" fill="#9b6476" font-weight="500" text-anchor="middle">synthetic promoter 285 bp</text>
+<rect x="424.5" y="333" width="931.9" height="48" rx="3" fill="#331618" stroke="#8c2f33" stroke-width="2"/>
+<text x="890.5" y="362.4" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="15" fill="#e5484d" font-weight="500" text-anchor="middle">ymScarlet · 699 bp</text>
+<rect x="1359.5" y="333" width="13.2" height="48" rx="3" fill="#241e27" stroke="#1f1c22" stroke-width="2"/>
+<rect x="1375.6" y="333" width="25.3" height="48" rx="3" fill="#46243a" stroke="#7e2842" stroke-width="2"/>
+<rect x="1404.0" y="333" width="13.2" height="48" rx="3" fill="#241e27" stroke="#1f1c22" stroke-width="2"/>
+<rect x="1420.2" y="333" width="25.3" height="48" rx="3" fill="#46243a" stroke="#7e2842" stroke-width="2"/>
+<rect x="1448.5" y="333" width="1.0" height="48" rx="3" fill="#0d0b0e" stroke="#0d0b0e" stroke-width="2"/>
+<rect x="1452.5" y="333" width="64.5" height="48" rx="3" fill="#3a1526" stroke="#561f2e" stroke-width="2"/>
+<line x1="1484.8" y1="383" x2="1484.8" y2="396" stroke="#38323c" stroke-width="2"/>
+<text x="1484.8" y="413.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#e6e0e4" font-weight="500" text-anchor="middle">Tsynth50</text>
+<path d="M 1359.5 383 v 10 H 1445.5 v -10" fill="none" stroke="#38323c" stroke-width="2"/>
+<text x="1402.5" y="439.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#d08aa4" font-weight="500" text-anchor="middle">GGSG–PKKKRKV–GGSG–PKKKRKV · 66 bp</text>
+<text x="40.0" y="490.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#a39ca6" font-weight="400" text-anchor="start">The NLS is the SV40 large-T signal (PKKKRKV), fused to the C-terminus of the fluorescent protein in two tandem copies, each joined by a flexible Gly-Gly-Ser-Gly linker.</text>
+<text x="40.0" y="514.0" font-family="'IBM Plex Sans','Segoe UI',Inter,system-ui,sans-serif" font-size="14" fill="#8c8290" font-weight="400" text-anchor="start">Drawn to scale. The promoter’s 285 bp include the initiator ATG that opens the ORF; the tandem NLS replaces the ORF’s own stop codon. Not drawn: the fixed C-SWAT homology arms, copied unchanged and not part of the design.</text>
+</svg>

@@ -50,14 +50,29 @@ stop codons, of the ten most common restriction sites and of homopolymer runs
 of four or more bases — unlike the published Addgene ymScarlet, which carries
 internal EcoRI, XbaI and HindIII sites (Figure 3).
 
+## The nuclear localisation signal
+
+Both reporters carry a tandem SV40 large-T NLS fused to the C-terminus of the
+fluorescent protein: FP-GGSG-PKKKRKV-GGSG-PKKKRKV, 66 bp in all, replacing the
+ORF's own stop codon. C-terminal placement is the configuration reported to
+work for fluorescent-protein fusions, and the flexible Gly-Gly-Ser-Gly linker
+matters as much as the signal itself - terminal accessibility is what importin
+has to reach, and the spacer keeps the tag from crowding the chromophore. Two
+copies rather than one is deliberate: a GFP-sized monomer is small enough to
+cross the nuclear pore by passive diffusion, so a single NLS can leave
+detectable cytoplasmic fluorescence, while a tandem signal typically gives a
+higher nuclear-to-cytoplasmic ratio. The same NLS and linker sit in both
+cassettes, so a green-versus-red difference in localisation reports on the
+protein rather than on the tag (Figure 4).
+
 ## The two constructs
 
-Each cassette is a single transcription unit: promoter, an SV40 NLS
-(PKKKRKV) with its own initiator ATG, a flexible Gly-Gly-Ser-Gly linker so the
-tag does not crowd the chromophore, the ORF, and Tsynth50. The designed region
-is 1,055 bp for the green construct and 1,070 bp for the red. The fixed C-SWAT
-homology arms on either side are copied unchanged and are not part of the
-design (Figure 4).
+Each cassette is a single transcription unit: promoter, the ORF, a tandem SV40
+NLS fused to the C-terminus of the fluorescent protein in place of its own stop
+codon, and Tsynth50. The designed region is 1,082 bp for the green construct
+and 1,097 bp for the red, both inside the 1.2 kb limit for p1f2. The fixed
+C-SWAT homology arms on either side are copied unchanged and are not part of
+the design (Figure 4).
 
 ## Trade-offs
 
@@ -71,5 +86,8 @@ design (Figure 4).
   instead because its length carries the larger effect.
 - Because (TA)₁₃ is a 26 bp tandem repeat shared by both cassettes, the
   assembled loci are worth confirming by colony PCR.
+- The matched comparison set in the assembly notes also lists an NLS-free
+  passive-distribution control and a bipartite comparator, neither of which
+  was built, so the tandem choice is reasoned rather than measured.
 - ymUkG1 is less widely used than EGFP, so there are fewer published yeast
   protocols to fall back on.
