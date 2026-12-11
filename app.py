@@ -44,7 +44,7 @@ def home():
     titles = [t for t, _ in sections] + ['Design', 'Results', 'Code and apps']
     wiki.contents(titles)
     sidebar_course()
-    wiki.page_top(KICKER, 'Results', SITE['tagline'], (),
+    wiki.page_top(KICKER, 'Project', SITE['tagline'], (),
                   photo=BANNERS.get('home'))
 
     for i, (head, body) in enumerate(sections, 1):
