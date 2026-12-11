@@ -1,0 +1,4 @@
+# This folder is a published dataset whose integrity is checked against
+# checksums.sha256. Line-ending translation would rewrite the bytes on
+# checkout and every checksum would fail, so nothing here is treated as text.
+* -text
