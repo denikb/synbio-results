@@ -63,6 +63,33 @@ No code changes needed. Put files in the page's folder and reload:
 - Adding a figure renumbers the ones after it, so check the references in
   that page's `notes.md`.
 
+## Colony Counter (Code > Colony Counter)
+
+The Colony Counter from vibe-coding challenge 2, as a page of this site. On
+the Software page its card works like the Codon Optimiser's: *Open app*, and
+*Embed in this page* shows the counter inline.
+
+- **In the browser**: upload plate photos; the server counts them with
+  `colony/pipeline.py`, the Python twin of the Android app's pipeline (same
+  steps and settings), and `colony/viewer.html` shows the result in the
+  visitor's browser: zoom, tap to unselect or add colonies, plate names,
+  CSV / JSON / annotated-image downloads in the app's formats.
+- **Android**: the APK in `downloads/` and a short install guide
+  (`downloads/Colony-Counter-install-Android.txt`), since the app is not in
+  the Play Store.
+
+| file | what |
+|---|---|
+| `colony/page.py` | the page: upload, settings, Android download, comparison |
+| `colony/pipeline.py` | copy of `tools/prototype/colony_pipeline.py` from the app repository |
+| `colony/viewer.html` | result viewer and exports (runs in the browser) |
+| `colony/example_plate.jpg` | the example photo |
+| `downloads/` | APK and install guide; version in `COLONY_APP` in `content.py` |
+
+New app version: copy the new APK into `downloads/` (delete the old one),
+update `COLONY_APP` in `content.py`, and copy the app's
+`tools/prototype/colony_pipeline.py` to `colony/pipeline.py`.
+
 ## Banner photos
 
 Each page's hero shows a photo from `static/banners/` (served by Streamlit's
