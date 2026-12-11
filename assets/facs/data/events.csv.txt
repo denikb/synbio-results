@@ -1,0 +1,2 @@
+Single-cell events
+One row per cell. Scatter and fluorescence as measured, with the gate as a flag rather than a filter.
