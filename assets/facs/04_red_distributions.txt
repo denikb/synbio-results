@@ -1,2 +1,4 @@
 Red fluorescence of the group 3 constructs
-Single-cell fluorescence in the 561-C-A detector for pSyn2-RFP and pTEF-RFP, two tubes each, on the same basis as the green panel.
+Single-cell fluorescence in the 561-C-A detector (excitation 561 nm, emission 610/20 nm) for pSyn2-RFP and pTEF-RFP, two tubes each, on the same basis as the green panel, with the YDK901-1 background in grey.
+How calculated:
+Gated single cells, raw values (not background-subtracted). Each curve: histogram of asinh(x/150) in 160 bins, Gaussian-smoothed (σ = 1.4 bins), normalised to unit area; all curves are then scaled together so that the tallest peak is 1. Grey: YDK901-1, the autofluorescence background subtracted in every later figure.

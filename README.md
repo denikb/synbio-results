@@ -54,6 +54,16 @@ No code changes needed. Put files in the page's folder and reload:
   Synthetic promoter strength relative to TEF
   Mean fluorescence per cell in the green and red channels ...
   ```
+- Optionally, a line reading `How calculated:` after the explanation starts
+  a short box under the caption saying how the plotted values were
+  calculated; each following line is one paragraph of the box:
+
+  ```
+  Synthetic promoter strength relative to TEF
+  Mean fluorescence per cell in the green and red channels ...
+  How calculated:
+  P = [median(test) − median(bg)] ÷ [median(pTEF1) − median(bg)] ...
+  ```
 - `notes.md` is the page's text. Every `## Heading` starts a section with its
   own header and Contents entry; text before the first heading is the
   "Overview".

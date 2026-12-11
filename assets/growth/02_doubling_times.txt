@@ -1,2 +1,5 @@
 Doubling time of every well
 Grouped by construct and coloured by group; ringed points are group 3. Numbers above each group are the mean of its wells. Dashed lines mark the parental strains on the same plate. Lower is faster.
+How calculated:
+ln OD_corr = ln OD₀ + µ·t fitted by least squares over the exponential phase: the contiguous run of 2 h windows (R² ≥ 0.99) that keeps ≥ 90% of the steepest slope, within OD_corr 0.05–0.8. t_d = ln 2 / µ, in minutes.
+Number above each group: arithmetic mean of that group's wells for the construct (two wells for #1, one otherwise). Dashed lines: mean t_d of each parental strain's wells.
