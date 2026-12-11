@@ -1,0 +1,2 @@
+Acquisition and gating QC
+One row per tube: acquisition and gating quality control, including the detector voltages.

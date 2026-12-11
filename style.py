@@ -99,6 +99,10 @@ a[data-testid="stBaseLinkButton-primary"] {{ border-radius: 0 !important; }}
 .figcap {{ font-size: .86rem; line-height: 1.5; color: {DIM}; margin: .5rem 0 .3rem; }}
 .figcap b {{ color: {BONE}; font-weight: 600; }}
 .figcap b:first-child {{ color: {CRIMSON}; }}
+.dlrow {{ font-size: .9rem; line-height: 1.45; margin: .35rem 0; }}
+.dlrow b {{ color: {BONE}; font-weight: 600; }}
+.dlmeta {{ color: {DIM}; font-size: .8rem; }}
+.dlwhat {{ color: {DIM}; font-size: .84rem; margin-top: .15rem; }}
 
 /* figures are white-background plots: give them a thin frame */
 div[data-testid="stImage"] img {{ border: 1px solid {RULE}; }}

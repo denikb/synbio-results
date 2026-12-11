@@ -1,0 +1,2 @@
+Per-sample statistics
+One row per tube per detector: the summary statistics the report is built from.
