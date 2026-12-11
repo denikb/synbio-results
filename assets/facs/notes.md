@@ -14,8 +14,9 @@ construct in the same colour, which cancels the reporter.
 ## Reporters
 
 On the identical TEF1 construct, group 3's GFP gives 3,160 a.u., 8% of the
-brightest group's, and its RFP 2,390 a.u., 5% of the brightest. Group 3's
-reporters are the dimmest of the course in both colours. That is a result
+brightest group's, and its RFP 2,390 a.u., 5% of the brightest. Its RFP is the
+dimmest of the course; in green it is all but tied with G1 (2,950 a.u.), the two
+of them 7–13× below G4 and G2. That is a result
 about reporter design, and dividing by TEF1 removes it from P (Figure 2;
 Table 1).
 
@@ -36,7 +37,7 @@ statistics (per-cell mean against population median) give the same answer.
 ## Expression noise
 
 CV² of the synthetic tubes (0.083–0.115 green, 0.089–0.097 red) is above that
-of TEF1 (0.059–0.066 and 0.055–0.075). Noise falls as expression rises across
+of TEF1 (0.059–0.066 and 0.055–0.074). Noise falls as expression rises across
 the whole run, so the weaker promoters are expected to be noisier; read them
 against the run-wide trend (Figure 7; Table 3).
 
@@ -149,9 +150,11 @@ experiment, one row per tube; every other table carries `sample_id`, and
 `ratios.csv` names two tubes per row because a promoter activity is a quotient
 of two measurements.
 
-`events.csv` holds 96,608 single cells, 2,000 drawn from each of the 50 tubes
-under a fixed seed, with forward and side scatter and both fluorescence
-channels. The gate travels as a flag rather than as a filter, so it can be
+`events.csv` holds 96,608 single cells, up to 2,000 drawn from each of the 50
+tubes under a fixed seed, with forward and side scatter and both fluorescence
+channels. Two tubes held less than that and contribute everything they have:
+the aborted ENO2-mSc run (482 cells) and the near-empty SNQ2-mSc tube (126).
+The gate travels as a flag rather than as a filter, so it can be
 reproduced, replaced or learned. Each row keeps the index of its event in the
 source `.fcs` file.
 
@@ -162,8 +165,8 @@ split made over cells reports an accuracy that does not exist — split on
 Fluorescence is lognormal over four orders of magnitude, so transform before
 anything that assumes symmetry.
 
-The defects are in the data rather than removed from it: the empty SNQ2-mSc
-tube, G2's non-fluorescent TEF1-RFP reference, the two G2 tubes named as
+The defects are in the data rather than removed from it: the near-empty
+SNQ2-mSc tube, G2's non-fluorescent TEF1-RFP reference, the two G2 tubes named as
 repeats of replicate 1, and the aborted ENO2-mSc run are all present and
 flagged. `data_dictionary.csv` gives the type, unit and meaning of every
 column; `croissant.json` says the same in the MLCommons Croissant format, which

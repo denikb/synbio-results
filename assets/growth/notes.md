@@ -29,8 +29,11 @@ well-to-well noise (Table 3).
 
 ## No burden signal
 
-Growth does not follow expression. Group 3's brightest construct, pTEF-GFP,
-grows fastest, and its dimmest, pSyn2-RFP, slowest.
+Growth does not follow expression. Within each colour — the only comparison the
+arbitrary units allow — the stronger promoter grows no slower: pTEF-GFP (78.1
+min) against pSyn1-GFP (78.9), and pTEF-RFP (80.4) against pSyn2-RFP (83.0).
+Group 3's weakest construct, pSyn1-GFP at 0.228× pTEF1 and 7× over background,
+is also its second fastest, behind pTEF-GFP.
 
 ## Comparison between groups
 
@@ -47,8 +50,9 @@ activity.
 
 ## Parental strains
 
-BY4741 doubles in 85.7 and 84.3 min, slower than every construct; YDK901-1
-doubles in 78.0 min (Figure 4).
+BY4741 doubles in 85.7 and 84.3 min, at or beyond the slow end of the
+constructs — G2's pSyn2-RFP well matches it at 85.7 — while YDK901-1 doubles in
+78.0 min, among the fastest (Figure 4).
 
 ## Methods
 
