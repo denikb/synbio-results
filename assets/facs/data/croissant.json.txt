@@ -1,0 +1,2 @@
+Croissant metadata
+The dataset described in the MLCommons Croissant format, which machine-learning dataset loaders read directly.

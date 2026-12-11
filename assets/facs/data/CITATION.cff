@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Synthetic promoter activity in Saccharomyces cerevisiae measured by flow cytometry"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: CC-BY-4.0
+type: dataset
+authors:
+  - family-names: "Kücükbayrak"
+    given-names: "Büsra Deniz"
+    affiliation: "Group 3, synthetic biology practical course, Heidelberg University"
+  - family-names: "Fokken"
+    given-names: "Yaro"
+    affiliation: "Group 3, synthetic biology practical course, Heidelberg University"
+keywords:
+  - flow cytometry
+  - Saccharomyces cerevisiae
+  - synthetic promoter
+  - mNeonGreen
+  - mScarlet
+  - relative promoter units
+  - single-cell fluorescence
+  - synthetic biology

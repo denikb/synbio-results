@@ -9,6 +9,12 @@ A results page is built from its folder under assets/:
   images         figures, numbered Figure 1, 2, ... in file-name order
   tables         .csv/.tsv/.xlsx, numbered Table 1, 2, ...
   <file>.txt     caption of the figure or table with the same name
+  data/          files offered for download rather than displayed; the
+                 sidecar there is <file.ext>.txt, keeping the extension,
+                 because a published dataset may itself contain a .txt. An
+                 optional data/order.txt, one file name per line, sets the
+                 order; the rest follow alphabetically. They appear under the
+                 page's 'Data availability' heading
 
 Each figure and table is placed at the end of the first section whose text
 cites it ('Figure 3', 'Figures 3-4', 'Tables 1 and 2'); the rest go into
@@ -125,6 +131,72 @@ def result_files(key: str) -> list[Path]:
                   if f.suffix.lower() in IMAGE_EXT | TABLE_EXT)
 
 
+def data_files(key: str) -> list[Path]:
+    """Files under assets/<key>/data/, offered whole rather than displayed.
+
+    A published dataset is not a figure: it is too large to show, and the
+    point of it is the download. The .txt sidecar works exactly as it does
+    for a figure, so the convention is the same one.
+    """
+    folder = ASSETS / key / 'data'
+    if not folder.is_dir():
+        return []
+    names = {f.name for f in folder.iterdir() if f.is_file()}
+    # A sidecar is a .txt whose name without that suffix is also here. Testing
+    # for the companion rather than for the extension keeps a dataset's own
+    # LICENSE.txt a file to download instead of mistaking it for a caption.
+    listing = folder / 'order.txt'
+    files = [f for f in folder.iterdir()
+             if f.is_file() and f.name != 'order.txt'
+             and not (f.suffix.lower() == '.txt' and f.name[:-4] in names)]
+    # Alphabetical order would lead with the checksums; the useful order is
+    # the dataset's own, so honour order.txt where the publisher wrote one.
+    rank = {}
+    if listing.exists():
+        rank = {n.strip(): i for i, n in
+                enumerate(listing.read_text(encoding='utf-8').splitlines())
+                if n.strip()}
+    return sorted(files, key=lambda f: (rank.get(f.name, len(rank)), f.name))
+
+
+def data_caption(path: Path) -> tuple[str, str]:
+    """(title, explanation) from <file.ext>.txt beside the file."""
+    side = path.with_name(path.name + '.txt')
+    if side.exists():
+        head, _, body = side.read_text(encoding='utf-8').strip().partition('\n')
+        return head.strip().rstrip('.'), ' '.join(body.split())
+    return path.name, ''
+
+
+def human_size(n: int) -> str:
+    for unit, cut in (('MB', 1 << 20), ('kB', 1 << 10)):
+        if n >= cut:
+            return f'{n / cut:.1f} {unit}'
+    return f'{n} B'
+
+
+def render_downloads(files: list[Path], lead: Path | None = None):
+    """One row per file: what it is, how big, and a button to take it."""
+    if not files:
+        return
+    ordered = ([lead] + [f for f in files if f != lead]) if lead else files
+    for f in ordered:
+        head, body = data_caption(f)
+        c1, c2 = st.columns([3, 1], vertical_alignment='center')
+        with c1:
+            st.markdown(
+                f'<div class="dlrow"><b>{html.escape(head)}</b>'
+                f'<span class="dlmeta"> · {html.escape(f.name)} · '
+                f'{human_size(f.stat().st_size)}</span>'
+                f'<div class="dlwhat">{html.escape(body)}</div></div>',
+                unsafe_allow_html=True)
+        with c2:
+            st.download_button(
+                'Download', data=f.read_bytes(), file_name=f.name,
+                key=f'data-{f.parent.parent.name}-{f.name}',
+                width='stretch')
+
+
 def number(files: list[Path]) -> dict[Path, tuple[str, int]]:
     """Figure 1, 2, ... and Table 1, 2, ... in file order, per page."""
     labels, n = {}, {'Figure': 0, 'Table': 0}
@@ -227,6 +299,7 @@ def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str,
                               if notes.exists() else sec['intro'])
 
     files = result_files(sec['key'])
+    data = data_files(sec['key'])
     labels = number(files)
     by_label = {v: k for k, v in labels.items()}
 
@@ -251,6 +324,14 @@ def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str,
     if not files:
         sections.append(('Results', ''))
         placed[len(sections) - 1] = []
+    # The dataset goes under its own heading, written in notes.md like any
+    # other; without one it still gets a home at the end of the page.
+    data_at = next((i for i, (t, _) in enumerate(sections)
+                    if slug(t) == 'data-availability'), None)
+    if data and data_at is None:
+        sections.append(('Data availability', ''))
+        placed[len(sections) - 1] = []
+        data_at = len(sections) - 1
 
     contents([t for t, _ in sections])
     page_top(kicker, sec['title'], sec['short'], trail, sec['status'], photo)
@@ -267,6 +348,9 @@ def results_page(sec: dict, kicker: str, trail: tuple[str, ...], foot: str,
         render_figures(figs)
         for f, lab in tabs:
             render_table(f, lab)
+        if data and i == data_at:
+            render_downloads(data, lead=next(
+                (f for f in data if f.suffix.lower() == '.zip'), None))
         if head == 'Results' and not files:
             st.markdown(
                 f'<div class="empty">No results yet. Add figures or tables to '

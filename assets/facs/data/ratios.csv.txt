@@ -1,0 +1,2 @@
+Promoter activity
+One row per test construct per replicate: promoter activity relative to TEF1.

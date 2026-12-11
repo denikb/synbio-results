@@ -1,0 +1,14 @@
+flow-cytometry-dataset.zip
+samples.csv
+events.csv
+sample_stats.csv
+qc.csv
+ratios.csv
+ratios_summary.csv
+tube_numbers.csv
+data_dictionary.csv
+croissant.json
+README.md
+CITATION.cff
+LICENSE.txt
+checksums.sha256

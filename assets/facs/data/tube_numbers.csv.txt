@@ -1,0 +1,2 @@
+Tube index
+Acquisition order, for looking a tube number up against a sample name.

@@ -53,3 +53,33 @@ strain is not fluorescent, so G2 has no red ratio.
 
 Each construct has two tubes, so the range between them is given instead of a
 standard deviation.
+
+## Data availability
+
+Everything behind the figures above is published here under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): seven tidy tables
+keyed on one sample identifier, the single-cell measurements, and the metadata
+needed to read them without this page. `samples.csv` is the design of the
+experiment, one row per tube; every other table carries `sample_id`, and
+`ratios.csv` names two tubes per row because a promoter activity is a quotient
+of two measurements.
+
+`events.csv` holds 96,608 single cells, 2,000 drawn from each of the 50 tubes
+under a fixed seed, with forward and side scatter and both fluorescence
+channels. The gate travels as a flag rather than as a filter, so it can be
+reproduced, replaced or learned. Each row keeps the index of its event in the
+source `.fcs` file.
+
+Two warnings for anyone modelling it. Cells are not independent observations:
+every cell in a tube shares its promoter, its reporter and its culture, so a
+split made over cells reports an accuracy that does not exist — split on
+`sample_id` or on construct, and treat 31 construct tubes as the sample size.
+Fluorescence is lognormal over four orders of magnitude, so transform before
+anything that assumes symmetry.
+
+The defects are in the data rather than removed from it: the empty SNQ2-mSc
+tube, G2's non-fluorescent TEF1-RFP reference, the two G2 tubes named as
+repeats of replicate 1, and the aborted ENO2-mSc run are all present and
+flagged. `data_dictionary.csv` gives the type, unit and meaning of every
+column; `croissant.json` says the same in the MLCommons Croissant format, which
+machine-learning dataset loaders read directly.

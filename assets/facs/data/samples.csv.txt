@@ -1,0 +1,2 @@
+Sample table
+One row per tube: the design of the experiment, and the key every other table joins on.
