@@ -189,10 +189,13 @@ def is_wide(path: Path) -> bool:
 
 
 def figure_row(images: list[tuple[Path, str]]):
-    """One wide figure full width, or up to two figures side by side."""
+    """One wide figure full width, or up to two figures side by side.
+    A figure with no partner also takes the full width, rather than half a
+    row with a gap beside it."""
     if not images:
         return
-    cols = [st.container()] if is_wide(images[0][0]) else st.columns(2)
+    cols = ([st.container()] if len(images) == 1 or is_wide(images[0][0])
+            else st.columns(2))
     for col, (img, label) in zip(cols, images):
         with col:
             with st.container(border=True):

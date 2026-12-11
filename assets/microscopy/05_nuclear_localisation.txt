@@ -1,2 +1,0 @@
-Nuclear localisation of the reporters
-Median nuclear fraction per clone (colour) compared with cytoplasmic, plasma-membrane and nuclear reference strains (grey), with 95% bootstrap CI. The grey band marks the range of the nuclear references. Nuclei are detected in the measured channel, which biases all values upward.

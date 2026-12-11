@@ -1,2 +1,0 @@
-Intensity ladder
-Mean total (integrated) fluorescence per cell, log axis, of the PGK1, ENO2 and CDC19 reference fusions alongside our constructs, with 95% bootstrap CI. Saturated cells are excluded; values are comparable only within a channel.

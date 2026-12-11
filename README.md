@@ -48,12 +48,14 @@ No code changes needed. Put files in the page's folder and reload:
   and Table 1, 2, ...): prefix files `01_`, `02_`, ...
 - A `.txt` file with the same name as a figure or table is its caption:
   the **first line is the title**, the rest is the explanation, e.g.
-  `03_promoter_comparison.txt`:
+  `01_expression.txt`:
 
   ```
-  Synthetic promoter strength relative to TEF
-  Mean fluorescence per cell in the green and red channels ...
+  Expression level of the group 3 constructs
+  a, mNeonGreen; b, mScarlet-I, on separate axes because ...
   ```
+
+  Captions are plain text, not Markdown: `**bold**` would show its asterisks.
 - `notes.md` is the page's text. Every `## Heading` starts a section with its
   own header and Contents entry; text before the first heading is the
   "Overview".

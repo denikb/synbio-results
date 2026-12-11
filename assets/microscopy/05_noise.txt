@@ -1,0 +1,2 @@
+Noise against expression level in group 3
+a, mNeonGreen; b, mScarlet-I. Cell-to-cell noise (CV² = variance / mean²) of every clone against its mean fluorescence per cell, both axes logarithmic; bars, 95% CI. Filled symbols, synthetic promoter; open, TEF1; grey, the reference strains. The dashed line is CV² ∝ 1/mean through the clones, the trend expected if expression level alone set the noise, so promoters are compared against the line rather than directly.

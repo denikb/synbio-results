@@ -1,2 +1,0 @@
-Synthetic promoter strength relative to TEF
-Mean fluorescence per cell in the green (mNeonGreen) and red (mScarlet-I) channels. Bars show the mean of clone means; markers show individual clones (circle, clone 1; square, clone 2) with 95% bootstrap CI. Right: synthetic/TEF ratio, pooled only where the two clones agree.

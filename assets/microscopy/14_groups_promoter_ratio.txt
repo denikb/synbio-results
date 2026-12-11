@@ -1,2 +1,0 @@
-Synthetic promoter strength in every group
-Synthetic/TEF1 ratio of mean fluorescence per cell for groups G1–G4 in the whole-plate run, green channel (left) and red channel (right). Bars: ratio of the pooled clones with 95% bootstrap CI, raw (filled) and TagBFP-normalised (hatched), given only when all four clones of a group and colour express and the two clones of each construct agree; dots: ratios between individual clones. 'not expr.' marks a group and colour with a non-expressing clone. Dashed line: equal strength.

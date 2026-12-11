@@ -1,0 +1,2 @@
+Expression level of the group 3 constructs
+a, mNeonGreen; b, mScarlet-I, on separate axes because green and red counts are not comparable. Mean fluorescence per cell of every cell of each construct, both clones together, on a log axis. Box, 25th–75th percentile of the cells; thick line, the median cell; whiskers, 10th–90th percentile; dots, each clone's mean. The number above is synthetic ÷ TEF1 with its 95% CI, both clones pooled.

@@ -1,2 +1,0 @@
-Single-cell expression distributions
-Background-corrected mean fluorescence per cell on a log axis, plotted as density so clones with different cell numbers are comparable. Solid lines, clone 1; dashed lines, clone 2.

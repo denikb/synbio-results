@@ -1,0 +1,2 @@
+Nuclear localisation of the group 3 constructs
+a, mNeonGreen; b, mScarlet-I. Fraction of each cell's fluorescence that lies in the nucleus. Box, 25th–75th percentile of the cells; thick line, the median cell; whiskers, 10th–90th percentile; dots, each clone's median. The shaded bands are the range of the reference strains' medians, nuclear (darker) and cytoplasmic or membrane (lighter). There is no nuclear stain — the nucleus is estimated from the reporter itself — so the fraction is read against the references, not as an absolute value.

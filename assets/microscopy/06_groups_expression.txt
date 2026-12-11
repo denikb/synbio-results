@@ -1,0 +1,2 @@
+Expression level in every group
+a, mNeonGreen; b, mScarlet-I. The four groups side by side, group 3 shaded; filled box, synthetic promoter; open box, TEF1. Boxes, whiskers and dots as in Figure 3. The number above each pair is synthetic ÷ TEF1 with its 95% CI; where the two clones cannot be pooled, the range of the clone-by-clone ratios is given instead. † marks a construct whose non-expressing clone is left out of the box; n.e., not expressing.
